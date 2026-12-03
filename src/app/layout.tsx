@@ -6,6 +6,7 @@ import {
   Noto_Sans_Runic,
 } from "next/font/google";
 import "./globals.css";
+import { ArchiveProvider } from "@/components/providers/ArchiveProvider";
 
 const display = Uncial_Antiqua({
   weight: "400",
@@ -56,7 +57,9 @@ export default function RootLayout({
       lang="en"
       className={`${display.variable} ${body.variable} ${caps.variable} ${script.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <ArchiveProvider>{children}</ArchiveProvider>
+      </body>
     </html>
   );
 }

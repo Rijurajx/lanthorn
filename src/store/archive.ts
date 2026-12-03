@@ -1,0 +1,368 @@
+"use client";
+
+/**
+ * The Archive's memory. Browser-only (localStorage), guest-first.
+ * Judge mode swaps in synthetic progress and saves the real progress aside,
+ * so it can never overwrite real state (docs/04 section 3.12).
+ */
+
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { INTERESTS, LIMITS, POINTS, RANKS, TIMING, rankIndex, type Rank } from "@/config/archive";
+import { chamberOf, type ChamberId } from "@/content/chambers";
+import {
+  computeRank,
+  decayed,
+  emptyProgress,
+  folioKey,
+  progressForRank,
+  todayKey,
+  type Progress,
+} from "@/lib/ascent";
+
+export interface Settings {
+  hush: boolean;
+  clearSight: boolean;
+  lastSeenRank: Rank;
+  seenReach: boolean;
+}
+
+export type InterestSignal = keyof typeof INTERESTS.signalWeights;
+
+interface ArchiveState {
+  progress: Progress;
+  settings: Settings;
+  judge: null | { saved: Progress; savedRank: Rank };
+  /** Set when a rank-up moment should play. Consumed by the RankUp layer. */
+  pendingRankUp: Rank | null;
+  sessionStarted: boolean;
+
+  startSession: () => { returning: boolean };
+  openFolio: (input: { title: string; depth: number; viaDoor?: boolean; undervault?: boolean }) => void;
+  recordActive: (title: string, seconds: number) => void;
+  markUnfurled: (title: string) => void;
+  enterChamber: (id: ChamberId) => void;
+  glimpseChamber: (id: ChamberId) => void;
+  crossUndervault: () => void;
+  toggleRibbon: (title: string) => void;
+  setMarginalia: (title: string, paragraph: number, text: string) => void;
+  deleteMarginalia: (title: string, paragraph: number) => void;
+  toggleKindle: (title: string) => void;
+  toggleSeal: (title: string) => void;
+  setLastLetter: (text: string) => void;
+  addInterest: (topics: { key: string; label: string }[], signal: InterestSignal) => void;
+
+  setHush: (v: boolean) => void;
+  setClearSight: (v: boolean) => void;
+  markReachSeen: () => void;
+  beginAgain: () => void;
+
+  enterJudge: (rank: Rank) => void;
+  setJudgeRank: (rank: Rank) => void;
+  exitJudge: () => void;
+
+  consumeRankUp: () => void;
+}
+
+const initialSettings: Settings = {
+  hush: false,
+  clearSight: false,
+  lastSeenRank: "wanderer",
+  seenReach: false,
+};
+
+/** Apply points and detect a rank-up. */
+function withPoints(state: ArchiveState, progress: Progress, add: number): Partial<ArchiveState> {
+  const next = { ...progress, points: progress.points + add };
+  const rank = computeRank(next);
+  if (rankIndex(rank) > rankIndex(state.settings.lastSeenRank)) {
+    return {
+      progress: next,
+      pendingRankUp: rank,
+      settings: { ...state.settings, lastSeenRank: rank },
+    };
+  }
+  return { progress: next };
+}
+
+export const useArchive = create<ArchiveState>()(
+  persist(
+    (set, get) => ({
+      progress: emptyProgress(),
+      settings: initialSettings,
+      judge: null,
+      pendingRankUp: null,
+      sessionStarted: false,
+
+      startSession: () => {
+        const s = get();
+        if (s.sessionStarted) return { returning: s.progress.days.length > 1 || s.settings.seenReach };
+        const today = todayKey();
+        const p = s.progress;
+        const hadVisits = p.days.length > 0;
+        const isNewDay = !p.days.includes(today);
+        const returning = hadVisits || s.settings.seenReach;
+        if (isNewDay) {
+          const progress = { ...p, days: [...p.days, today] };
+          set({ sessionStarted: true, ...withPoints(s, progress, hadVisits ? POINTS.returnDay : 0) });
+        } else {
+          set({ sessionStarted: true });
+        }
+        return { returning };
+      },
+
+      openFolio: ({ title, depth, viaDoor, undervault }) => {
+        const s = get();
+        const key = folioKey(title);
+        const p = s.progress;
+        const now = Date.now();
+        const existing = p.folios[key];
+        const chamber = chamberOf(title);
+        const folios = {
+          ...p.folios,
+          [key]: existing
+            ? { ...existing, lastSeen: now, depth: Math.min(existing.depth, depth) }
+            : {
+                title,
+                chamber,
+                firstSeen: now,
+                lastSeen: now,
+                activeSeconds: 0,
+                read: false,
+                unfurled: false,
+                depth,
+                undervault: !!undervault,
+                candleMinutesAwarded: 0,
+              },
+        };
+        const last = p.trail[p.trail.length - 1];
+        const trail =
+          last && folioKey(last.title) === key
+            ? p.trail
+            : [...p.trail, { title, at: now, chamber, depth }].slice(-200);
+        let doorsWalked = p.doorsWalked;
+        let add = 0;
+        if (viaDoor && !doorsWalked.includes(key)) {
+          doorsWalked = [...doorsWalked, key];
+          add += POINTS.whisperedDoor;
+        }
+        const progress = { ...p, folios, trail, doorsWalked };
+        set(add ? withPoints(s, progress, add) : { progress });
+        if (viaDoor) get().addInterest([{ key, label: title }], "doorFollowed");
+      },
+
+      recordActive: (title, seconds) => {
+        const s = get();
+        const key = folioKey(title);
+        const p = s.progress;
+        const f = p.folios[key];
+        if (!f) return;
+        const activeSeconds = f.activeSeconds + seconds;
+        let add = 0;
+        let read = f.read;
+        let justRead = false;
+        if (!read && activeSeconds >= TIMING.readAfterActiveSeconds) {
+          read = true;
+          justRead = true;
+          add += POINTS.folioRead + (f.undervault ? POINTS.undervaultFolio : 0);
+        }
+        const minutes = Math.min(POINTS.candlelightMaxPerFolio, Math.floor(activeSeconds / 60));
+        let candleMinutesAwarded = f.candleMinutesAwarded;
+        if (minutes > candleMinutesAwarded) {
+          add += (minutes - candleMinutesAwarded) * POINTS.candlelightPerMinute;
+          candleMinutesAwarded = minutes;
+        }
+        const crossedLinger =
+          f.activeSeconds < TIMING.lingerActiveSeconds && activeSeconds >= TIMING.lingerActiveSeconds;
+        const progress: Progress = {
+          ...p,
+          candlelightSeconds: p.candlelightSeconds + seconds,
+          folios: { ...p.folios, [key]: { ...f, activeSeconds, read, candleMinutesAwarded } },
+        };
+        set(add ? withPoints(s, progress, add) : { progress });
+        if (justRead) get().addInterest([{ key, label: f.title }], "read");
+        if (crossedLinger) get().addInterest([{ key, label: f.title }], "linger");
+      },
+
+      markUnfurled: (title) => {
+        const s = get();
+        const key = folioKey(title);
+        const f = s.progress.folios[key];
+        if (!f || f.unfurled) return;
+        const progress = { ...s.progress, folios: { ...s.progress.folios, [key]: { ...f, unfurled: true } } };
+        set(withPoints(s, progress, POINTS.unfurl));
+        get().addInterest([{ key, label: f.title }], "unfurl");
+      },
+
+      enterChamber: (id) => {
+        const s = get();
+        const p = s.progress;
+        const regions = { ...p.regions, [id]: p.regions[id] === "known" ? "known" : "visited" } as Progress["regions"];
+        if (p.chambersVisited.includes(id)) {
+          set({ progress: { ...p, regions } });
+          return;
+        }
+        const progress = { ...p, regions, chambersVisited: [...p.chambersVisited, id] };
+        set(withPoints(s, progress, POINTS.chamberFirstEntry));
+      },
+
+      glimpseChamber: (id) => {
+        const p = get().progress;
+        if (p.regions[id] !== "unseen") return;
+        set({ progress: { ...p, regions: { ...p.regions, [id]: "glimpsed" } } });
+      },
+
+      crossUndervault: () => {
+        const p = get().progress;
+        if (p.undervaultCrossed) return;
+        set({ progress: { ...p, undervaultCrossed: true } });
+      },
+
+      toggleRibbon: (title) => {
+        const p = get().progress;
+        const key = folioKey(title);
+        const has = p.ribbons.includes(key);
+        set({ progress: { ...p, ribbons: has ? p.ribbons.filter((r) => r !== key) : [...p.ribbons, key] } });
+        if (!has) get().addInterest([{ key, label: title }], "ribbon");
+      },
+
+      setMarginalia: (title, paragraph, text) => {
+        const s = get();
+        const key = folioKey(title);
+        const p = s.progress;
+        const clean = text.slice(0, LIMITS.marginaliaChars).trim();
+        if (!clean) return;
+        const forFolio = p.marginalia[key] ?? {};
+        const isNew = !forFolio[paragraph];
+        const progress = {
+          ...p,
+          marginalia: { ...p.marginalia, [key]: { ...forFolio, [paragraph]: { text: clean, at: Date.now() } } },
+        };
+        set(isNew ? withPoints(s, progress, POINTS.marginalia) : { progress });
+        if (isNew) get().addInterest([{ key, label: title }], "marginalia");
+      },
+
+      deleteMarginalia: (title, paragraph) => {
+        const p = get().progress;
+        const key = folioKey(title);
+        const forFolio = { ...(p.marginalia[key] ?? {}) };
+        delete forFolio[paragraph];
+        set({ progress: { ...p, marginalia: { ...p.marginalia, [key]: forFolio } } });
+      },
+
+      toggleKindle: (title) => {
+        const p = get().progress;
+        const key = folioKey(title);
+        const has = p.kindled.includes(key);
+        set({
+          progress: {
+            ...p,
+            kindled: has ? p.kindled.filter((k) => k !== key) : [...p.kindled, key],
+            sealed: p.sealed.filter((k) => k !== key),
+          },
+        });
+      },
+
+      toggleSeal: (title) => {
+        const p = get().progress;
+        const key = folioKey(title);
+        const has = p.sealed.includes(key);
+        set({
+          progress: {
+            ...p,
+            sealed: has ? p.sealed.filter((k) => k !== key) : [...p.sealed, key],
+            kindled: p.kindled.filter((k) => k !== key),
+          },
+        });
+      },
+
+      setLastLetter: (text) => {
+        const p = get().progress;
+        const clean = text.slice(0, LIMITS.lastLetterChars).trim();
+        set({ progress: { ...p, lastLetter: clean ? { text: clean, at: Date.now() } : undefined } });
+      },
+
+      addInterest: (topics, signal) => {
+        const p = get().progress;
+        const now = Date.now();
+        const weight = INTERESTS.signalWeights[signal];
+        const interests = { ...p.interests };
+        for (const t of topics) {
+          const prev = interests[t.key];
+          const base = prev ? decayed(prev, now) : 0;
+          interests[t.key] = { w: base + weight, t: now, label: t.label };
+        }
+        // Keep the model small: drop the faintest topics beyond 300.
+        const keys = Object.keys(interests);
+        if (keys.length > 300) {
+          keys
+            .sort((a, b) => decayed(interests[a], now) - decayed(interests[b], now))
+            .slice(0, keys.length - 300)
+            .forEach((k) => delete interests[k]);
+        }
+        set({ progress: { ...p, interests } });
+      },
+
+      setHush: (v) => set((s) => ({ settings: { ...s.settings, hush: v } })),
+      setClearSight: (v) => set((s) => ({ settings: { ...s.settings, clearSight: v } })),
+      markReachSeen: () => set((s) => ({ settings: { ...s.settings, seenReach: true } })),
+
+      beginAgain: () =>
+        set((s) => ({
+          progress: emptyProgress(),
+          judge: null,
+          pendingRankUp: null,
+          sessionStarted: false,
+          settings: { ...s.settings, lastSeenRank: "wanderer", seenReach: false },
+        })),
+
+      enterJudge: (rank) => {
+        const s = get();
+        if (s.judge) return get().setJudgeRank(rank);
+        set({
+          judge: { saved: s.progress, savedRank: s.settings.lastSeenRank },
+          progress: progressForRank(rank, s.progress),
+          pendingRankUp: rank,
+          settings: { ...s.settings, lastSeenRank: rank },
+        });
+      },
+
+      setJudgeRank: (rank) => {
+        const s = get();
+        if (!s.judge) return;
+        set({
+          progress: progressForRank(rank, s.progress),
+          pendingRankUp: rank,
+          settings: { ...s.settings, lastSeenRank: rank },
+        });
+      },
+
+      exitJudge: () => {
+        const s = get();
+        if (!s.judge) return;
+        set({
+          progress: s.judge.saved,
+          judge: null,
+          pendingRankUp: null,
+          settings: { ...s.settings, lastSeenRank: s.judge.savedRank },
+        });
+      },
+
+      consumeRankUp: () => set({ pendingRankUp: null }),
+    }),
+    {
+      name: "lanthorn.memory.v1",
+      version: 1,
+      storage: createJSONStorage(() => localStorage),
+      skipHydration: true,
+      partialize: (s) => ({ progress: s.progress, settings: s.settings, judge: s.judge }),
+    },
+  ),
+);
+
+/** The rank the visitor currently holds (judge mode included). */
+export function useRank(): Rank {
+  return useArchive((s) => computeRank(s.progress));
+}
+
+export const ALL_RANKS = RANKS;

@@ -51,3 +51,17 @@ Knowledge base complete. The user has said to build now. Stack: Next.js (App Rou
 ## Tech stack
 
 Decided (see Current phase). Constraints that shaped it: static hosting is enough (no backend), layered SVG and canvas or CSS for the lantern, grain and starfield, Web Audio for sound, a font that can be swapped for the invented script, localStorage or IndexedDB for memory, installable on a mid-range phone with a small first load. 
+
+## Code map
+
+- `src/config/archive.ts`: the single config file (points, thresholds, timings, lantern reach, script share, limits, door scoring, interest model, social rank gates).
+- `src/content/strings.ts`: every label (text, hint, resolve tier) and every Archive line. No copy elsewhere.
+- `src/content/chambers.ts`: the three Chambers, curated Folios and draft teasers.
+- `src/content/curated.json`: bundled snapshot of the 30 curated Folios (summary, intro, image credit). Regenerate with `node scripts/bundle-curated.mjs`.
+- `src/lib/wiki.ts`: Wikipedia layer (serial queue, Api-User-Agent, memory and localStorage cache, bundle fallback).
+- `src/lib/ascent.ts`: progress types, rank computation, judge-mode synthetic progress, interest decay.
+- `src/lib/script.ts`: script mapping (runic placeholder, switch to "font" when the real script exists).
+- `src/store/archive.ts`: Zustand memory store (persisted, judge mode saves real progress aside).
+- `src/components/script/ScriptText.tsx`: label renderer with script, plain, hint and ink-settling.
+- `src/components/providers/ArchiveProvider.tsx`: rehydration, session start, Clear Sight on `<html>`.
+- `src/hooks/useActiveTime.ts`: Candlelight tracker.

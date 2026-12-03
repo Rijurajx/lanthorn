@@ -122,3 +122,21 @@ html[data-clear-sight="true"] .plain-layer {
     scroll-behavior: auto !important;
   }
 }
+
+/* Signature effect: ink settling into place (docs/04 section 9). About one second. */
+@keyframes ink-in {
+  0% { opacity: 0; filter: blur(7px); letter-spacing: 0.14em; }
+  55% { opacity: 0.85; filter: blur(1.5px); }
+  100% { opacity: 1; filter: blur(0); letter-spacing: normal; }
+}
+@keyframes ink-out {
+  0% { opacity: 1; filter: blur(0); }
+  100% { opacity: 0; filter: blur(6px); transform: translateY(-2px); }
+}
+.ink-in { animation: ink-in 1100ms var(--ease-weight) both; }
+.ink-out { animation: ink-out 900ms var(--ease-weight) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-in, .ink-out { animation: none; }
+  .ink-out { opacity: 0; }
+}

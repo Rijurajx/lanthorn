@@ -1,0 +1,894 @@
+{
+ "Alchemy": {
+  "requested": "Alchemy",
+  "summary": {
+   "title": "Alchemy",
+   "displayTitle": "Alchemy",
+   "description": "Branch of natural philosophy",
+   "extract": "Alchemy is an ancient branch of natural philosophy, a philosophical and protoscientific tradition that was once practised in China, India, the Muslim world, and Europe. In its Western form, alchemy is first attested in pseudepigraphical texts written in Greco-Roman Egypt during the first few centuries AD. Greek-speaking alchemists often named their craft \"the Art\" (τέχνη) or \"Knowledge\" (ἐπιστήμη), and it was often characterised as mystic (μυστική), sacred (ἱɛρά), or divine (θɛíα).",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/E-codices_zbz-Ms-Rh-0172_044_max_copy.jpg/330px-E-codices_zbz-Ms-Rh-0172_044_max_copy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 220,
+    "file": "E-codices_zbz-Ms-Rh-0172_044_max_copy.jpg",
+    "artist": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:E-codices_zbz-Ms-Rh-0172_044_max_copy.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f2/E-codices_zbz-Ms-Rh-0172_044_max_copy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1518,
+    "height": 1010
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Alchemy",
+   "kind": "standard"
+  },
+  "intro": [
+   "Alchemy (from the Arabic word al-kīmīā, الكیمیاء) is an ancient branch of natural philosophy, a philosophical and protoscientific tradition that was once practised in China, India, the Muslim world, and Europe. In its Western form, alchemy is first attested in pseudepigraphical texts written in Greco-Roman Egypt during the first few centuries AD. Greek-speaking alchemists often named their craft \"the Art\" (τέχνη) or \"Knowledge\" (ἐπιστήμη), and it was often characterised as mystic (μυστική), sacred (ἱɛρά), or divine (θɛíα).",
+   "Alchemists attempted to purify, mature, and perfect certain materials. Common aims were chrysopoeia, the transmutation of \"base metals\" (e.g., lead) into \"noble metals\" (particularly gold); the creation of an elixir of immortality; and the creation of panaceas able to cure any disease. The perfection of the human body and soul was thought to result from the alchemical magnum opus (\"Great Work\"). The concept of creating the philosopher's stone was variously connected with all of these projects.",
+   "Islamic and European alchemists developed a basic set of laboratory techniques, theories, and terms, some of which are still in use today. They did not abandon the Ancient Greek philosophical idea that everything is composed of four elements, and they tended to guard their work in secrecy, often making use of cyphers and cryptic symbolism. In Europe, the 12th-century translations of medieval Islamic works on science into Latin and the associated rediscovery of Aristotelian philosophy gave birth to a flourishing tradition of Latin alchemy. This late medieval tradition of alchemy would go on to play a significant role in the development of early modern science (particularly chemistry and medicine).",
+   "Modern discussions of alchemy are generally split into an examination of its exoteric practical applications and its esoteric spiritual aspects, despite criticisms by scholars such as Eric J. Holmyard and Marie-Louise von Franz that they should be understood as complementary. The former is pursued by historians of the physical sciences, who examine the subject in terms of early chemistry, medicine, and charlatanism, and the philosophical and religious contexts in which these events occurred. The latter interests historians of esotericism, psychologists, and some philosophers and spiritualists. The subject has made an ongoing impact on literature and the arts."
+  ]
+ },
+ "Philosopher's stone": {
+  "requested": "Philosopher's stone",
+  "summary": {
+   "title": "Philosopher's stone",
+   "displayTitle": "Philosopher&#039;s stone",
+   "description": "Legendary alchemical substance",
+   "extract": "The philosopher's stone is a mythic alchemical substance capable of turning base metals such as lead and mercury into gold or silver; it was also known as \"the tincture\" and \"the powder\" as well as \"red lion\" for gold and \"white lion\" for silver. Alchemists additionally believed that it could be used to make an elixir of life which made possible rejuvenation and immortality.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Joseph_Wright_of_Derby_The_Alchemist.jpg/330px-Joseph_Wright_of_Derby_The_Alchemist.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 428,
+    "file": "Joseph_Wright_of_Derby_The_Alchemist.jpg",
+    "artist": "Joseph Wright of Derby",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Wright_of_Derby_The_Alchemist.jpg"
+   },
+   "original": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Joseph_Wright_of_Derby_The_Alchemist.jpg/3840px-Joseph_Wright_of_Derby_The_Alchemist.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 4724,
+    "height": 6126
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Philosopher's_stone",
+   "kind": "standard"
+  },
+  "intro": [
+   "The philosopher's stone is a mythic alchemical substance capable of turning base metals such as lead and mercury into gold or  silver; it was also known as \"the tincture\" and \"the powder\" as well as \"red lion\" for gold and \"white lion\" for silver. Alchemists additionally believed that it could be used to make an elixir of life which made possible rejuvenation and immortality.",
+   "For many centuries, it was the most sought-after goal in alchemy. The philosopher's stone was the central symbol of the mystical terminology of alchemy, symbolizing perfection at its finest, divine illumination, and heavenly bliss. Efforts to discover the philosopher's stone were known as the Magnum Opus (\"Great Work\")."
+  ]
+ },
+ "Hermeticism": {
+  "requested": "Hermeticism",
+  "summary": {
+   "title": "Hermeticism",
+   "displayTitle": "Hermeticism",
+   "description": "Philosophy based on the teachings of Hermes Trismegistus",
+   "extract": "Hermeticism, or Hermetism, is a philosophical and religious tradition rooted in the teachings attributed to Hermes Trismegistus, a syncretic figure combining elements of the Greek god Hermes and the Egyptian god Thoth. These teachings are contained in the various writings attributed to Hermes, which were produced over a period spanning many centuries and may be very different in content and scope.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/HermesTrismegistusCaucHighRes.jpg/330px-HermesTrismegistusCaucHighRes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 426,
+    "file": "HermesTrismegistusCaucHighRes.jpg",
+    "artist": "Jean-Louis Durant (1654-1718)",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:HermesTrismegistusCaucHighRes.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/07/HermesTrismegistusCaucHighRes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 2140,
+    "height": 2762
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Hermeticism",
+   "kind": "standard"
+  },
+  "intro": [
+   "Hermeticism, or Hermetism, is a philosophical and religious tradition rooted in the teachings attributed to Hermes Trismegistus, a syncretic figure combining elements of the Greek god Hermes and the Egyptian god Thoth. These teachings are contained in the various writings attributed to Hermes (the Hermetica), which were produced over a period spanning many centuries (c. 300 BCE – 1200 CE) and may be very different in content and scope.",
+   "One particular form of Hermetic teaching is the religio-philosophical system found in a specific subgroup of Hermetic writings known as the 'religio-philosophical' Hermetica, which were written in Egypt between approximately 100 and 300 CE. The most famous of these are the Corpus Hermeticum (a collection of seventeen Greek Hermetic treatises) and the Asclepius (a closely related treatise mainly surviving in a Latin translation). This specific, chronologically and geographically limited form of Hermetic philosophy is sometimes more narrowly referred to as Hermetism, to distinguish it from the philosophies inspired by the many Hermetic writings of a completely different period and nature.",
+   "A more open-ended term is Hermeticism, which may refer to a wide variety of philosophical systems drawing on writings attributed to Hermes, or even merely on subject matter generally associated with him. Most notably, alchemy often went by the name of \"the Hermetic art\" or \"the Hermetic philosophy\". A famous use of the term in this broader sense is in the concept of Renaissance Hermeticism, which refers to the wide array of early modern philosophies inspired by Marsilio Ficino's (1433–1499) and Lodovico Lazzarelli's (1447–1500) translation of the Corpus Hermeticum, as well as by Paracelsus' (1494–1541) introduction of a new medical philosophy drawing upon the 'technical' Hermetica (i.e., astrological, alchemical, and magical Hermetica, such as the Emerald Tablet). In 1964, Frances A. Yates advanced the thesis that Renaissance Hermeticism, or what she called \"the Hermetic tradition\", had been a crucial factor in the development of modern science. While Yates's thesis has since been largely rejected, the important role played by the 'Hermetic' science of alchemy in the thought of such figures as Jan Baptist van Helmont (1580–1644), Robert Boyle (1627–1691) or Isaac Newton (1642–1727) is now widely recognized.",
+   "Throughout its history, Hermeticism was closely associated with the idea of a primeval, divine wisdom, revealed only to the most ancient of sages, such as Hermes Trismegistus. During the Renaissance, this evolved into the concept of a prisca theologia or \"ancient theology\", which asserted that there is a single, true theology which was given by God to some of the earliest humans, traces of which may still be found in various ancient systems of thought. Thinkers like Giovanni Pico della Mirandola (1463–1494) supposed that this 'ancient theology' could be reconstructed by studying what were then considered to be the most ancient writings still in existence, such as those attributed to Hermes, but also those attributed to other ancient sages such as Zoroaster, Orpheus, Pythagoras, and Plato, as well as anonymous works such as the Chaldean Oracles and the Kabbalah. This soon evolved into the idea, first proposed by Agostino Steuco (1497–1548), that one and the same divine truth may be found in the religious and philosophical traditions of different periods and places, all considered to be different manifestations of the same universal perennial philosophy. In this perennialist context, the term 'Hermetic' tended to lose even more of its specificity, eventually becoming a mere byword for the purported divine knowledge of the ancient Egyptians, especially as related to alchemy and magic. This generic and pseudo-historical use of the term was greatly popularized by nineteenth- and twentieth-century occultists, despite their occasional use of authentic Hermetic texts and concepts."
+  ]
+ },
+ "Emerald Tablet": {
+  "requested": "Emerald Tablet",
+  "summary": {
+   "title": "Emerald Tablet",
+   "displayTitle": "Emerald Tablet",
+   "description": "Hermetic text",
+   "extract": "\n\n\nThe Emerald Tablet, also known as the Smaragdine Table or the Tabula Smaragdina, is a compact and cryptic text traditionally attributed to the legendary Hellenistic figure Hermes Trismegistus. The earliest known versions are four Arabic recensions preserved in mystical and alchemical treatises between the 8th and 10th centuries CE—chiefly the Secret of Creation and the Secret of Secrets. It was often accompanied by a frame story about the discovery of an emerald tablet in Hermes' tomb.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Leipzig_tablet_text.jpg/330px-Leipzig_tablet_text.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 264,
+    "file": "Leipzig_tablet_text.jpg",
+    "artist": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Leipzig_tablet_text.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Leipzig_tablet_text.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1556,
+    "height": 1243
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Emerald_Tablet",
+   "kind": "standard"
+  },
+  "intro": [
+   "The Emerald Tablet, also known as the Smaragdine Table or the Tabula Smaragdina, is a compact and cryptic text traditionally attributed to the legendary Hellenistic figure Hermes Trismegistus. The earliest known versions are four Arabic recensions preserved in mystical and alchemical treatises between the 8th and 10th centuries CE—chiefly the Secret of Creation (Arabic: سر الخليقة, romanized: Sirr al-Khalīqa) and the Secret of Secrets (سرّ الأسرار, Sirr al-Asrār). It was often accompanied by a frame story about the discovery of an emerald tablet in Hermes' tomb.",
+   "From the 12th century onward, Latin translations—most notably the widespread so-called vulgate—introduced the text to Europe, where it attracted great scholarly interest. Medieval commentators such as Hortulanus interpreted it as a \"foundational text\" of alchemical instructions for producing the philosopher's stone and making gold. During the Renaissance, interpreters increasingly read the text through Neoplatonic, allegorical, and Christian lenses; and printers often paired it with an emblem that came to be regarded as a visual representation of the Tablet itself. Vernacular translations of the Latin vulgate also started to appear, such as an English translation prepared by Isaac Newton.",
+   "Following the 20th-century rediscovery of Arabic sources by Eric Holmyard and Julius Ruska, modern scholars continue to debate its origins. They agree that the Secret of Creation, the Tablet's earliest source and its likely original context, was either wholly or at least partly compiled from earlier Greek or Syriac materials. The Tablet remains influential in esotericism and occultism, where the phrase as above, so below (a paraphrase of its second verse) has become a popular maxim. It has also been taken up by Jungian psychologists, artists, and figures of pop culture, cementing its status as one of the best-known Hermetica."
+  ]
+ },
+ "Tarot": {
+  "requested": "Tarot",
+  "summary": {
+   "title": "Tarot",
+   "displayTitle": "Tarot",
+   "description": "Cards used for games or divination",
+   "extract": "Tarot is a set of playing cards used in Tarot card games and fortune-telling or divination. From at least the mid-15th century, the tarot was used to play trick-taking card games such as Tarocchini. From their Italian roots, tarot games spread to most of Europe, evolving into new forms including German Grosstarok and modern examples such as French Tarot and Austrian Königrufen.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Print%2C_playing-card_%28BM_1904%2C0511.47.1-78_3%29.jpg/330px-Print%2C_playing-card_%28BM_1904%2C0511.47.1-78_3%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 213,
+    "file": "Print,_playing-card_(BM_1904,0511.47.1-78_3).jpg",
+    "artist": "After: Nicolas Conver\n\nPublished by: De La Rue\nPrinted by: Emrik &amp; Binger",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1904,0511.47.1-78_3).jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Print%2C_playing-card_%28BM_1904%2C0511.47.1-78_3%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1000,
+    "height": 645
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Tarot",
+   "kind": "standard"
+  },
+  "intro": [
+   "Tarot (, first known as trionfi and later as tarocchi or tarocks) is a set of playing cards used in Tarot card games and fortune-telling or divination. From at least the mid-15th century, the tarot was used to play trick-taking card games such as Tarocchini. From their Italian roots, tarot games spread to most of Europe, evolving into new forms including German Grosstarok and modern examples such as French Tarot and Austrian Königrufen.",
+   "Tarot is commonly found in many countries, especially in English- and Spanish-speaking countries where tarot games are not as widely played,  in the form of specially designed cartomantic decks used primarily for tarot card reading, in which each card corresponds to an assigned archetype or interpretation for divination, fortune-telling or for other non-gaming uses.",
+   "The emergence of custom decks for use in divination via tarot card reading and cartomancy began after French occultists made elaborate, but unsubstantiated, claims about their history and meaning in the late 18th century. Thus, there are two distinct types of tarot packs in circulation: those used for card games and those used for divination. However, some older patterns, such as the Tarot de Marseille and the Swiss 1JJ Tarot, originally intended for playing card games, are also used for cartomancy.",
+   "Tarot has four suits that vary by region: French suits are used in western, central and eastern Europe, and Latin suits in southern Europe. Each suit has 14 cards: ten pip cards numbering from one (or Ace) to ten; and four face cards: King, Queen, Knight, and Jack/Knave/Page. In addition, the tarot also has a separate 21-card trump suit and a single card known as the Fool. Depending on the game, the Fool may act as the top trump or may be played to avoid following suit. These tarot cards are still used throughout much of Europe to play trick-taking card games."
+  ]
+ },
+ "Grimoire": {
+  "requested": "Grimoire",
+  "summary": {
+   "title": "Grimoire",
+   "displayTitle": "Grimoire",
+   "description": "Book of magic spells, invocations, and talismans",
+   "extract": "A grimoire, also known as a manual of sorcery, magic book, or a spellbook, is a textbook of magic, typically including instructions on how to create magical objects like talismans and amulets; how to perform magical spells, charms, and divination; and how to summon or invoke supernatural entities such as angels, spirits, deities, and demons. In many cases, the books themselves are believed to be imbued with magical powers. The only contents found in a grimoire are information on spells, rituals, the preparation of magical tools, and lists of ingredients and their magical correspondences. In this manner, while all books on magic could be thought of as grimoires, not all magical books should be thought of as grimoires.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kat_nr_062_Svartkonstbok%2C_fr%C3%A5n_Island_-_KMB_-_16000300015519_%28cropped%29.jpg/330px-Kat_nr_062_Svartkonstbok%2C_fr%C3%A5n_Island_-_KMB_-_16000300015519_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 241,
+    "file": "Kat_nr_062_Svartkonstbok,_från_Island_-_KMB_-_16000300015519_(cropped).jpg",
+    "artist": "Bengt A. Lundberg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Kat_nr_062_Svartkonstbok,_fr%C3%A5n_Island_-_KMB_-_16000300015519_(cropped).jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Kat_nr_062_Svartkonstbok%2C_fr%C3%A5n_Island_-_KMB_-_16000300015519_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 650,
+    "height": 475
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Grimoire",
+   "kind": "standard"
+  },
+  "intro": [
+   "A grimoire (), also known as a manual of sorcery, magic book, or a spellbook, is a textbook of magic, typically including instructions on how to create magical objects like talismans and amulets; how to perform magical spells, charms, and divination; and how to summon or invoke supernatural entities such as angels, spirits, deities, and demons. In many cases, the books themselves are believed to be imbued with magical powers. The only contents found in a grimoire are information on spells, rituals, the preparation of magical tools, and lists of ingredients and their magical correspondences. In this manner, while all books on magic could be thought of as grimoires, not all magical books should be thought of as grimoires.",
+   "While the term grimoire is originally European—and many Europeans throughout history, particularly ceremonial magicians and cunning folk, have used grimoires—the historian Owen Davies has noted that similar books can be found all around the world, ranging from Jamaica to Sumatra. He has also noted that in this sense, the world's first grimoires were created in Europe and the ancient Near East."
+  ]
+ },
+ "John Dee": {
+  "requested": "John Dee",
+  "summary": {
+   "title": "John Dee",
+   "displayTitle": "John Dee",
+   "description": "English scientist and occultist (1527–1608/09)",
+   "extract": "John Dee was an English mathematician, astronomer, teacher, astrologer, occultist, and alchemist. He was the court astronomer for, and advisor to, Elizabeth I, and spent much of his time on alchemy, divination, and Hermetic philosophy. As an antiquarian, he had one of the largest libraries in England at the time. As a political advisor, he advocated the foundation of English colonies in the New World to form a \"British Empire\", a term he is credited with coining.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/John_Dee_Ashmolean.jpg/330px-John_Dee_Ashmolean.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 330,
+    "file": "John_Dee_Ashmolean.jpg",
+    "artist": "Unidentified painter",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:John_Dee_Ashmolean.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/40/John_Dee_Ashmolean.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 2880,
+    "height": 2880
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/John_Dee",
+   "kind": "standard"
+  },
+  "intro": [
+   "John Dee (13 July 1527 – December 1608 or March 1609) was an English mathematician, astronomer, teacher, astrologer, occultist, and alchemist. He was the court astronomer for, and advisor to, Elizabeth I, and spent much of his time on alchemy, divination, and Hermetic philosophy. As an antiquarian, he had one of the largest libraries in England at the time. As a political advisor, he advocated the foundation of English colonies in the New World to form a \"British Empire\", a term he is credited with coining.",
+   "Dee eventually left Elizabeth's service and went on a quest for knowledge of the occult and supernatural. He aligned himself with several individuals who may have been charlatans, travelled through Europe, and was accused of spying for the English Crown. Upon his return to England, he found his home and library vandalised. He eventually returned to the Queen's service, but was turned away when she was succeeded by James I. He died in poverty in London, and his gravesite is unknown."
+  ]
+ },
+ "Voynich manuscript": {
+  "requested": "Voynich manuscript",
+  "summary": {
+   "title": "Voynich manuscript",
+   "displayTitle": "Voynich manuscript",
+   "description": "15th-century codex in an unknown script",
+   "extract": "The Voynich manuscript is an illustrated codex, hand-written in an undeciphered script referred to as \"Voynichese\". Carbon dating and stylistic analyses indicate it may have been composed in the early 15th century (1404–1438) by someone in or from the area around modern-day Southern Germany, Switzerland and Northern Italy. However, scholars currently lack the translation and context needed to either properly entertain or eliminate any of the possibilities regarding its origin, authorship and purpose. Hypotheses range from a script for a natural language or constructed language, an unreadable code, cipher, or other form of cryptography, or perhaps a hoax, reference work, glossolalia, or work of fiction.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Voynich_Manuscript_%2832%29.jpg/330px-Voynich_Manuscript_%2832%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 443,
+    "file": "Voynich_Manuscript_(32).jpg",
+    "artist": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Voynich_Manuscript_(32).jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/93/Voynich_Manuscript_%2832%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1143,
+    "height": 1536
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Voynich_manuscript",
+   "kind": "standard"
+  },
+  "intro": [
+   "The Voynich manuscript (, VOY-nitch) is an illustrated codex, hand-written in an undeciphered script referred to as \"Voynichese\". Carbon dating and stylistic analyses indicate it may have been composed in the early 15th century (1404–1438) by someone in or from the area around modern-day Southern Germany, Switzerland and Northern Italy (at the time all part of the Holy Roman Empire). However, scholars currently lack the translation and context needed to either properly entertain or eliminate any of the possibilities regarding its origin, authorship and purpose. Hypotheses range from a script for a natural language or constructed language, an unreadable code, cipher, or other form of cryptography, or perhaps a hoax, reference work (i.e. folkloric index or compendium), glossolalia, or work of fiction (e.g. science fantasy or mythopoeia, metafiction, and speculative fiction).",
+   "The first confirmed owner was Georg Baresch, a 17th-century alchemist from Prague. The manuscript is named after Wilfrid Voynich, a Polish book dealer who purchased it in 1912. The manuscript consists of around 240 pages, but there is evidence that some of the pages are missing. The text is written from left to right, and some pages are foldable sheets of varying sizes. Most of the pages have fantastical illustrations and diagrams, some crudely coloured, with sections of the manuscript showing people, unidentified plants and astrological symbols. Since 1969, it has been held in Yale University's Beinecke Rare Book and Manuscript Library. In 2020, Yale University published the entire manuscript online in its digital library.",
+   "The Voynich manuscript has been studied by both professional and amateur cryptographers, including American and British codebreakers from both World War I and World War II. Codebreakers Prescott Currier, William Friedman, Elizebeth Friedman, and John Tiltman were unsuccessful. The manuscript has never been demonstrably deciphered, and none of the proposed hypotheses have been independently verified. The mystery of its meaning and origin has excited speculation and provoked study."
+  ]
+ },
+ "Rosicrucianism": {
+  "requested": "Rosicrucianism",
+  "summary": {
+   "title": "Rosicrucianism",
+   "displayTitle": "Rosicrucianism",
+   "description": "17th-century European spiritual movement",
+   "extract": "Rosicrucianism is a spiritual and cultural movement influenced by Esoteric Christianity and Hermeticism that arose in early modern Europe in the early 17th century after the publication of several texts announcing to the world a new secret society. Rosicrucianism is symbolized by the Rose Cross or Rosy Cross. There have been several Rosicrucian organizations since the Rosicrucians appeared as characters from literary works, including the Order of the Golden and Rosy Cross (1750s–1790s), the Societas Rosicruciana in Anglia (1865–present), and the Hermetic Order of the Golden Dawn (1887–1903).",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Rose_Cross.png/330px-Rose_Cross.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 474,
+    "file": "Rose_Cross.png",
+    "artist": "PapaRappa97",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Rose_Cross.png"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Rose_Cross.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1600,
+    "height": 2300
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Rosicrucianism",
+   "kind": "standard"
+  },
+  "intro": [
+   "Rosicrucianism () is a spiritual and cultural movement influenced by Esoteric Christianity and Hermeticism that arose in early modern Europe in the early 17th century after the publication of several texts announcing to the world a new secret society. Rosicrucianism is symbolized by the Rose Cross or Rosy Cross. There have been several Rosicrucian (or Rosicrucian-inspired) organizations since the Rosicrucians appeared as characters from literary works, including the Order of the Golden and Rosy Cross (1750s–1790s), the Societas Rosicruciana in Anglia (1865–present), and the Hermetic Order of the Golden Dawn (1887–1903).",
+   "Initially, the Rosicrucians were not supposed to be real people. The first \"real\" Rosicrucians appeared in the 18th century, probably in 1763."
+  ]
+ },
+ "Paracelsus": {
+  "requested": "Paracelsus",
+  "summary": {
+   "title": "Paracelsus",
+   "displayTitle": "Paracelsus",
+   "description": "Swiss physician, philosopher, theologian, and alchemist (c. 1493 – 1541)",
+   "extract": "Theophrastus Bombast von Hohenheim, known as Paracelsus, was a Swiss physician, alchemist, lay theologian, and philosopher of the German Renaissance.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Aureolus_Theophrastus_Bombastus_von_Hohenheim_%28Paracelsus%29._Wellcome_V0004455.jpg/330px-Aureolus_Theophrastus_Bombastus_von_Hohenheim_%28Paracelsus%29._Wellcome_V0004455.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 414,
+    "file": "Aureolus_Theophrastus_Bombastus_von_Hohenheim_(Paracelsus)._Wellcome_V0004455.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Aureolus_Theophrastus_Bombastus_von_Hohenheim_(Paracelsus)._Wellcome_V0004455.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/25/Aureolus_Theophrastus_Bombastus_von_Hohenheim_%28Paracelsus%29._Wellcome_V0004455.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 2361,
+    "height": 2964
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Paracelsus",
+   "kind": "standard"
+  },
+  "intro": [
+   "Theophrastus Bombast von Hohenheim (10 November 1493 – 24 September 1541), known as Paracelsus, was a Swiss physician, alchemist, lay theologian, and philosopher of the German Renaissance.",
+   "He was a pioneer in several aspects of the medical revolution of the Renaissance, emphasizing the value of observation in combination with received wisdom. He is credited as the \"father of toxicology\". Paracelsus also had a substantial influence as a prophet or diviner, his \"Prognostications\" being studied by Rosicrucians in the 17th century. Paracelsianism is the early modern medical movement inspired by the study of his works."
+  ]
+ },
+ "Yggdrasil": {
+  "requested": "Yggdrasil",
+  "summary": {
+   "title": "Yggdrasil",
+   "displayTitle": "Yggdrasil",
+   "description": "Immense tree in Norse cosmology",
+   "extract": "Yggdrasil is an immense and central sacred tree in Norse cosmology. Around it exists all else, including the Nine Worlds.",
+   "pageUrl": "https://en.wikipedia.org/wiki/Yggdrasil",
+   "kind": "standard"
+  },
+  "intro": [
+   "Yggdrasil (from Old Norse  Yggdrasill) is an immense and central sacred tree in Norse cosmology. Around it exists all else, including the Nine Worlds.",
+   "Yggdrasil is attested in the Poetic Edda compiled in the 13th century from earlier traditional sources, and in the Prose Edda compiled in the 13th century by Snorri Sturluson. In both sources, Yggdrasil is an immense ash tree that is central to the cosmos and considered very holy. The gods go to Yggdrasil daily to assemble at their traditional governing assemblies. The branches of Yggdrasil extend far into the heavens, and the tree is supported by three roots that extend far away into other locations; one to the well Urðarbrunnr in the heavens, one to the spring Hvergelmir, and another to the well Mímisbrunnr. Creatures live within Yggdrasil, including the dragon Níðhöggr, the squirrel Ratatoskr, the hawk Veðrfölnir, and the stags Dáinn, Dvalinn, Duneyrr and Duraþrór.",
+   "Scholars generally consider Hoddmímis holt, Mímameiðr, and Læraðr to be other names for the tree. The tree is an example of sacred trees and groves in Germanic paganism and mythology, and scholars in the field of Germanic philology have long discussed its implications."
+  ]
+ },
+ "Ragnarök": {
+  "requested": "Ragnarök",
+  "summary": {
+   "title": "Ragnarök",
+   "displayTitle": "Ragnarök",
+   "description": "End times in Norse mythology",
+   "extract": "In Norse mythology, Ragnarök is a foretold series of impending events, including a great battle in which numerous great Norse mythological figures will perish ; it will entail a catastrophic series of natural disasters, including the burning of the world, and culminate in the submersion of the world underwater. After these events, the world will rise again, cleansed and fertile, the surviving and returning gods will meet, and the world will be repopulated by two human survivors, Líf and Lífþrasir. Ragnarök is an important event in Norse mythology and has been the subject of scholarly discourse and theory in the history of Germanic studies.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Stave_church_Urnes%2C_craving_detail_1.jpg/330px-Stave_church_Urnes%2C_craving_detail_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 497,
+    "file": "Stave_church_Urnes,_craving_detail_1.jpg",
+    "artist": "Micha L. Rieser",
+    "license": "Attribution",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Stave_church_Urnes,_craving_detail_1.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Stave_church_Urnes%2C_craving_detail_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 2848,
+    "height": 4288
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Ragnar%C3%B6k",
+   "kind": "standard"
+  },
+  "intro": [
+   "In Norse mythology, Ragnarök (also Ragnarok;   RAG-nə-rok or  RAHG-; Old Norse: Ragnarǫk [ˈrɑɣnɑˌrɒk]) is a foretold series of impending events, including a great battle in which numerous great Norse mythological figures will perish (including the gods Odin, Thor, Týr, Freyr, Heimdall, and Loki); it will entail a catastrophic series of natural disasters, including the burning of the world, and culminate in the submersion of the world underwater. After these events, the world will rise again, cleansed and fertile, the surviving and returning gods will meet, and the world will be repopulated by two human survivors, Líf and Lífþrasir. Ragnarök is an important event in Norse mythology and has been the subject of scholarly discourse and theory in the history of Germanic studies.",
+   "The event is attested primarily in the Poetic Edda, compiled in the 13th century from earlier traditional sources, and the Prose Edda, written in the 13th century by Snorri Sturluson. In the Prose Edda and in a single poem in the Poetic Edda, the event is referred to as Ragnarøkkr (Old Norse for 'Twilight of the Gods'), a usage popularised by 19th-century composer Richard Wagner with the title of the last of his Der Ring des Nibelungen operas, Götterdämmerung (1876), which is \"Twilight of the Gods\" in German."
+  ]
+ },
+ "Epic of Gilgamesh": {
+  "requested": "Epic of Gilgamesh",
+  "summary": {
+   "title": "Epic of Gilgamesh",
+   "displayTitle": "Epic of Gilgamesh",
+   "description": "Epic poem from Mesopotamia",
+   "extract": "The Epic of Gilgamesh is an epic from ancient Mesopotamia that is the world's oldest surviving example of narrative literature. The literary history of Gilgamesh begins with five Sumerian poems about Gilgamesh, king of Uruk, some of which may date to the Third Dynasty of Ur. These independent stories were later used as source material for a combined epic in Akkadian. The first surviving version of this combined epic, known as the \"Old Babylonian\" version, dates to the 18th century BCE and is titled after its incipit, Shūtur eli sharrī. Only a few tablets of it have survived. The later Standard Babylonian version compiled by Sîn-lēqi-unninni dates to somewhere between the 13th and 10th centuries BCE and bears the incipit Sha naqba īmuru. About two-thirds of this longer, 12-tablet version has been recovered. Some of the best copies were discovered in the library ruins of the 7th-century BCE Assyrian King Ashurbanipal.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/British_Museum_Flood_Tablet.jpg/330px-British_Museum_Flood_Tablet.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 373,
+    "file": "British_Museum_Flood_Tablet.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Tablet.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/7a/British_Museum_Flood_Tablet.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1005,
+    "height": 1137
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh",
+   "kind": "standard"
+  },
+  "intro": [
+   "The Epic of Gilgamesh () is an epic from ancient Mesopotamia that is the world's oldest surviving example of narrative literature. The literary history of Gilgamesh begins with five Sumerian poems about Gilgamesh, king of Uruk, some of which may date to the Third Dynasty of Ur (c. 2100 BCE). These independent stories were later used as source material for a combined epic in Akkadian. The first surviving version of this combined epic, known as the \"Old Babylonian\" version, dates to the 18th century BCE and is titled after its incipit, Shūtur eli sharrī (\"Surpassing All Other Kings\"). Only a few tablets of it have survived. The later Standard Babylonian version compiled by Sîn-lēqi-unninni dates to somewhere between the 13th and 10th centuries BCE and bears the incipit Sha naqba īmuru (\"He Who Saw the Deep(s)\", lit. \"He Who Sees the Unknown\"). About two-thirds of this longer, 12-tablet version has been recovered. Some of the best copies were discovered in the library ruins of the 7th-century BCE Assyrian King Ashurbanipal.",
+   "The first part of the story discusses Gilgamesh, king of Uruk, and Enkidu, a wild man created by the gods to stop Gilgamesh from oppressing his people. After Enkidu becomes civilized through sexual initiation with Shamhat, he travels to Uruk, where he challenges Gilgamesh to a test of strength. Gilgamesh wins the contest; nonetheless, the two become friends. Together, they make a six-day journey to the legendary Cedar Forest, slay its guardian, Humbaba, and cut down the sacred cedar. The goddess Ishtar sends the Bull of Heaven to punish Gilgamesh for spurning her advances. Gilgamesh and Enkidu kill it, insulting Ishtar in the process. The gods sentence Enkidu to death by giving him a fatal illness.",
+   "In the second part of the epic, distress over Enkidu's death causes Gilgamesh to undertake a long and perilous journey to discover the secret of eternal life. Finally, he meets Utnapishtim and his wife, the only humans to survive the flood triggered by the gods (cf. Atra-Hasis). Gilgamesh learns from him that \"Life, which you look for, you will never find. For when the gods created man, they let death be his share, and life withheld in their own hands\".",
+   "The epic is regarded as a foundational work in religion and the tradition of heroic sagas, with Gilgamesh the prototype for later heroes such as Heracles (Hercules) and the epic influencing Homeric epics. It has been translated into many languages and features in several works of popular fiction."
+  ]
+ },
+ "Orpheus": {
+  "requested": "Orpheus",
+  "summary": {
+   "title": "Orpheus",
+   "displayTitle": "Orpheus",
+   "description": "Greek mythological figure",
+   "extract": "In Greek mythology, Orpheus was a Thracian bard, legendary musician and prophet. He was also a renowned poet and, according to legend, travelled with Jason and the Argonauts in search of the Golden Fleece, and descended into the underworld to recover his lost wife, Eurydice.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/DSC00355_-_Orfeo_%28epoca_romana%29_-_Foto_G._Dall%27Orto.jpg/330px-DSC00355_-_Orfeo_%28epoca_romana%29_-_Foto_G._Dall%27Orto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 350,
+    "file": "DSC00355_-_Orfeo_(epoca_romana)_-_Foto_G._Dall'Orto.jpg",
+    "artist": "Giovanni Dall'Orto",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:DSC00355_-_Orfeo_(epoca_romana)_-_Foto_G._Dall%27Orto.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d7/DSC00355_-_Orfeo_%28epoca_romana%29_-_Foto_G._Dall%27Orto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1507,
+    "height": 1600
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Orpheus",
+   "kind": "standard"
+  },
+  "intro": [
+   "In Greek mythology, Orpheus ( ; Ancient Greek: Ὀρφεύς, classical pronunciation: [or.pʰeú̯s]) was a Thracian bard, legendary musician and prophet. He was also a renowned poet and, according to legend, travelled with Jason and the Argonauts in search of the Golden Fleece, and descended into the underworld to recover his lost wife, Eurydice.",
+   "The major stories about him are centered on his ability to charm all living things and even stones with his music (the usual scene in Orpheus mosaics), his attempt to retrieve his wife Eurydice from the underworld, and his death at the hands of the maenads of Dionysus, who got tired of his mourning for his late wife Eurydice. As an archetype of the inspired singer, Orpheus is one of the most significant figures in the reception of classical mythology in Western culture, portrayed or alluded to in countless forms of art and popular culture including poetry, film, opera, music, and painting.",
+   "For the Greeks, Orpheus was a founder and prophet of the so-called \"Orphic\" mysteries. He was credited with the composition of a number of works, among which are a number of now-lost theogonies, including the theogony commented upon in the Derveni papyrus, as well as extant works such the Orphic Hymns, the Orphic Argonautica, and the Lithica. Shrines containing purported relics of Orpheus were regarded as oracles."
+  ]
+ },
+ "Baba Yaga": {
+  "requested": "Baba Yaga",
+  "summary": {
+   "title": "Baba Yaga",
+   "displayTitle": "Baba Yaga",
+   "description": "Slavic mythological figure",
+   "extract": "Baba Yaga is a female character from Slavic folklore who has two contrasting roles. In some narratives, she is described as a repulsive or ferocious-looking old woman who fries and eats children, while in others she is depicted as a nice old woman who helps the hero. Both versions often depict her as a witch. She is often associated with forest wildlife. Her distinctive traits are flying around in a wooden mortar, wielding a pestle, and dwelling deep in the forest in a hut with chicken legs.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%91%D0%B0%D0%B1%D0%B0-%D1%8F%D0%B3%D0%B0_3.jpg/330px-%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%91%D0%B0%D0%B1%D0%B0-%D1%8F%D0%B3%D0%B0_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 459,
+    "file": "Сказка_Баба-яга_3.jpg",
+    "artist": "Богатов Николай Алексеевич",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%91%D0%B0%D0%B1%D0%B0-%D1%8F%D0%B3%D0%B0_3.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6c/%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%91%D0%B0%D0%B1%D0%B0-%D1%8F%D0%B3%D0%B0_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 719,
+    "height": 1001
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Baba_Yaga",
+   "kind": "standard"
+  },
+  "intro": [
+   "Baba Yaga is a female character (or one of a trio of sisters of the same name) from Slavic folklore who has two contrasting roles. In some narratives, she is described as a repulsive or ferocious-looking old woman who fries and eats children, while in others she is depicted as a nice old woman who helps the hero. Both versions often depict her as a witch. She is often associated with forest wildlife. Her distinctive traits are flying around in a wooden mortar, wielding a pestle, and dwelling deep in the forest in a hut with chicken legs."
+  ]
+ },
+ "Kitsune": {
+  "requested": "Kitsune",
+  "summary": {
+   "title": "Kitsune",
+   "displayTitle": "Kitsune",
+   "description": "Fox spirits in Japanese folklore",
+   "extract": "The kitsune , in popular Japanese folklore, is a fox or fox spirit which possesses the supernatural ability to shapeshift or bewitch other life forms.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Yoshitoshi_-_100_Aspects_of_the_Moon_-_91.jpg/330px-Yoshitoshi_-_100_Aspects_of_the_Moon_-_91.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 484,
+    "file": "Yoshitoshi_-_100_Aspects_of_the_Moon_-_91.jpg",
+    "artist": "Yoshitoshi",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_91.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/27/Yoshitoshi_-_100_Aspects_of_the_Moon_-_91.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1683,
+    "height": 2466
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Kitsune",
+   "kind": "standard"
+  },
+  "intro": [
+   "The kitsune (狐, きつね; IPA: [ki̥tsɯne] ), in popular Japanese folklore, is a fox or fox spirit which possesses the supernatural ability to shapeshift or bewitch other life forms."
+  ]
+ },
+ "Selkie": {
+  "requested": "Selkie",
+  "summary": {
+   "title": "Selkie",
+   "displayTitle": "Selkie",
+   "description": "Mythological creature",
+   "extract": "Selkies are mythological creatures that can shapeshift between seal and human forms by removing or putting on their seal skin. They feature prominently in the oral traditions and mythology of various cultures, especially those of Celtic and Norse origin. The term \"selkie\" derives from the Scots word for \"seal\", and is also spelled as silkies, sylkies, or selchies. Selkies are sometimes referred to as selkie folk, meaning \"seal folk\". Selkies are mainly associated with the Northern Isles of Scotland, where they are said to live as seals in the sea but shed their skin to become human on land.",
+   "thumbnail": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Faroese_stamp_585_the_seal_woman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 226,
+    "height": 317,
+    "file": "Faroese_stamp_585_the_seal_woman.jpg",
+    "artist": "Edward Fuglø, Postverk Føroya",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Faroese_stamp_585_the_seal_woman.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Faroese_stamp_585_the_seal_woman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 226,
+    "height": 317
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Selkie",
+   "kind": "standard"
+  },
+  "intro": [
+   "Selkies are mythological creatures that can shapeshift between seal and human forms by removing or putting on their seal skin. They feature prominently in the oral traditions and mythology of various cultures, especially those of Celtic and Norse origin. The term \"selkie\" derives from the Scots word for \"seal\", and is also spelled as silkies, sylkies, or selchies. Selkies are sometimes referred to as selkie folk (Scots: selkie fowk), meaning \"seal folk\". Selkies are mainly associated with the Northern Isles of Scotland, where they are said to live as seals in the sea but shed their skin to become human on land.",
+   "Selkies have a dual nature: they can be friendly and helpful to humans, but they can also be dangerous and vengeful. Selkies are often depicted as attractive and seductive in human form, and many stories involve selkies having romantic or sexual relationships with humans, sometimes resulting in children. Selkies can also be coerced or tricked into marrying humans, usually by someone who steals and hides their seal skin, preventing them from returning to the sea. Such marriages are often unhappy, as the selkie always longs for the sea and may eventually escape if they find their skin.",
+   "Selkies have counterparts in other cultures. They are sometimes confused with other seal-like creatures, such as the mermaids or the finfolk. Selkies have inspired many works of art, literature, music, and film."
+  ]
+ },
+ "Banshee": {
+  "requested": "Banshee",
+  "summary": {
+   "title": "Banshee",
+   "displayTitle": "Banshee",
+   "description": "Female spirit in Irish mythology",
+   "extract": "\n\nA banshee is a female spirit in Irish folklore who heralds the death of a family member, usually by screaming, wailing, shrieking, or keening. Her name is connected to the mythologically important tumuli or \"mounds\" that dot the Irish countryside, which are known as síde in Old Irish.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Banshee.jpg/330px-Banshee.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 225,
+    "file": "Banshee.jpg",
+    "artist": "W.H. Brooke",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Banshee.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/89/Banshee.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1600,
+    "height": 1093
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Banshee",
+   "kind": "standard"
+  },
+  "intro": [
+   "A banshee ( BAN-shee; Modern Irish bean sí [bʲanˠ ˈʃiː], from Old Irish: ben síde [bʲen ˈʃiːðʲe], \"woman of the fairy mound\" or \"fairy woman\") is a female spirit in Irish folklore who heralds the death of a family member, usually by screaming, wailing, shrieking, or keening. Her name is connected to the mythologically important tumuli or \"mounds\" that dot the Irish countryside, which are known as síde (singular síd) in Old Irish."
+  ]
+ },
+ "Mahabharata": {
+  "requested": "Mahabharata",
+  "summary": {
+   "title": "Mahabharata",
+   "displayTitle": "Mahabharata",
+   "description": "Ancient smṛti text and Sanskrit epic",
+   "extract": "The Mahābhārata is one of the two major Sanskrit epics of ancient India revered in Hinduism, the other being the Ramayana. Both are considered smṛti and itihasa texts. The Mahābhārata narrates the events around the Kurukshetra War, while also discussing philosophical concepts, such as the four \"goals of life\" or puruṣārtha. A principal element of the Mahābhārata is the Bhagavad Gita, which is a prominent sacred text in Hindu traditions.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Kurukshetra.jpg/330px-Kurukshetra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 230,
+    "file": "Kurukshetra.jpg",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Kurukshetra.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/81/Kurukshetra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 614,
+    "height": 428
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Mahabharata",
+   "kind": "standard"
+  },
+  "intro": [
+   "The Mahābhārata ( mə-HAH-BAR-ə-tə, MAH-hə-; Sanskrit: महाभारतम्, IAST: Mahābhāratam, pronounced [mɐɦaːˈbʱaːrɐt̪ɐm], 'Great Bharata') is one of the two major Sanskrit epics of ancient India revered in Hinduism, the other being the Ramayana. Both are considered smṛti and itihasa texts. The Mahābhārata narrates the events around the Kurukshetra War, while also discussing philosophical concepts, such as the four \"goals of life\" or puruṣārtha. A principal element of the Mahābhārata is the Bhagavad Gita, which is a prominent sacred text in Hindu traditions.",
+   "The Mahābhārata recounts the events of the dynastic struggle for the throne of Hastinapura, that leads to the battle of Kurukshetra, a war of succession between princely cousins, the Kauravas and the Pāṇḍavas. The multiple stories in the Mahābhārata include the story of Damayanti, Shakuntala, Pururava and Urvashi, Savitri and Satyavan, Kacha and Devayani, Rishyasringa and an abbreviated version of the Rāmāyaṇa. The epic theorizes about dharmayuddha, \"just war\", and the Bhagavad Gita discusses the Vedic concept of dharma (duty, rightful action) in a dialogue between the Pandava prince Arjuna and his charioteer guide Krishna.",
+   "Traditionally, the authorship of the Mahābhārata is attributed to Vyāsa. There have been many attempts to unravel its historical growth and compositional layers. The bulk of the Mahābhārata was probably compiled between the 3rd century BCE and the 3rd century CE, with the oldest preserved parts not much older than around 400 BCE. The text probably reached its final form by the early Gupta period (c. 4th century CE).",
+   "The title is translated as \"Great Bharat (India)\", or \"the story of the great descendants of Bharata\", or as \"The Great Indian Tale\". The Mahābhārata is one of the longest epic poems known. Its longest version consists of over 100,000 shlokas (verses) or over 200,000 individual lines (each shloka is a couplet), and long prose passages. At about 1.8 million words in total, the Mahābhārata is roughly ten times the length of the Iliad and the Odyssey combined, or about four times the length of the Rāmāyaṇa, albeit more than 2.5 times shorter than the world's longest poem, The Epic of Manas. Within the Indian tradition it is sometimes called the fifth Veda."
+  ]
+ },
+ "Nāga": {
+  "requested": "Nāga",
+  "summary": {
+   "title": "Nāga",
+   "displayTitle": "Nāga",
+   "description": "Legendary beings in the cultures and religions of tropical Asia",
+   "extract": "In various Asian religious traditions, the Nāgas are a divine or semi-divine race of half-human, half-serpent beings that reside in the netherworld (Patala), and can occasionally take human or part-human form, or are so depicted in art. Furthermore, nāgas are also known as dragons and water spirits. A female nāga is called a Nagini. According to legend, they are the children of the sage Kashyapa and Kadru. Rituals devoted to these supernatural beings have been taking place throughout South Asia for at least 2,000 years. They are principally depicted in three forms: as entirely human with snakes on the heads and necks, as common serpents, or as half-human, half-snake beings in Hinduism and Buddhism.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Naga182.JPG/330px-Naga182.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 628,
+    "file": "Naga182.JPG",
+    "artist": "Mohonu at English Wikipedia",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Naga182.JPG"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/19/Naga182.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 397,
+    "height": 756
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/N%C4%81ga",
+   "kind": "standard"
+  },
+  "intro": [
+   "In various Asian religious traditions, the Nāgas (Sanskrit: नाग, romanized: Nāga) are a divine or semi-divine race of half-human, half-serpent beings that reside in the netherworld (Patala), and can occasionally take human or part-human form, or are so depicted in art. Furthermore, nāgas are also known as dragons and water spirits. A female nāga is called a Nagini (Hindi: नागिन nāgin). According to legend, they are the children of the sage Kashyapa and Kadru. Rituals devoted to these supernatural beings have been taking place throughout South Asia for at least 2,000 years. They are principally depicted in three forms: as entirely human with snakes on the heads and necks, as common serpents, or as half-human, half-snake beings in Hinduism and Buddhism.",
+   "Nagaraja is the title given to the king of the nagas. Narratives of these beings hold cultural significance in the mythological traditions of many South Asian and Southeast Asian cultures, and within Hinduism and Buddhism. Communities such as the Nagavamshi, Khmer and Sri Lankan Tamils claim descent from this race."
+  ]
+ },
+ "Library of Alexandria": {
+  "requested": "Library of Alexandria",
+  "summary": {
+   "title": "Library of Alexandria",
+   "displayTitle": "Library of Alexandria",
+   "description": "Library in ancient Alexandria, Egypt",
+   "extract": "The Library of Alexandria in Alexandria, Egypt, was one of the largest and most significant libraries of the ancient world. The library was part of a larger research institution called the Mouseion, which was dedicated to the Muses, the nine goddesses of the arts. The idea of the library in Alexandria may have been proposed by Demetrius of Phalerum, an exiled Athenian statesman living in Alexandria, to Ptolemy I Soter, who may have established plans for the library, but the library itself was probably not built until the reign of his son Ptolemy II Philadelphus. The library quickly acquired many papyrus scrolls, owing largely to the Ptolemaic kings' aggressive and well-funded policies for procuring texts. It is unknown how many scrolls were housed at any given time at the Library of Alexandria, but estimates range from 40,000 to 700,000.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ancientlibraryalex.jpg/330px-Ancientlibraryalex.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 336,
+    "file": "Ancientlibraryalex.jpg",
+    "artist": "O. Von Corven",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Ancientlibraryalex.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/64/Ancientlibraryalex.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1072,
+    "height": 1090
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Library_of_Alexandria",
+   "kind": "standard"
+  },
+  "intro": [
+   "The Library of Alexandria (a.k.a. the Great Library) in Alexandria, Egypt, was one of the largest and most significant libraries of the ancient world. The library was part of a larger research institution called the Mouseion, which was dedicated to the Muses, the nine goddesses of the arts. The idea of the library in Alexandria may have been proposed by Demetrius of Phalerum, an exiled Athenian statesman living in Alexandria, to Ptolemy I Soter, who may have established plans for the library, but the library itself was probably not built until the reign of his son Ptolemy II Philadelphus. The library quickly acquired many papyrus scrolls, owing largely to the Ptolemaic kings' aggressive and well-funded policies for procuring texts. It is unknown how many scrolls were housed at any given time at the Library of Alexandria, but estimates range from 40,000 to 700,000.",
+   "Alexandria came to be regarded as the capital of knowledge and learning in part because of the Great Library. Many important and influential scholars worked at the Library during the third and second centuries BC, including: Zenodotus of Ephesus, who worked towards standardizing the works of Homer; Callimachus, who wrote the Pinakes, sometimes considered the world's first library catalog; Apollonius of Rhodes, who composed the epic poem the Argonautica; Eratosthenes of Cyrene, who calculated the circumference of the earth within a few hundred kilometers of accuracy; Hero of Alexandria, who documented the first recorded steam engine; Aristophanes of Byzantium, who invented the system of Greek diacritics and was the first to divide poetic texts into lines; and Aristarchus of Samothrace, who produced the definitive texts of the Homeric poems as well as extensive commentaries on them. During the reign of Ptolemy III Euergetes, a daughter library was established in the Serapeum, a temple to the Greco-Egyptian god Serapis.",
+   "The influence of the Library declined gradually over the course of several centuries. This decline began with the purging of intellectuals from Alexandria in 145 BC during the reign of Ptolemy VIII Physcon, which resulted in Aristarchus of Samothrace, the head librarian, resigning and exiling himself to Cyprus. Many other scholars, including Dionysius Thrax and Apollodorus of Athens, fled to other cities, where they continued teaching and conducting scholarship.",
+   "The Library of Alexandria, or part of its collection, was burned by Julius Caesar during his civil war in 48 BC, but it is unclear how much was actually destroyed, and it seems to have either survived or been rebuilt shortly thereafter. The geographer Strabo mentions having visited the Mouseion in around 20 BC, and the prodigious scholarly output of Didymus Chalcenterus in Alexandria from this period indicates that he had access to at least some of the Library's resources.",
+   "The Library dwindled during the Roman period, from a lack of funding and support. Its membership appears to have ceased by the 260s AD. Between 270 and 275 AD, Alexandria saw a Palmyrene invasion and an imperial counterattack that probably destroyed whatever remained of the Library, if it still existed. Its associated, smaller library in the Serapeum may have survived after the main Library's destruction. The Serapeum, mainly used as a gathering place for Neoplatonist philosophers following the teachings of Iamblichus, was vandalized and demolished in 391 AD under a decree issued by bishop Theophilus of Alexandria."
+  ]
+ },
+ "Nalanda mahavihara": {
+  "requested": "Nalanda",
+  "summary": {
+   "title": "Nalanda mahavihara",
+   "displayTitle": "Nalanda mahavihara",
+   "description": "Buddhist monastery and centre of learning in India",
+   "extract": "Nalanda was a renowned Buddhist mahavihara in medieval Magadha, eastern India. Widely considered to be among the greatest centres of learning in the ancient world and often referred to as \"the world's first residential university\", it was located near the city of Rajagriha, roughly 90 kilometres (56 mi) southeast of Pataliputra. Operating for almost a thousand years from 427 CE until around 1400 CE, Nalanda mahavihara played a vital role in promoting the patronage of arts, culture and academics during the 5th and 6th century CE, a period that has since been described as the \"Golden Age of India\" by scholars. The characterisation of Nalanda as a \"university\" in the modern sense has been challenged by scholars. They argue that while it was undoubtedly a major centre of learning, comparing it directly to a modern university is historically imprecise.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg/330px-Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 208,
+    "file": "Temple_No.-_3,_Nalanda_Archaeological_Site.jpg",
+    "artist": "Odantapuribs",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Temple_No.-_3,_Nalanda_Archaeological_Site.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 2894,
+    "height": 1827
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Nalanda_mahavihara",
+   "kind": "standard"
+  },
+  "intro": [
+   "Nalanda (IAST: Nālandā, pronounced [naːlən̪d̪aː]) was a renowned Buddhist mahavihara (great monastery) in medieval Magadha (modern-day Bihar), eastern India. Widely considered to be among the greatest centres of learning in the ancient world and often referred to as \"the world's first residential university\", it was located near the city of Rajagriha (now Rajgir), roughly 90 kilometres (56 mi) southeast of Pataliputra (now Patna). Operating for almost a thousand years from 427 CE until around 1400 CE, Nalanda mahavihara played a vital role in promoting the patronage of arts, culture and academics during the 5th and 6th century CE, a period that has since been described as the \"Golden Age of India\" by scholars. The characterisation of Nalanda as a \"university\" in the modern sense has been challenged by scholars. They argue that while it was undoubtedly a major centre of learning, comparing it directly to a modern university is historically imprecise.",
+   "Nalanda was established by emperor Kumaragupta I of the Gupta Empire around 427 CE, and was supported by numerous Indian and Javanese patrons – both Buddhists and non-Buddhists. Nalanda continued to thrive with the support of the rulers of the Pushyabhuti dynasty (r. 500–647 CE) and the Pala Empire (r. 750–1161 CE). After the fall of the Palas, the monks of Nalanda were patronised by the Pithipatis of Magadha. Nalanda was attacked by Huns under Mihirakula in the 5th century and again sustained severe damage from an invasion by the Gauda king of Bengal in the 8th Century. During the final invasion it was burnt down by Muhammad Bakhtiyar Khalji (c. 1200), but it managed to remain operational for decades (or possibly even centuries) following his raids.",
+   "Over some 750 years, Nalanda's faculty included some of the most revered scholars of Mahayana Buddhism. The historian William Dalrymple said of Nalanda that \"at its apex, it was the undisputed scholarly centre of the Mahayana Buddhist world\". The faculty and students associated with the monastery included Dharmapala, Nagarjuna, Dharmakirti, Asanga, Vasubandhu, Chandrakirti, Xuanzang, Śīlabhadra, Vajrabodhi, and Dharmasvamin. The curriculum of Nalanda included major Buddhist philosophies like Madhyamaka, Yogachara and Sarvastivada, as well as subjects like the Vedas, grammar, medicine, logic, mathematics, astronomy and alchemy. The mahavihara had a renowned library that was a key source for the Sanskrit texts that were transmitted to East Asia by pilgrims like Xuanzang and Yijing. Many texts composed at Nalanda played an important role in the development of Mahayana and Vajrayana. They include the works of Dharmakirti, the Sanskrit text Bodhisattvacaryāvatāra of Shantideva, and the Mahavairocana Tantra.",
+   "The ancient site of Nalanda is a UNESCO World Heritage Site. In 2010, the Government of India passed a resolution to revive the ancient university, and a contemporary institute, Nālandā University, was established at Rajgir. It has been listed as an Institute of National Importance by the Government of India."
+  ]
+ },
+ "Pompeii": {
+  "requested": "Pompeii",
+  "summary": {
+   "title": "Pompeii",
+   "displayTitle": "Pompeii",
+   "description": "Ancient city near modern Naples, Italy",
+   "extract": "Pompeii was a city in what is now the municipality of Pompei, near Naples, in the Campania region of Italy. Along with Herculaneum, Stabiae, and many surrounding villas, it was buried under 4 to 6 m of volcanic ash and pumice in the eruption of Mount Vesuvius in 79 AD.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg/330px-Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 203,
+    "file": "Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg",
+    "artist": "Carsten Steger",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg"
+   },
+   "original": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg/3840px-Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 5200,
+    "height": 3200
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Pompeii",
+   "kind": "standard"
+  },
+  "intro": [
+   "Pompeii ( ; Latin: [pɔmˈpei̯.iː]) was a city in what is now the municipality of Pompei, near Naples, in the Campania region of Italy. Along with Herculaneum, Stabiae, and many surrounding villas, it was buried under 4 to 6 m (13 to 20 ft) of volcanic ash and pumice in the eruption of Mount Vesuvius in 79 AD.",
+   "Largely preserved under the ash, Pompeii offers a snapshot of Roman life, frozen at the moment it was buried, as well as insight into ancient urban planning. It was a wealthy town of 10,000 to 20,000 residents at the time it was destroyed. It hosted many fine public buildings and luxurious private houses with lavish decorations, furnishings and artworks, which were the main attractions for early excavators; subsequent excavations have found hundreds of private homes and businesses reflecting various architectural styles and social classes, as well as numerous public buildings. Organic remains, including wooden objects and human bodies, were interred in the ash; their decay allowed archaeologists to create moulds of figures in their final moments of life. The numerous graffiti carved on outside walls and inside rooms provide a wealth of examples of the largely lost Vulgar Latin spoken colloquially at the time, contrasting with the formal language of classical writers.",
+   "Pompeii remained largely undisturbed until its rediscovery in the late 16th century. Major excavations did not begin until the mid-18th century, which marked the emergence of modern archaeology. Initial efforts to unearth the city were haphazard or marred by looting, resulting in many items or sites being damaged or destroyed. By 1960, most of Pompeii had been uncovered but left in decay; further major excavations were banned or limited to targeted, prioritised areas. Since 2018, these efforts have led to new discoveries in some previously unexplored areas of the city.",
+   "Pompeii is a UNESCO World Heritage Site, owing to its status as \"the only archaeological site in the world that provides a complete picture of an ancient Roman city\". It is among the most popular tourist attractions in Italy, with approximately 2.5 million visitors annually."
+  ]
+ },
+ "Göbekli Tepe": {
+  "requested": "Göbekli Tepe",
+  "summary": {
+   "title": "Göbekli Tepe",
+   "displayTitle": "Göbekli Tepe",
+   "description": "Neolithic archaeological site in Turkey",
+   "extract": "Göbekli Tepe is a Neolithic archaeological site in Upper Mesopotamia (al-Jazira) in modern-day Turkey. The settlement was inhabited from around 9500 BCE to at least 8000 BCE, during the Pre-Pottery Neolithic. It is known for its large circular structures that contain large stone pillars – among the world's oldest known megaliths. Many of these pillars are decorated with anthropomorphic details, clothing, and sculptural reliefs of wild animals, providing archaeologists with insights into prehistoric religion and the iconography of the period. The 15 m (50 ft) high, 8 ha (20-acre) tell is covered with ancient domestic structures and other small buildings, quarries, and stone-cut cisterns from the Neolithic, as well as traces of activity from later periods.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/330px-G%C3%B6bekli_Tepe%2C_Urfa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 219,
+    "file": "Göbekli_Tepe,_Urfa.jpg",
+    "artist": "Teomancimit",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.jpg"
+   },
+   "original": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/3840px-G%C3%B6bekli_Tepe%2C_Urfa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 4288,
+    "height": 2848
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe",
+   "kind": "standard"
+  },
+  "intro": [
+   "Göbekli Tepe (pronounced ɟœbecˈli teˈpe  meaning 'Potbelly Hill') is a Neolithic archaeological site in Upper Mesopotamia (al-Jazira) in modern-day Turkey. The settlement was inhabited from around 9500 BCE to at least 8000 BCE, during the Pre-Pottery Neolithic. It is known for its large circular structures that contain large stone pillars – among the world's oldest known megaliths. Many of these pillars are decorated with anthropomorphic details, clothing, and sculptural reliefs of wild animals, providing archaeologists with insights into prehistoric religion and the iconography of the period. The 15 m (50 ft) high, 8 ha (20-acre) tell is covered with ancient domestic structures and other small buildings, quarries, and stone-cut cisterns from the Neolithic, as well as traces of activity from later periods.",
+   "The site was first used at the dawn of the southwest Asian Neolithic period, which marked the appearance of the oldest permanent human settlements anywhere in the world. Prehistorians link this Neolithic Revolution to the advent of agriculture but disagree on whether farming caused people to settle down or vice versa. Göbekli Tepe, a monumental complex built on a rocky mountaintop with no clear evidence of agricultural cultivation, has played a prominent role in this debate.",
+   "Findings published in 2019 suggest a settlement at Göbekli Tepe, with domestic structures, extensive cereal processing, a water supply, and tools associated with daily life. This contrasts with a previous interpretation of the site as a sanctuary used by nomads, with few or no permanent inhabitants. No definitive purpose has been determined for the megalithic structures, which have been popularly described as the \"world's first temple[s]\". They were likely roofed and appear to have regularly collapsed, been inundated by landslides, and subsequently repaired or rebuilt. The architecture and iconography are similar to other contemporary sites in the vicinity, such as Karahan Tepe.",
+   "The site was first noted in a 1963 archaeological survey. German archaeologist Klaus Schmidt recognised its significance in 1994 and began excavations there the following year. After he died in 2014, work continued as a joint project of Istanbul University, Şanlıurfa Museum, and the German Archaeological Institute, under the direction of Turkish prehistorian Necmi Karul. Göbekli Tepe was designated a UNESCO World Heritage Site in 2018, recognising its outstanding universal value as \"one of the first manifestations of human-made monumental architecture\". As of 2021, around 10% of the site has been excavated. Additional areas were examined by geophysical surveys, which showed the mound to contain at least 20 large enclosures."
+  ]
+ },
+ "Mohenjo-daro": {
+  "requested": "Mohenjo-daro",
+  "summary": {
+   "title": "Mohenjo-daro",
+   "displayTitle": "Mohenjo-daro",
+   "description": "Archaeological site in Sindh, Pakistan",
+   "extract": "Mohenjo-daro is an archaeological site in the Larkana District of Sindh, Pakistan. Built c. 2500 BCE, it was one of the largest settlements of the ancient Indus Valley Civilisation, and one of the world's earliest major cities, contemporaneous with the civilisations of ancient Egypt, Mesopotamia, Minoa, and Norte Chico.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Mohenjodaro_-_view_of_the_stupa_mound.JPG/330px-Mohenjodaro_-_view_of_the_stupa_mound.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 248,
+    "file": "Mohenjodaro_-_view_of_the_stupa_mound.JPG",
+    "artist": "Saqib Qayyum",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Mohenjodaro_-_view_of_the_stupa_mound.JPG"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/03/Mohenjodaro_-_view_of_the_stupa_mound.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 3648,
+    "height": 2736
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Mohenjo-daro",
+   "kind": "standard"
+  },
+  "intro": [
+   "Mohenjo-daro (; Sindhi: موهن جو دڙو, lit. 'Mound of the Dead Men'; Urdu: موئن جو دڑو [muˑənⁱ dʑoˑ d̪əɽoˑ]) is an archaeological site in the Larkana District of Sindh, Pakistan. Built c. 2500 BCE, it was one of the largest settlements of the ancient Indus Valley Civilisation, and one of the world's earliest major cities, contemporaneous with the civilisations of ancient Egypt, Mesopotamia, Minoa, and Norte Chico.",
+   "With an estimated population of at least 40,000 people, Mohenjo-daro prospered for several centuries, but by c. 1700 BCE had been abandoned, along with other large cities of the Indus Valley Civilisation.",
+   "The site was rediscovered in the 1920s. Significant excavation has since been conducted at the site of the city, which was designated a UNESCO World Heritage Site in 1980, the first site in South Asia to be so designated. The site is currently threatened by erosion and improper restoration."
+  ]
+ },
+ "Antikythera mechanism": {
+  "requested": "Antikythera mechanism",
+  "summary": {
+   "title": "Antikythera mechanism",
+   "displayTitle": "Antikythera mechanism",
+   "description": "Ancient Greek analogue astronomical computer",
+   "extract": "The Antikythera mechanism is an ancient Greek hand-powered orrery built in the 2nd century BC and discovered in 1901. It is the oldest known example of an analogue computer. It could be used to predict astronomical positions and eclipses decades in advance. It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Antikythera_Fragment_A_%28Front%29.webp/330px-Antikythera_Fragment_A_%28Front%29.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 330,
+    "file": "Antikythera_Fragment_A_(Front).webp",
+    "artist": "Logg Tandy",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_A_(Front).webp"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Antikythera_Fragment_A_%28Front%29.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 3648,
+    "height": 3648
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+   "kind": "standard"
+  },
+  "intro": [
+   "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901. It is the oldest known example of an analogue computer. It could be used to predict astronomical positions and eclipses decades in advance. It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games.",
+   "The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901. In 1902, during a visit to the National Archaeological Museum in Athens, it was noticed by Greek politician Spyridon Stais as containing a gear, prompting the first study of the fragment by his cousin, Valerios Stais, the museum director. The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts. Four of these fragments contain gears, while inscriptions are found on many others. The largest gear is about 13 cm (5 in) in diameter and originally had 223 teeth. All these fragments of the mechanism are kept at the National Archaeological Museum, along with reconstructions and replicas, to demonstrate how it may have looked and worked.",
+   "In 2005, a team from Cardiff University led by Mike Edmunds used computer X-ray tomography and high resolution scanning to image inside fragments of the crust-encased mechanism and read faint inscriptions that once covered the outer casing. These scans suggest that the mechanism had 35 meshing bronze gears, 30 of which are still visible, enabling it to follow the movements of the Moon and the Sun through the zodiac, to predict eclipses and to model the irregular orbit of the Moon, where the Moon's speed is higher in its perigee than in its apogee. This motion was studied in the 2nd century BC by astronomer Hipparchus of Rhodes, and he may have been consulted in the machine's construction. There is speculation that a portion of the mechanism is missing and it calculated the positions of the five classical planets. The inscriptions were further deciphered in 2016, revealing numbers connected with the synodic cycles of Venus and Saturn.",
+   "The instrument is believed to have been designed and constructed by Hellenistic scientists and been variously dated to about 87 BC, between 150 and 100 BC, or 205 BC. It must have been constructed before the shipwreck, which has been dated by multiple lines of evidence to approximately 70–60 BC. In 2022, researchers proposed its initial calibration date, not construction date, could have been 23 December 178 BC. Other experts propose 204 BC as a more likely calibration date. Machines with similar complexity did not appear again until the 14th century in western Europe."
+  ]
+ },
+ "Roanoke Colony": {
+  "requested": "Roanoke Colony",
+  "summary": {
+   "title": "Roanoke Colony",
+   "displayTitle": "Roanoke Colony",
+   "description": "Failed colony in North America (1584–1590)",
+   "extract": "The Roanoke Colony was the site of two attempts by Sir Walter Raleigh to found the first permanent English settlement in North America. The first colony was established at Roanoke Island in 1585 as a military outpost, and was evacuated in 1586. The more famous second colony, known as the Lost Colony, began when a new group of settlers under John White arrived on the island in 1587; a ship in 1590 found the colony abandoned.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/William_Ludwell_Sheppard_%26_William_James_Linton_-_CROATOAN%2C_The_Lost_Colony_%28John_White%29.jpg/330px-William_Ludwell_Sheppard_%26_William_James_Linton_-_CROATOAN%2C_The_Lost_Colony_%28John_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 206,
+    "file": "William_Ludwell_Sheppard_&_William_James_Linton_-_CROATOAN,_The_Lost_Colony_(John_White).jpg",
+    "artist": "Design by William Ludwell Sheppard, Engraving by William James Linton",
+    "license": "No restrictions",
+    "licenseUrl": "https://www.flickr.com/commons/usage/",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:William_Ludwell_Sheppard_%26_William_James_Linton_-_CROATOAN,_The_Lost_Colony_(John_White).jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/64/William_Ludwell_Sheppard_%26_William_James_Linton_-_CROATOAN%2C_The_Lost_Colony_%28John_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 3664,
+    "height": 2282
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Roanoke_Colony",
+   "kind": "standard"
+  },
+  "intro": [
+   "The Roanoke Colony (, ROH-ə-nohk) was the site of two attempts by Sir Walter Raleigh to found the first permanent English settlement in North America. The first colony was established at Roanoke Island in 1585 as a military outpost, and was evacuated in 1586. The more famous second colony, known as the Lost Colony, began when a new group of settlers under John White arrived on the island in 1587; a ship in 1590 found the colony abandoned.",
+   "Roanoke Colony was founded by Governor Ralph Lane in 1585 on Roanoke Island in present-day Dare County, North Carolina. Poor relations with some of the local Native American tribes and a lack of supplies troubled Lane's colony. A resupply mission by Sir Richard Grenville was delayed, so Lane abandoned the colony and returned to England with Sir Francis Drake in 1586. Grenville arrived two weeks later and also returned home, leaving behind a small detachment to protect Raleigh's claim. A second expedition led by John White landed on the island in 1587. Sir Walter Raleigh had sent him to establish the \"Cittie of Raleigh\" on the Chesapeake Bay.",
+   "During a stop to check on Grenville's men, ship's pilot Simon Fernandes forced White and his colonists to remain on Roanoke. White returned to England with Fernandes, intending to bring more supplies in 1588. The Anglo-Spanish War delayed his return to Roanoke until 1590, and he found the settlement fortified but abandoned. The word \"CROATOAN\" was found carved into the palisade, which White interpreted to mean that the colonists had relocated to Croatoan Island. Before he could follow this lead, rough seas and a lost anchor forced the mission to return to England.  That attempt became known as the \"Lost Colony\".",
+   "Speculation that the colonists had assimilated with nearby Native tribes appears in writings as early as 1605. Investigations by the Jamestown colonists produced reports that the Roanoke settlers had been massacred, and there were stories of people with European features being seen in Native villages, but no conclusive evidence was found. Interest in the matter fell until 1834, when George Bancroft published his account in A History of the United States. Bancroft's description of the colonists cast them as foundational figures in American culture, particularly White's infant granddaughter Virginia Dare, and it captured the public imagination."
+  ]
+ },
+ "Late Bronze Age collapse": {
+  "requested": "Bronze Age collapse",
+  "summary": {
+   "title": "Late Bronze Age collapse",
+   "displayTitle": "Late Bronze Age collapse",
+   "description": "Societal collapse in the Late Bronze Age",
+   "extract": "The Late Bronze Age collapse was a period of societal collapse in the Mediterranean basin during the late 13th to early 12th century BC. It is thought to have affected much of the Eastern Mediterranean and Near East, in particular Egypt, Anatolia, the Aegean region, eastern Libya, and the Balkans. The collapse was sudden, violent, and culturally disruptive for many Bronze Age civilizations, creating a sharp material decline for the region's previously existing powers.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Bronze_Age_End.svg/330px-Bronze_Age_End.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 233,
+    "file": "Bronze_Age_End.svg",
+    "artist": "Alexikoua",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Bronze_Age_End.svg"
+   },
+   "original": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Bronze_Age_End.svg/1280px-Bronze_Age_End.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 1151,
+    "height": 812
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse",
+   "kind": "standard"
+  },
+  "intro": [
+   "The Late Bronze Age collapse was a period of societal collapse in the Mediterranean basin during the late 13th to early 12th century BC. It is thought to have affected much of the Eastern Mediterranean and Near East, in particular Egypt, Anatolia, the Aegean region, eastern Libya, and the Balkans. The collapse was sudden, violent, and culturally disruptive for many Bronze Age civilizations, creating a sharp material decline for the region's previously existing powers.",
+   "The palace economy of Mycenaean Greece, the Aegean region, and Anatolia that characterized the Late Bronze Age broke apart into the small isolated village cultures of the Greek Dark Ages, which lasted from c. 1200 BC to c. 800 BC and were followed by the better‑known Archaic Age. The Hittite Empire spanning Anatolia and the Levant collapsed, while states such as the Middle Assyrian Empire and the New Kingdom of Egypt survived in weakened forms. Other cultures, such as the Phoenicians, enjoyed increased autonomy and power with the waning military presence of Egypt and Assyria in West Asia.",
+   "Competing theories of the cause of the Late Bronze Age collapse have been proposed since the 19th century, with most involving the violent destruction of cities and towns. These include climate change, earthquakes and volcanic eruptions, droughts, epidemic disease, invasions by the Sea Peoples, economic disruptions due to increased ironworking, and changes in military technology. Following the collapse, gradual changes in metallurgic technology led to the subsequent Iron Age across Europe, Asia, and Africa during the 1st millennium BC. Scholarship in the late 20th and early 21st century introduced views that the collapse was more limited in scale and scope than previously thought."
+  ]
+ },
+ "Rongorongo": {
+  "requested": "Rongorongo",
+  "summary": {
+   "title": "Rongorongo",
+   "displayTitle": "Rongorongo",
+   "description": "System of glyphs from Easter Island",
+   "extract": "Rongorongo is a system of glyphs discovered in the 19th century on Easter Island that has the appearance of writing or proto-writing. Numerous attempts at decipherment have been made, but none have been completely successful. Although some calendrical and what might prove to be genealogical information has been identified, none of the glyphs can actually be read. If rongorongo does prove to be writing and to be an independent invention, it would be one of very few inventions of writing in human history.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2d/Rongorongo_B-v_Aruku-Kurenga_%28color%29_edit1.jpg/330px-Rongorongo_B-v_Aruku-Kurenga_%28color%29_edit1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 137,
+    "file": "Rongorongo_B-v_Aruku-Kurenga_(color)_edit1.jpg",
+    "artist": "Rongorongo_B-v_Aruku-Kurenga_(color).jpg: unknown *derivative work: Mfield (talk)",
+    "license": "PD",
+    "descriptionUrl": "https://en.wikipedia.org/wiki/File:Rongorongo_B-v_Aruku-Kurenga_(color)_edit1.jpg"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/en/2/2d/Rongorongo_B-v_Aruku-Kurenga_%28color%29_edit1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 649,
+    "height": 270
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Rongorongo",
+   "kind": "standard"
+  },
+  "intro": [
+   "Rongorongo ( or ; Rapa Nui: roŋoroŋo [ˈɾoŋoˈɾoŋo]) is a system of glyphs discovered in the 19th century on Easter Island that has the appearance of writing or proto-writing. Numerous attempts at decipherment have been made, but none have been completely successful. Although some calendrical and what might prove to be genealogical information has been identified, none of the glyphs can actually be read. If rongorongo does prove to be writing and to be an independent invention, it would be one of very few inventions of writing in human history.",
+   "Two dozen wooden objects bearing rongorongo inscriptions, some heavily weathered, burned, or otherwise damaged, were collected in the late 19th century and are now scattered in museums and private collections. None remain on Easter Island. The objects are mostly tablets shaped from irregular pieces of wood, sometimes driftwood, but include a chieftain's staff, a tangata manu statuette, and two reimiro ornaments. There are also a few petroglyphs which may include short rongorongo inscriptions. Oral history suggests that only a small elite was ever literate and that the tablets were sacred.",
+   "Authentic rongorongo texts are written in alternating directions, a system called reverse boustrophedon. In a third of the tablets, the lines of text are inscribed in shallow fluting carved into the wood. The glyphs themselves are outlines of human, animal, plant, artifact and geometric forms. Many of the human and animal figures, such as glyphs 200  and 280 , have characteristic protuberances on each side of the head, possibly representing eyes.",
+   "Individual texts are conventionally known by a single uppercase letter and a name, such as Tablet C, the Mamari Tablet. The (somewhat variable) names may be descriptive or indicate where the object is kept, as in the Oar, the Snuffbox, the Small Santiago Tablet, and the Santiago Staff."
+  ]
+ },
+ "Linear A": {
+  "requested": "Linear A",
+  "summary": {
+   "title": "Linear A",
+   "displayTitle": "Linear A",
+   "description": "Undeciphered writing system of ancient Crete",
+   "extract": "Linear A is a writing system that was used by the Minoans of Crete from 1800 BC to 1450 BC. Linear A was the primary script used in palace and religious writings of the Minoan civilization. It was adapted into Linear B, which was used by the Mycenaeans to write an early form of Greek. Since its modern rediscovery in 1900, no texts in the script have yet been deciphered. Archaeologist Sir Arthur Evans named the script \"Linear\" because its characters consisted simply of lines inscribed in clay, in contrast to the more pictographic characters in Cretan hieroglyphs – likewise undeciphered – that were used during the same period.",
+   "thumbnail": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Linear_A_cup.png/330px-Linear_A_cup.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 317,
+    "file": "Linear_A_cup.png",
+    "artist": "Evans, Arthur, Sir (1851-1941)",
+    "license": "Public domain",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Linear_A_cup.png"
+   },
+   "original": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Linear_A_cup.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 1060,
+    "height": 1019
+   },
+   "pageUrl": "https://en.wikipedia.org/wiki/Linear_A",
+   "kind": "standard"
+  },
+  "intro": [
+   "Linear A is a writing system that was used by the Minoans of Crete from 1800 BC to 1450 BC. Linear A was the primary script used in palace and religious writings of the Minoan civilization. It was adapted into Linear B, which was used by the Mycenaeans to write an early form of Greek. Since its modern rediscovery in 1900, no texts in the script have yet been deciphered. Archaeologist Sir Arthur Evans named the script \"Linear\" because its characters consisted simply of lines inscribed in clay, in contrast to the more pictographic characters in Cretan hieroglyphs – likewise undeciphered – that were used during the same period.",
+   "Linear A belongs to a group of scripts that evolved independently of the Egyptian and Mesopotamian systems. During the second millennium BC, there were four major branches of this group: Linear A, Linear B, Cypro-Minoan, and Cretan hieroglyphic. In the 1950s, Linear B was deciphered and its underlying language was found to be Mycenaean Greek. Linear A shares many glyphs and alloglyphs with Linear B, and the syllabic glyphs are thought to notate similar syllabic values, but none of the proposed readings lead to a language that scholars can understand."
+  ]
+ }
+}

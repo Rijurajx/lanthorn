@@ -40,3 +40,7 @@
 | 2026 (user) | Backend is Supabase (auth, Postgres, storage) with Prisma. No FastAPI. Deploy on Vercel. | User |
 | 2026 (user) | Animation libraries: GSAP and Framer Motion (`motion`) both allowed. Split of duties in `docs/06`. | User |
 | 2026 (agent) | Textures (parchment, ink, halftone, hatching, grain) are generated procedurally in code to avoid asset licensing and the template look. | `docs/06` |
+| 2026 (user approved defaults) | Threshold seen from above (overhead round table). Only The Veiled Chamber lit at Wanderer. Unfurl locked until Scribe. | User |
+| 2026 (user approved defaults) | Art drawn in code (SVG ink, hatching, parchment, halftone), swappable for Sayan's art later. Sound synthesized with Web Audio (no licenses). Draft teasers written by the agent, flagged for Sayan. | User |
+| 2026 (user approved defaults) | Sign-in: email magic link plus Google, guest mode always. Social names Study, Cabinet, Gallery, Keep Watch, Light a Candle. Paged Gallery. Rank-gated social. Report, hide and rate limits for moderation. | User |
+| 2026 (user) | The app must be responsive, with subtle micro-animations and pleasant interactions throughout. | User |
