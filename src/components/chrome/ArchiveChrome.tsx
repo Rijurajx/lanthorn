@@ -89,6 +89,7 @@ export function ArchiveChrome() {
             )}
           </div>
 
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-night via-night/75 to-transparent sm:hidden" />
           <nav
             aria-label="Settings"
             className="pointer-events-auto absolute bottom-2 right-2 flex items-end gap-0.5 sm:bottom-4 sm:right-4 sm:gap-1.5"

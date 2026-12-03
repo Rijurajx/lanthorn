@@ -13,6 +13,7 @@ import { Lantern } from "@/components/lantern/Lantern";
 import { ArchiveChrome } from "@/components/chrome/ArchiveChrome";
 import { ArchiveVoice } from "@/components/chrome/ArchiveVoice";
 import { BeginAgainDialog } from "@/components/chrome/BeginAgainDialog";
+import { RankUpMoment } from "@/components/rank/RankUpMoment";
 
 const display = Uncial_Antiqua({
   weight: "400",
@@ -71,6 +72,7 @@ export default function RootLayout({
           <ArchiveChrome />
           <ArchiveVoice />
           <BeginAgainDialog />
+          <RankUpMoment />
           <AudioBridge />
         </ArchiveProvider>
       </body>

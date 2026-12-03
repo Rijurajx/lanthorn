@@ -51,6 +51,19 @@ export class WikiError extends Error {
   }
 }
 
+/** Wikipedia display titles can carry HTML and entities; the Archive shows plain words. */
+export function plainText(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#0*39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+}
+
 interface CuratedEntry {
   requested: string;
   summary: FolioSummary;
@@ -60,6 +73,7 @@ const BUNDLE = curated as unknown as Record<string, CuratedEntry>;
 
 // Teach the Chamber index about canonical titles from the bundle.
 for (const entry of Object.values(BUNDLE)) {
+  entry.summary.displayTitle = plainText(entry.summary.displayTitle);
   registerCanonical(entry.requested, entry.summary.title);
 }
 
@@ -157,7 +171,7 @@ interface RestSummary {
 export function mapSummary(r: RestSummary): FolioSummary {
   return {
     title: r.title,
-    displayTitle: (r.displaytitle ?? r.title).replace(/<[^>]+>/g, ""),
+    displayTitle: plainText(r.displaytitle ?? r.title),
     description: r.description,
     extract: r.extract ?? "",
     thumbnail: r.thumbnail && { src: r.thumbnail.source, width: r.thumbnail.width, height: r.thumbnail.height },
@@ -173,7 +187,14 @@ export function mapSummary(r: RestSummary): FolioSummary {
 
 /* ---------------- public API ---------------- */
 
+/** Curated Folios answer instantly from the bundle (no request, nothing to fail during a demo). */
+export function bundledSummary(title: string): FolioSummary | undefined {
+  return bundleFor(title)?.summary;
+}
+
 export async function getSummary(title: string): Promise<FolioSummary> {
+  const bundled = bundleFor(title);
+  if (bundled) return bundled.summary;
   const key = `summary:${normalizeTitle(title)}`;
   const hit = cacheGet<FolioSummary>(key);
   if (hit) return hit;
@@ -194,6 +215,8 @@ export async function getSummary(title: string): Promise<FolioSummary> {
 
 /** The full introduction as plain paragraphs (Unfurl). */
 export async function getIntro(title: string): Promise<string[]> {
+  const bundled = bundleFor(title);
+  if (bundled?.intro.length) return bundled.intro;
   const key = `intro:${normalizeTitle(title)}`;
   const hit = cacheGet<string[]>(key);
   if (hit) return hit;

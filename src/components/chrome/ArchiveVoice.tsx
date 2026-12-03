@@ -27,7 +27,7 @@ export function ArchiveVoice() {
         {voice && (
           <motion.p
             key={voice.id}
-            className="max-w-[32ch] text-center text-[1.15rem] italic leading-snug text-parchment/90 [text-shadow:0_0_24px_rgba(12,17,24,0.9)] sm:text-[1.35rem]"
+            className="max-w-[34ch] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(8,12,17,0.92)_0%,rgba(8,12,17,0.75)_45%,transparent_72%)] px-12 py-6 text-center text-[1.15rem] italic leading-snug text-parchment [text-shadow:0_0_18px_rgba(12,17,24,1)] sm:text-[1.35rem]"
             initial="hidden"
             animate="shown"
             exit={{ opacity: 0, filter: "blur(6px)", y: -6, transition: { duration: 1.1, ease: [0.22, 0.61, 0.36, 1] } }}
