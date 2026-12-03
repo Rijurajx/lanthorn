@@ -10,14 +10,14 @@ import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { rankAtLeast } from "@/config/archive";
 import { CHAMBER_ORDER, type ChamberId } from "@/content/chambers";
-import { LINES } from "@/content/strings";
+import { LINES, STAIR } from "@/content/strings";
 import { audio } from "@/lib/audio";
 import { useArchive, useRank } from "@/store/archive";
 import { useUI } from "@/store/ui";
 import { useLanternMode } from "@/components/lantern/Lantern";
 import { ChamberDoor } from "./ChamberDoor";
 import { DomeLayer, TableLayer, WallLayer } from "./ThresholdArt";
-import { IronKey, OpenBook, RibbonRack, RolledChart } from "./TableObjects";
+import { IronKey, KeepersLamp, OpenBook, RibbonRack, RolledChart } from "./TableObjects";
 import { LANDSCAPE, PORTRAIT, pct, type SceneLayout } from "./layout";
 
 function subscribeAspect(cb: () => void) {
@@ -122,8 +122,11 @@ export function Threshold({ arriving, greeting }: { arriving: boolean; greeting:
   const openKey = useCallback(() => {
     audio.play("key", { force: true });
     enterJudge(rank);
-    router.push("/stair");
-  }, [enterJudge, rank, router]);
+    try {
+      sessionStorage.setItem("lanthorn.reached", "1");
+    } catch {}
+    say(STAIR.keyLine, 5);
+  }, [enterJudge, rank, say]);
 
   const coverW = `max(100vw, calc(100dvh * ${L.w / L.h}))`;
   const coverH = `max(100dvh, calc(100vw * ${L.h / L.w}))`;
@@ -167,6 +170,7 @@ export function Threshold({ arriving, greeting }: { arriving: boolean; greeting:
             visible={rankAtLeast(rank, "acolyte")}
           />
           <IronKey style={at(L.objects.key.x, L.objects.key.y, L.objects.key.w)} onOpen={openKey} />
+          {rank === "keeper" && <KeepersLamp style={at(L.table.cx, L.table.cy - L.table.ry * 0.78, landscape ? 62 : 70)} />}
         </div>
       </div>
     </div>

@@ -65,6 +65,9 @@ Decided (see Current phase). Constraints that shaped it: static hosting is enoug
 - `src/components/script/ScriptText.tsx`: label renderer with script, plain, hint and ink-settling.
 - `src/components/providers/ArchiveProvider.tsx`: rehydration, session start, Clear Sight on `<html>`.
 - `src/hooks/useActiveTime.ts`: Candlelight tracker.
+- `src/lib/doors.ts`, `src/components/folio/WhisperedDoors.tsx`: Whispered Doors scoring and display. `GateCrossing.tsx`: first Undervault crossing. `MarginaliaParagraph.tsx`: private margin notes.
+- `src/components/judge/`: StairPanel (Skeleton Key, rank steps, Return the key) and RiteRunner (scripted Rite of Ascent, about 2 minutes).
+- `src/components/{scrying,chart,ribbons,colophon,keeper}/`: Scrying with Sealed results, the Chart (SVG, ink masks, ember path), the Ribbon Rack, the Colophon, the Keeper's Room and the Last Letter. Routes `/scrying`, `/chart`, `/ribbons`, `/colophon`, `/lamp`, `/wander`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

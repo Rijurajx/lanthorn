@@ -10,7 +10,10 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { LIMITS, rankAtLeast } from "@/config/archive";
+import gsap from "gsap";
+import { DEPTH, LIMITS, rankAtLeast } from "@/config/archive";
+import { lanternState } from "@/lib/lantern";
+import { GateCrossing } from "./GateCrossing";
 import { CHAMBERS, chamberOf } from "@/content/chambers";
 import { ATTRIBUTION, LINES } from "@/content/strings";
 import { audio } from "@/lib/audio";
@@ -55,6 +58,9 @@ export function FolioView({ title, depth, viaDoor, viaGallery = false, renderDoo
   const markUnfurled = useArchive((s) => s.markUnfurled);
   const toggleRibbon = useArchive((s) => s.toggleRibbon);
   const ribbons = useArchive((s) => s.progress.ribbons);
+  const undervaultCrossed = useArchive((s) => s.progress.undervaultCrossed);
+  const crossUndervault = useArchive((s) => s.crossUndervault);
+  const [crossing, setCrossing] = useState(false);
 
   const initial = useMemo<Load>(() => {
     const b = bundledSummary(title);
@@ -88,6 +94,25 @@ export function FolioView({ title, depth, viaDoor, viaGallery = false, renderDoo
   }, [title, attempt, initial]);
 
   const canonical = load.state === "ready" ? load.summary.title : title;
+
+  // The first time an Acolyte or above steps into the Undervaults, the gate scene plays.
+  useEffect(() => {
+    if (!hydrated || load.state !== "ready" || sealed || !isUndervault || undervaultCrossed) return;
+    if (!rankAtLeast(rank, "acolyte")) return;
+    crossUndervault();
+    // The scene must outlive the store flag it clears, so it is held in local state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCrossing(true);
+  }, [hydrated, load.state, sealed, isUndervault, undervaultCrossed, rank, crossUndervault]);
+
+  // Depth: each step away from the Chambers, the lantern shrinks a little.
+  useEffect(() => {
+    const target = isUndervault ? Math.max(DEPTH.minimumFactor, 1 - Math.max(1, depth) * DEPTH.shrinkPerStep) : 1;
+    gsap.to(lanternState, { depthFactor: target, duration: 1.4, ease: "power2.out" });
+    return () => {
+      gsap.to(lanternState, { depthFactor: 1, duration: 1, ease: "power2.out" });
+    };
+  }, [isUndervault, depth]);
 
   // Record the visit once the page is ready and open.
   useEffect(() => {
@@ -129,6 +154,7 @@ export function FolioView({ title, depth, viaDoor, viaGallery = false, renderDoo
   return (
     <main className={`relative min-h-dvh px-3 pb-28 pt-20 sm:px-6 sm:pt-24 ${isUndervault ? "folio-undervault" : ""}`}>
       <Backdrop undervault={isUndervault} tint={chamber?.tint} />
+      {crossing && <GateCrossing onDone={() => setCrossing(false)} />}
 
       {chamber && (
         <nav aria-label="Where you are" className="relative z-10 mx-auto mb-5 flex max-w-[46rem] justify-center">

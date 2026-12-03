@@ -24,7 +24,12 @@ async function json(url) {
   throw new Error(`failed ${url}`);
 }
 const action = (p) => `${ACTION}?${new URLSearchParams({ format: "json", formatversion: "2", ...p })}`;
-const strip = (v) => v?.replace(/<[^>]+>/g, "").trim();
+const strip = (v) => {
+  if (!v) return undefined;
+  const t = v.replace(/<(\w+)[^>]*(?:display:\s*none|licensetpl)[^>]*>[\s\S]*?<\/\1>/gi, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  const h = t.length / 2;
+  return t.length % 2 === 0 && t.slice(0, h) === t.slice(h) ? t.slice(0, h).trim() : t || undefined;
+};
 
 const out = {};
 const problems = [];

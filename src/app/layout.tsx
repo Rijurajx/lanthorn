@@ -16,6 +16,8 @@ import { BeginAgainDialog } from "@/components/chrome/BeginAgainDialog";
 import { RankUpMoment } from "@/components/rank/RankUpMoment";
 import { SyncBridge } from "@/components/providers/SyncBridge";
 import { TakeTheLamp } from "@/components/chrome/TakeTheLamp";
+import { StairPanel } from "@/components/judge/StairPanel";
+import { RiteRunner } from "@/components/judge/RiteRunner";
 import { Suspense } from "react";
 
 const display = Uncial_Antiqua({
@@ -78,6 +80,8 @@ export default function RootLayout({
           <RankUpMoment />
           <AudioBridge />
           <TakeTheLamp />
+          <StairPanel />
+          <RiteRunner />
           <Suspense fallback={null}>
             <SyncBridge />
           </Suspense>

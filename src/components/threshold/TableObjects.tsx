@@ -142,3 +142,22 @@ export function IronKey({ style, onOpen }: { style: CSSProperties; onOpen: () =>
     </TableThing>
   );
 }
+
+export function KeepersLamp({ style }: { style: CSSProperties }) {
+  return (
+    <TableThing href="/lamp" label="keepersRoom" style={style} ariaLabel="The Keeper's Room">
+      <span className="relative block">
+        <span aria-hidden className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(230,181,102,0.45),transparent_65%)] opening-breath" />
+        <svg viewBox="0 0 60 80" className="relative w-full overflow-visible drop-shadow-[0_4px_6px_rgba(46,36,24,0.5)]" aria-hidden>
+          <g filter="url(#ink-rough)">
+            <path d="M22 8 C22 3 38 3 38 8" fill="none" stroke="#2b2b2e" strokeWidth="2.5" />
+            <path d="M16 12 H44 L41 18 H19 Z" fill="#3a2b20" />
+            <path d="M19 18 C16 32 16 50 20 64 H40 C44 50 44 32 41 18 Z" fill="#f3d79a" fillOpacity="0.55" stroke="#3a2b20" strokeWidth="2" />
+            <path d="M30 30 C36 38 37 45 33 50 C31 53 27 53 26 50 C24 46 27 41 30 30 Z" fill="#e6b566" />
+            <path d="M14 64 H46 L43 72 H17 Z" fill="#3a2b20" />
+          </g>
+        </svg>
+      </span>
+    </TableThing>
+  );
+}

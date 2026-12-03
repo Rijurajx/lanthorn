@@ -70,6 +70,12 @@ export const LABELS = {
   stair: { text: "The Stair", hint: "choose rank", tier: "keeper" },
   rite: { text: "The Rite of Ascent", hint: "tour", tier: "keeper" },
   ascent: { text: "The Ascent", tier: "keeper" },
+  keepersRoom: { text: "The Keeper's Room", hint: "the end of the journey", tier: "keeper" },
+  rankWanderer: { text: "Wanderer", tier: "keeper" },
+  rankScribe: { text: "Scribe", tier: "keeper" },
+  rankAcolyte: { text: "Acolyte", tier: "keeper" },
+  rankWarden: { text: "Warden", tier: "keeper" },
+  rankKeeper: { text: "Keeper", tier: "keeper" },
 } as const satisfies Record<string, Label>;
 
 export type LabelKey = keyof typeof LABELS;
@@ -108,6 +114,115 @@ export const LINES = {
   surpriseDoor: "A door from another room.",
   retry: "Try once more",
   turnBack: "Turn back",
+} as const;
+
+/** Judge mode: the Skeleton Key, the Stair and the Rite of Ascent. Draft. */
+export const STAIR = {
+  keyLine: "A key for those who must see the whole Archive in a little time.",
+  intro: "Choose a step, and the Archive will treat you as one who has climbed that far. Your own path is kept safe.",
+  begin: "Walk the Rite",
+  pause: "Pause",
+  resume: "Go on",
+  stop: "Stop the Rite",
+  exit: "Return the key",
+  exitLine: "The key is back on the table. Your own path is as you left it.",
+  collapse: "Fold the Stair",
+  expand: "Unfold the Stair",
+} as const;
+
+/** Captions for the Rite of Ascent, about two minutes in five steps. Plain, in the Archive's voice. */
+export const RITE = {
+  wandererRoom: "A Wanderer arrives with almost nothing. One door is lit, the script cannot be read.",
+  wandererFolio: "A Folio opens. Only its opening, for now.",
+  scribeRoom: "The light grows. A few words resolve. All three doors open.",
+  scribeTrail: "The path begins to leave Embers behind it.",
+  acolyteFolio: "The Archive notices you. A Ribbon, a note in the margin, doors that whisper.",
+  acolyteGate: "The first gate to the Undervaults. The ink runs thin beyond it.",
+  wardenChart: "The Chart inks itself with the places you have walked.",
+  wardenScrying: "Scrying now reaches every page the Archive keeps.",
+  keeperRoom: "The Archive speaks plainly, for the first time. The lamp is passed to you.",
+  done: "That is the Ascent. The Stair stays with you, to wander as you like.",
+} as const;
+
+export const SCRYING = {
+  heading: "Ask, and the Archive will look.",
+  inChambers: "In the Chambers",
+  beyond: "Beyond them",
+  hint: "Names of people, places, creatures, books.",
+  searching: "The Archive is looking.",
+} as const;
+
+export const MARGINALIA = {
+  write: "Write in the margin",
+  save: "Keep it",
+  cancel: "Leave it",
+  edit: "Change it",
+  remove: "Erase it",
+  placeholder: "A thought, for you alone",
+  private: "Only you will see this.",
+} as const;
+
+export const CHART = {
+  title: "The Chart",
+  inkEnds: "the ink ends here",
+  threshold: "The Threshold",
+  pencilNote: "Your Chart is in pencil. It will be inked when the Archive trusts you with the deep places.",
+  folioCount: (read: number, total: number) => `${read} of ${total} Folios read`,
+  enter: "Enter",
+  undervaults: (n: number) => `${n} ${n === 1 ? "Folio" : "Folios"} read in the Undervaults`,
+} as const;
+
+export const RIBBONS = {
+  empty: "No Ribbons yet. Mark a Folio from Acolyte onward and it will hang here.",
+  intro: "The Folios you marked, hanging where you left them.",
+  remove: "Untie",
+} as const;
+
+export const TENDING = {
+  kindle: "Kindle",
+  kindled: "Kindled",
+  seal: "Seal",
+  sealed: "Sealed",
+  note: "As Keeper, you may kindle a Folio so it is offered first, or seal it from the doors.",
+} as const;
+
+/** The Keeper's Room: the closing moment. Draft, for Sayan to rewrite. */
+export const KEEPER_ROOM = {
+  plain: [
+    "You came in with almost nothing, and you kept going.",
+    "I do not speak plainly to many. I am speaking plainly to you.",
+    "The lamp has passed through many hands before yours. It is yours now. Keep it lit, and let others wander.",
+  ],
+  fromBefore: "A letter was left for you",
+  yours: "Your Last Letter",
+  yoursHint: "For the Keeper who comes after you.",
+  placeholder: "To whoever comes after me,",
+  keep: "Seal the letter",
+  kept: "Your letter is sealed.",
+  carriedSigned: "The dark will carry it to the next Keeper.",
+  carriedDelivered: "It has found the next Keeper.",
+  carriedGuest: "It stays in this browser. Take the lamp, and the dark will carry it to the next Keeper.",
+  notYet: "This room is kept for Keepers. Climb on, and it will open.",
+  previousKeeper: "The Keeper before you",
+} as const;
+
+export const COLOPHON = {
+  title: "The Colophon",
+  madeBy: "Made for Kiroween 2026 by Sayan (vision and design) and Rijuraj (engineering).",
+  sources: "The words",
+  sourcesBody:
+    "Every Folio is Wikipedia's own text, shared under the Creative Commons Attribution-ShareAlike 4.0 licence, with a link to the original on each page. The Archive keeps nothing of Wikipedia's that it does not credit.",
+  plates: "The Plates",
+  platesBody: "Images come from Wikimedia Commons. Each carries its own licence, credited on its Plate. The Plates of the curated Chambers:",
+  type: "The type",
+  sound: "The sound",
+  soundBody: "Every sound is made in your browser as you listen, from oscillators and noise. No recordings, no film music, nothing to license.",
+  art: "The art",
+  artBody: "The round room, the banners, the Chart and every mark are drawn in code, in the spirit of old engravings. No stock images, no film stills.",
+  tools: "The tools",
+  memoryGuest: "This Archive keeps its memory only in your browser.",
+  memorySigned: "You have taken the lamp: your memory is carried to your account so the Archive knows you anywhere. Begin Again forgets it here.",
+  noAi: "Nothing here is written by a machine. Every line the Archive speaks was written by hand.",
 } as const;
 
 /** The previous Keeper's letter, shown at the Keeper moment. Draft. */

@@ -9,7 +9,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { getImageCredit, type PlateImage } from "@/lib/wiki";
+import { cleanCredit, getImageCredit, type PlateImage } from "@/lib/wiki";
 import { hashString } from "@/lib/rng";
 
 interface Props {
@@ -74,7 +74,7 @@ export function Plate({ title, image, number, className = "", size = "folio", sh
             rel="noreferrer"
             className="font-caps text-[0.62rem] not-italic tracking-[0.12em] text-ink/55 underline-offset-2 transition-colors hover:text-rubric hover:underline"
           >
-            {[credit.artist?.slice(0, 48), credit.license].filter(Boolean).join(" · ")}
+            {[cleanCredit(credit.artist)?.slice(0, 48), credit.license].filter(Boolean).join(" · ")}
           </a>
         )}
       </figcaption>

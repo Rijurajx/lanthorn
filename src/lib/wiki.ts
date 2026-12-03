@@ -339,6 +339,23 @@ export async function randomTitle(): Promise<string> {
 }
 
 /** Image credit for the Colophon and the Plate caption. */
+/** Commons credit HTML often repeats the name inside hidden licence spans. */
+export function cleanCredit(v?: string): string | undefined {
+  if (!v) return undefined;
+  const text = v
+    .replace(/<(\w+)[^>]*(?:display:\s*none|licensetpl)[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const half = text.length / 2;
+  if (text.length % 2 === 0 && text.slice(0, half) === text.slice(half)) return text.slice(0, half).trim();
+  const words = text.split(" ");
+  const mid = words.length / 2;
+  if (words.length % 2 === 0 && words.slice(0, mid).join(" ") === words.slice(mid).join(" ")) return words.slice(0, mid).join(" ");
+  return text || undefined;
+}
+
 export async function getImageCredit(title: string): Promise<Pick<PlateImage, "file" | "artist" | "license" | "licenseUrl" | "descriptionUrl"> | undefined> {
   const key = `credit:${normalizeTitle(title)}`;
   const hit = cacheGet<PlateImage | null>(key);
@@ -357,7 +374,7 @@ export async function getImageCredit(title: string): Promise<Pick<PlateImage, "f
       }>(action({ action: "query", prop: "imageinfo", iiprop: "extmetadata|url", titles: `File:${file}` }));
       const info = ii.query?.pages?.[0]?.imageinfo?.[0];
       const meta = info?.extmetadata ?? {};
-      const strip = (v?: string) => v?.replace(/<[^>]+>/g, "").trim();
+      const strip = cleanCredit;
       return {
         file,
         artist: strip(meta.Artist?.value),
