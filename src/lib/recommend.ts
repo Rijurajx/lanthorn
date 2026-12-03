@@ -1,0 +1,198 @@
+/**
+ * The Gallery's recommender. Transparent scoring, no model, no generated text (docs/05).
+ *
+ * 1. Seeds: the visitor's strongest interests (exponential decay, so tastes drift and old ones fade),
+ *    plus the stars they chose in the Constellation. A cold start falls back to the Chambers.
+ * 2. Candidates: for each seed, the pages Wikipedia judges most alike (CirrusSearch morelike).
+ * 3. Score: seed strength x rank in the seed's list, + novelty, + image, + curated, + kindled.
+ *    Already read, hidden or already shown cards are dropped.
+ * 4. Diversity: at most a few cards per seed on a page. About a fifth of every page is exploration:
+ *    random illustrated pages and a star the visitor has not chosen. Never optimise for time on site.
+ * Every card carries the reason it was offered.
+ */
+
+import { GALLERY, INTERESTS } from "@/config/archive";
+import { CHAMBERS, CHAMBER_ORDER } from "@/content/chambers";
+import { STARS, STAR_BY_ID } from "@/content/constellation";
+import { decayed, folioKey, type Progress } from "./ascent";
+import { hashString, seeded } from "./rng";
+import { getRandomCards, getRelatedCards, type Card } from "./wiki";
+
+export type Reason =
+  | { kind: "interest"; label: string }
+  | { kind: "star"; label: string }
+  | { kind: "chamber"; label: string }
+  | { kind: "surprise" };
+
+export interface FeedCard extends Card {
+  key: string;
+  reason: Reason;
+  sourceKey?: string;
+  score: number;
+  /** Rendered as a page excerpt rather than a picture. */
+  textOnly: boolean;
+}
+
+interface Seed {
+  key: string;
+  title: string;
+  weight: number;
+  reason: Reason;
+}
+
+/** The visitor's seeds, strongest first. */
+export function seedsFor(p: Progress, now = Date.now()): Seed[] {
+  const seeds = new Map<string, Seed>();
+  const starSeedKeys = new Map<string, string>();
+  for (const id of p.constellation) {
+    const star = STAR_BY_ID.get(id);
+    star?.seeds.forEach((t) => starSeedKeys.set(folioKey(t), star.name));
+  }
+  for (const [key, iw] of Object.entries(p.interests)) {
+    if (p.hidden.includes(key)) continue;
+    const w = decayed(iw, now);
+    if (w < 0.6) continue;
+    const star = starSeedKeys.get(key);
+    seeds.set(key, {
+      key,
+      title: iw.label,
+      weight: w,
+      reason: star ? { kind: "star", label: star } : { kind: "interest", label: iw.label },
+    });
+  }
+  // Chosen stars always contribute, even before any reading.
+  for (const [key, starName] of starSeedKeys) {
+    if (!seeds.has(key)) {
+      const star = STARS.find((s) => s.name === starName)!;
+      const title = star.seeds.find((t) => folioKey(t) === key)!;
+      seeds.set(key, { key, title, weight: INTERESTS.signalWeights.star, reason: { kind: "star", label: starName } });
+    }
+  }
+  if (seeds.size === 0) {
+    // Cold start: the Chambers' own Folios.
+    for (const id of CHAMBER_ORDER) {
+      for (const f of CHAMBERS[id].folios.slice(0, 4)) {
+        seeds.set(folioKey(f.title), { key: folioKey(f.title), title: f.title, weight: 1, reason: { kind: "chamber", label: f.title } });
+      }
+    }
+  }
+  return [...seeds.values()].sort((a, b) => b.weight - a.weight);
+}
+
+/** Choose this page's seeds: the strongest lead, the rest rotate so pages differ. */
+function pickSeeds(all: Seed[], page: number, n: number): Seed[] {
+  if (all.length <= n) return all;
+  const head = all.slice(0, Math.min(6, all.length));
+  const tail = all.slice(head.length);
+  const rand = seeded(hashString(`page-${page}-${all[0].key}`));
+  const picks: Seed[] = [];
+  const pool = [...head];
+  // Weighted draw from the strongest, without replacement.
+  while (picks.length < n - 1 && pool.length) {
+    const total = pool.reduce((s, x) => s + x.weight, 0);
+    let r = rand() * total;
+    const i = pool.findIndex((x) => (r -= x.weight) <= 0);
+    picks.push(pool.splice(i < 0 ? 0 : i, 1)[0]);
+  }
+  // One from further down the list keeps old curiosities in view.
+  const rest = [...pool, ...tail];
+  if (rest.length) picks.push(rest[Math.floor(rand() * rest.length)]);
+  return picks;
+}
+
+export async function buildFeedPage(p: Progress, page: number, shown: Set<string>): Promise<FeedCard[]> {
+  const seeds = seedsFor(p);
+  const chosen = pickSeeds(seeds, page, GALLERY.seedsPerPage);
+  const maxWeight = Math.max(1, ...chosen.map((s) => s.weight));
+  const read = new Set(Object.entries(p.folios).filter(([, f]) => f.read).map(([k]) => k));
+  const hidden = new Set(p.hidden);
+  const kindled = new Set(p.kindled);
+  const sealed = new Set(p.sealed);
+  const seedKeys = new Set(seeds.map((s) => s.key));
+
+  const candidates = new Map<string, FeedCard>();
+  const perSeed = new Map<string, number>();
+
+  // All seeds and the exploration draws are fetched together (the card pool limits concurrency).
+  const unchosen = STARS.filter((st) => !p.constellation.includes(st.id));
+  const rand = seeded(hashString(`surprise-${page}-${Date.now() >> 16}`));
+  const star = unchosen.length ? unchosen[Math.floor(rand() * unchosen.length)] : undefined;
+  const [related, starCards, randoms] = await Promise.all([
+    Promise.all(chosen.map((seed) => getRelatedCards(seed.title, GALLERY.relatedPerSeed).catch(() => [] as Card[]))),
+    star ? getRelatedCards(star.seeds[Math.floor(rand() * star.seeds.length)], 8).catch(() => [] as Card[]) : Promise.resolve([] as Card[]),
+    getRandomCards(GALLERY.surprisesPerPage).catch(() => [] as Card[]),
+  ]);
+
+  chosen.forEach((seed, si) => {
+    related[si].forEach((c, i) => {
+      const key = folioKey(c.title);
+      if (shown.has(key) || hidden.has(key) || sealed.has(key) || read.has(key) || seedKeys.has(key)) return;
+      const position = 1 - i / GALLERY.relatedPerSeed;
+      const score =
+        (seed.weight / maxWeight) * 2 * position +
+        (c.thumb ? 0.6 : 0) +
+        (p.folios[key] ? 0 : 0.4) +
+        (kindled.has(key) ? 0.8 : 0);
+      const prev = candidates.get(key);
+      if (!prev || prev.score < score) {
+        candidates.set(key, { ...c, key, reason: seed.reason, sourceKey: seed.key, score, textOnly: false });
+      } else {
+        prev.score += 0.3; // liked by more than one seed: a crossing of paths
+      }
+    });
+  });
+
+  // Rank, then cap how many come from any one seed.
+  const ranked = [...candidates.values()].sort((a, b) => b.score - a.score);
+  const surprises = GALLERY.surprisesPerPage;
+  const out: FeedCard[] = [];
+  for (const c of ranked) {
+    if (out.length >= GALLERY.pageSize - surprises) break;
+    const n = perSeed.get(c.sourceKey ?? "") ?? 0;
+    if (n >= GALLERY.maxPerSeed) continue;
+    perSeed.set(c.sourceKey ?? "", n + 1);
+    out.push(c);
+  }
+
+  // Exploration: an unchosen star and a few random illustrated pages.
+  const extra: FeedCard[] = [];
+  const pick = starCards.find((c) => c.thumb && !shown.has(folioKey(c.title)) && !candidates.has(folioKey(c.title)));
+  if (pick) extra.push({ ...pick, key: folioKey(pick.title), reason: { kind: "surprise" }, score: 0, textOnly: false });
+  for (const c of randoms) {
+    if (extra.length >= surprises) break;
+    const key = folioKey(c.title);
+    if (!shown.has(key) && !candidates.has(key)) extra.push({ ...c, key, reason: { kind: "surprise" }, score: 0, textOnly: false });
+  }
+
+  // Weave surprises through the page, not at its end.
+  const page_ = [...out];
+  extra.forEach((c, i) => page_.splice(Math.min(page_.length, 3 + i * 5), 0, c));
+
+  // Some cards read as a page excerpt instead of a picture, for rhythm (and when there is no image).
+  return page_.map((c, i) => ({
+    ...c,
+    textOnly: !c.thumb || (i % Math.round(1 / GALLERY.textCardShare) === 4 && c.excerpt.length > 90),
+  }));
+}
+
+/** Why a card is here, in the Archive's voice. */
+export function reasonLine(r: Reason): string {
+  switch (r.kind) {
+    case "interest":
+      return `Because you lingered on ${r.label}`;
+    case "star":
+      return `Under ${r.label}`;
+    case "chamber":
+      return `From the Chambers`;
+    case "surprise":
+      return "A door from another room";
+  }
+}
+
+/** The visitor's strongest interests for display (the Constellation chips). */
+export function topInterests(p: Progress, n = 6): { key: string; label: string; weight: number }[] {
+  return seedsFor(p)
+    .filter((s) => s.reason.kind !== "chamber")
+    .slice(0, n)
+    .map((s) => ({ key: s.key, label: s.title, weight: s.weight }));
+}

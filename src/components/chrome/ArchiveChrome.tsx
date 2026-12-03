@@ -57,6 +57,50 @@ function CornerButton({
   );
 }
 
+function PlaceLink({ href, label, active, children }: { href: string; label: LabelKey; active: boolean; children: ReactNode }) {
+  return (
+    <Link href={href} aria-current={active ? "page" : undefined} className="group relative flex flex-col items-center outline-none">
+      <span
+        className={`grid h-11 w-11 place-items-center rounded-full transition duration-500 ease-out group-hover:-translate-y-0.5 group-hover:text-lantern group-focus-visible:text-lantern group-active:scale-95 ${
+          active ? "text-lantern" : "text-parchment/55"
+        }`}
+      >
+        {children}
+      </span>
+      <ScriptText
+        label={label}
+        className="pointer-events-none absolute top-full mt-0.5 text-[0.72rem] text-parchment/70 opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0.5 group-hover:opacity-100 group-focus-visible:opacity-100"
+      />
+    </Link>
+  );
+}
+
+function GalleryMark() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden>
+      <g filter="url(#ink-rough)">
+        <rect x="4" y="5" width="10" height="13" />
+        <rect x="18" y="5" width="10" height="8" />
+        <rect x="4" y="21" width="10" height="7" />
+        <rect x="18" y="16" width="10" height="12" />
+      </g>
+    </svg>
+  );
+}
+
+function StudyMark() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" aria-hidden>
+      <g filter="url(#ink-rough)">
+        <path d="M5 27h22" />
+        <path d="M8 27V12l8-6 8 6v15" />
+        <path d="M13 27v-7h6v7" />
+        <circle cx="16" cy="13.5" r="2" fill="var(--lantern-gold)" stroke="none" />
+      </g>
+    </svg>
+  );
+}
+
 export function ArchiveChrome() {
   const reachActive = useUI((s) => s.reachActive);
   const openDialog = useUI((s) => s.openDialog);
@@ -89,7 +133,21 @@ export function ArchiveChrome() {
             )}
           </div>
 
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-night via-night/75 to-transparent sm:hidden" />
+          <nav aria-label="Places" className="pointer-events-auto absolute right-2 top-3 flex items-start gap-0.5 sm:right-4 sm:top-5 sm:gap-1.5">
+            <PlaceLink href="/gallery" label="gallery" active={pathname.startsWith("/gallery")}>
+              <GalleryMark />
+            </PlaceLink>
+            <PlaceLink href="/study" label="study" active={pathname.startsWith("/study") || pathname.startsWith("/cabinet")}>
+              <StudyMark />
+            </PlaceLink>
+          </nav>
+
+          {!atHome && (
+            <>
+              <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-night via-night/75 to-transparent sm:h-20 sm:via-night/40" />
+              <div aria-hidden className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-night/85 to-transparent" />
+            </>
+          )}
           <nav
             aria-label="Settings"
             className="pointer-events-auto absolute bottom-2 right-2 flex items-end gap-0.5 sm:bottom-4 sm:right-4 sm:gap-1.5"

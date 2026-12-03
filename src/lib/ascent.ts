@@ -34,6 +34,23 @@ export interface InterestWeight {
   label: string;
 }
 
+export interface CabinetItem {
+  key: string;
+  title: string;
+  displayTitle: string;
+  description?: string;
+  thumb?: { src: string; width: number; height: number };
+  at: number;
+}
+
+export interface Cabinet {
+  id: string;
+  name: string;
+  note: string;
+  createdAt: number;
+  items: CabinetItem[];
+}
+
 export interface Progress {
   points: number;
   candlelightSeconds: number;
@@ -52,6 +69,14 @@ export interface Progress {
   lastLetter?: Note;
   interests: Record<string, InterestWeight>;
   undervaultCrossed: boolean;
+  /** Star ids chosen in the Constellation. */
+  constellation: string[];
+  constellationAsked: boolean;
+  /** Folio keys the visitor lit a candle for (likes). */
+  candles: string[];
+  /** Folio keys the visitor sealed from their Gallery. */
+  hidden: string[];
+  cabinets: Cabinet[];
 }
 
 export function emptyProgress(): Progress {
@@ -70,6 +95,11 @@ export function emptyProgress(): Progress {
     sealed: [],
     interests: {},
     undervaultCrossed: false,
+    constellation: [],
+    constellationAsked: false,
+    candles: [],
+    hidden: [],
+    cabinets: [],
   };
 }
 

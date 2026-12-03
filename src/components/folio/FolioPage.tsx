@@ -1,9 +1,19 @@
 "use client";
 
-/** Composes the Folio with the features that live on it. Later phases add their slots here. */
+/** Composes the Folio with the features that live on it. */
 
 import { FolioView } from "./FolioView";
+import { FolioKeep } from "./FolioKeep";
 
-export function FolioPage({ title, depth, viaDoor }: { title: string; depth: number; viaDoor: boolean }) {
-  return <FolioView key={title} title={title} depth={depth} viaDoor={viaDoor} />;
+export function FolioPage({ title, depth, viaDoor, viaGallery }: { title: string; depth: number; viaDoor: boolean; viaGallery?: boolean }) {
+  return (
+    <FolioView
+      key={title}
+      title={title}
+      depth={depth}
+      viaDoor={viaDoor}
+      viaGallery={viaGallery}
+      renderTools={(summary) => <FolioKeep summary={summary} />}
+    />
+  );
 }

@@ -10,6 +10,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { INTERESTS, LIMITS, POINTS, RANKS, TIMING, rankIndex, type Rank } from "@/config/archive";
 import { chamberOf, type ChamberId } from "@/content/chambers";
+import { STAR_BY_ID } from "@/content/constellation";
+import type { Card } from "@/lib/wiki";
 import {
   computeRank,
   decayed,
@@ -17,6 +19,7 @@ import {
   folioKey,
   progressForRank,
   todayKey,
+  type CabinetItem,
   type Progress,
 } from "@/lib/ascent";
 
@@ -28,6 +31,7 @@ export interface Settings {
 }
 
 export type InterestSignal = keyof typeof INTERESTS.signalWeights;
+export type CabinetCard = Pick<Card, "title" | "displayTitle" | "description" | "thumb">;
 
 interface ArchiveState {
   progress: Progress;
@@ -51,6 +55,15 @@ interface ArchiveState {
   toggleSeal: (title: string) => void;
   setLastLetter: (text: string) => void;
   addInterest: (topics: { key: string; label: string }[], signal: InterestSignal) => void;
+
+  setConstellation: (starIds: string[]) => void;
+  markConstellationAsked: () => void;
+  toggleCandle: (card: Pick<Card, "title">) => boolean;
+  hideFromGallery: (card: Pick<Card, "title">, sourceKey?: string) => void;
+  createCabinet: (name: string, note?: string) => string;
+  renameCabinet: (id: string, name: string, note: string) => void;
+  deleteCabinet: (id: string) => void;
+  toggleInCabinet: (id: string, card: CabinetCard) => boolean;
 
   setHush: (v: boolean) => void;
   setClearSight: (v: boolean) => void;
@@ -303,6 +316,84 @@ export const useArchive = create<ArchiveState>()(
         set({ progress: { ...p, interests } });
       },
 
+      setConstellation: (starIds) => {
+        const p = get().progress;
+        const added = starIds.filter((id) => !p.constellation.includes(id));
+        set({ progress: { ...p, constellation: starIds, constellationAsked: true } });
+        const topics = added.flatMap((id) => (STAR_BY_ID.get(id)?.seeds ?? []).map((t) => ({ key: folioKey(t), label: t })));
+        if (topics.length) get().addInterest(topics, "star");
+      },
+
+      markConstellationAsked: () => {
+        const p = get().progress;
+        if (!p.constellationAsked) set({ progress: { ...p, constellationAsked: true } });
+      },
+
+      toggleCandle: (card) => {
+        const p = get().progress;
+        const key = folioKey(card.title);
+        const lit = !p.candles.includes(key);
+        set({ progress: { ...p, candles: lit ? [...p.candles, key] : p.candles.filter((k) => k !== key) } });
+        if (lit) get().addInterest([{ key, label: card.title }], "candle");
+        return lit;
+      },
+
+      hideFromGallery: (card, sourceKey) => {
+        const p = get().progress;
+        const key = folioKey(card.title);
+        const interests = { ...p.interests };
+        for (const k of [key, sourceKey].filter(Boolean) as string[]) {
+          if (interests[k]) interests[k] = { ...interests[k], w: decayed(interests[k]) * INTERESTS.hideKeeps, t: Date.now() };
+        }
+        set({ progress: { ...p, interests, hidden: p.hidden.includes(key) ? p.hidden : [...p.hidden, key] } });
+      },
+
+      createCabinet: (name, note = "") => {
+        const p = get().progress;
+        const id = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+        const clean = name.trim().slice(0, 60) || "An unnamed cabinet";
+        set({ progress: { ...p, cabinets: [...p.cabinets, { id, name: clean, note: note.trim().slice(0, 280), createdAt: Date.now(), items: [] }] } });
+        return id;
+      },
+
+      renameCabinet: (id, name, note) => {
+        const p = get().progress;
+        set({
+          progress: {
+            ...p,
+            cabinets: p.cabinets.map((c) => (c.id === id ? { ...c, name: name.trim().slice(0, 60) || c.name, note: note.trim().slice(0, 280) } : c)),
+          },
+        });
+      },
+
+      deleteCabinet: (id) => {
+        const p = get().progress;
+        set({ progress: { ...p, cabinets: p.cabinets.filter((c) => c.id !== id) } });
+      },
+
+      toggleInCabinet: (id, card) => {
+        const p = get().progress;
+        const key = folioKey(card.title);
+        let placed = false;
+        const cabinets = p.cabinets.map((c) => {
+          if (c.id !== id) return c;
+          if (c.items.some((i) => i.key === key)) return { ...c, items: c.items.filter((i) => i.key !== key) };
+          placed = true;
+          const item: CabinetItem = {
+            key,
+            title: card.title,
+            displayTitle: card.displayTitle,
+            description: card.description,
+            thumb: card.thumb,
+            at: Date.now(),
+          };
+          return { ...c, items: [item, ...c.items] };
+        });
+        set({ progress: { ...p, cabinets } });
+        if (placed) get().addInterest([{ key, label: card.title }], "cabinet");
+        return placed;
+      },
+
       setHush: (v) => set((s) => ({ settings: { ...s.settings, hush: v } })),
       setClearSight: (v) => set((s) => ({ settings: { ...s.settings, clearSight: v } })),
       markReachSeen: () => set((s) => ({ settings: { ...s.settings, seenReach: true } })),
@@ -356,6 +447,16 @@ export const useArchive = create<ArchiveState>()(
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
       partialize: (s) => ({ progress: s.progress, settings: s.settings, judge: s.judge }),
+      // New fields arrive with defaults, so older memories keep working.
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<ArchiveState>;
+        return {
+          ...current,
+          ...p,
+          progress: { ...emptyProgress(), ...(p.progress ?? {}) },
+          settings: { ...current.settings, ...(p.settings ?? {}) },
+        };
+      },
     },
   ),
 );

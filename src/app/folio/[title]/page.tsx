@@ -14,5 +14,5 @@ export default async function Page({ params, searchParams }: { params: Params; s
   const { title } = await params;
   const { d, via } = await searchParams;
   const depth = Math.max(0, Math.min(40, Number.parseInt(d ?? "0", 10) || 0));
-  return <FolioPage title={titleFromSlug(title)} depth={depth} viaDoor={via === "door"} />;
+  return <FolioPage title={titleFromSlug(title)} depth={depth} viaDoor={via === "door"} viaGallery={via === "gallery"} />;
 }

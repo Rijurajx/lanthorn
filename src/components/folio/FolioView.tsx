@@ -35,6 +35,8 @@ interface Props {
   title: string;
   depth: number;
   viaDoor: boolean;
+  /** Opened from the Gallery: one step from the Chambers, open at any rank (docs/decisions). */
+  viaGallery?: boolean;
   /** Slots filled by later features (Whispered Doors, Marginalia, Tending). */
   renderDoors?: (summary: FolioSummary, depth: number) => ReactNode;
   renderParagraph?: (index: number, text: string, summary: FolioSummary) => ReactNode;
@@ -43,7 +45,7 @@ interface Props {
 
 const EASE = [0.22, 0.61, 0.36, 1] as const;
 
-export function FolioView({ title, depth, viaDoor, renderDoors, renderParagraph, renderTools }: Props) {
+export function FolioView({ title, depth, viaDoor, viaGallery = false, renderDoors, renderParagraph, renderTools }: Props) {
   useLanternMode("read");
   const reduce = useReducedMotion();
   const hydrated = useHydrated();
@@ -70,6 +72,7 @@ export function FolioView({ title, depth, viaDoor, renderDoors, renderParagraph,
   const sealed =
     hydrated &&
     isUndervault &&
+    !viaGallery &&
     (!rankAtLeast(rank, "acolyte") || (!rankAtLeast(rank, "warden") && depth > LIMITS.undervaultStepsAtAcolyte));
 
   // Fetch the Opening (curated Folios come from the bundle instantly).

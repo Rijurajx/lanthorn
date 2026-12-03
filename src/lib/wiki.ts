@@ -137,6 +137,35 @@ function serial<T>(key: string, task: () => Promise<T>): Promise<T> {
   return run;
 }
 
+/**
+ * The Gallery needs a page of cards quickly, so card queries use a small pool (at most three
+ * at once) instead of the single queue. Still gentle on Wikimedia, and every result is cached.
+ */
+const POOL_SIZE = 3;
+let active = 0;
+const waiting: (() => void)[] = [];
+
+function pooled<T>(key: string, task: () => Promise<T>): Promise<T> {
+  const existing = inflight.get(key);
+  if (existing) return existing as Promise<T>;
+  const run = new Promise<T>((resolve, reject) => {
+    const start = () => {
+      active++;
+      task()
+        .then(resolve, reject)
+        .finally(() => {
+          active--;
+          waiting.shift()?.();
+        });
+    };
+    if (active < POOL_SIZE) start();
+    else waiting.push(start);
+  });
+  inflight.set(key, run);
+  run.finally(() => inflight.delete(key)).catch(() => undefined);
+  return run;
+}
+
 async function getJSON<T>(url: string): Promise<T> {
   let res: Response;
   try {
@@ -346,4 +375,107 @@ export async function getImageCredit(title: string): Promise<Pick<PlateImage, "f
 
 export function isBundled(title: string): boolean {
   return !!bundleFor(title);
+}
+
+/* ---------------- cards (the Gallery) ---------------- */
+
+export interface Card {
+  title: string;
+  displayTitle: string;
+  description?: string;
+  /** One or two sentences, plain text. */
+  excerpt: string;
+  thumb?: { src: string; width: number; height: number };
+}
+
+interface CardPage {
+  title: string;
+  index?: number;
+  description?: string;
+  extract?: string;
+  thumbnail?: { source: string; width: number; height: number };
+  pageprops?: { disambiguation?: string };
+}
+
+const CARD_PROPS = {
+  prop: "pageimages|description|extracts|pageprops",
+  piprop: "thumbnail",
+  pithumbsize: 520,
+  exintro: 1,
+  explaintext: 1,
+  exsentences: 2,
+  exlimit: "max",
+  ppprop: "disambiguation",
+} as const;
+
+const CARD_EXCLUDE = /^(List of|Lists of|Index of|Outline of|Glossary of|Timeline of|Bibliography of)\b|\(disambiguation\)$/i;
+
+function toCards(pages: CardPage[] | undefined): Card[] {
+  return (pages ?? [])
+    .filter((p) => !p.pageprops?.disambiguation && !CARD_EXCLUDE.test(p.title) && (p.extract ?? "").length > 40)
+    .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
+    .map((p) => ({
+      title: p.title,
+      displayTitle: p.title,
+      description: p.description,
+      excerpt: (p.extract ?? "").replace(/\s+/g, " ").trim(),
+      thumb: p.thumbnail && { src: p.thumbnail.source, width: p.thumbnail.width, height: p.thumbnail.height },
+    }));
+}
+
+/** Pages Wikipedia's own search judges most like this one (CirrusSearch morelike). */
+export async function getRelatedCards(seed: string, limit = 14): Promise<Card[]> {
+  const key = `related:${normalizeTitle(seed)}:${limit}`;
+  const hit = cacheGet<Card[]>(key);
+  if (hit) return hit;
+  const value = await pooled(key, async () => {
+    const data = await getJSON<{ query?: { pages?: CardPage[] } }>(
+      action({ action: "query", generator: "search", gsrsearch: `morelike:${seed}`, gsrlimit: limit, gsrnamespace: 0, gsrqiprofile: "classic_noboostlinks", ...CARD_PROPS }),
+    );
+    return toCards(data.query?.pages);
+  });
+  cacheSet(key, value);
+  return value;
+}
+
+/** Cards for known titles, up to twenty per request. */
+export async function getCards(titles: string[]): Promise<Card[]> {
+  const out: Card[] = [];
+  const missing: string[] = [];
+  for (const t of titles) {
+    const hit = cacheGet<Card>(`card:${normalizeTitle(t)}`);
+    if (hit) out.push(hit);
+    else missing.push(t);
+  }
+  for (let i = 0; i < missing.length; i += 20) {
+    const batch = missing.slice(i, i + 20);
+    const data = await pooled(`cards:${batch.join("|")}`, () =>
+      getJSON<{ query?: { pages?: CardPage[] } }>(action({ action: "query", redirects: 1, titles: batch.join("|"), ...CARD_PROPS })),
+    );
+    for (const c of toCards(data.query?.pages)) {
+      cacheSet(`card:${normalizeTitle(c.title)}`, c);
+      out.push(c);
+    }
+  }
+  return out;
+}
+
+/** A handful of random pages that have images: the surprise in every page of the Gallery. */
+export async function getRandomCards(n = 6): Promise<Card[]> {
+  const data = await pooled(`random-cards:${Date.now()}`, () =>
+    getJSON<{ query?: { pages?: CardPage[] } }>(
+      action({ action: "query", generator: "random", grnnamespace: 0, grnlimit: 12, ...CARD_PROPS }),
+    ),
+  );
+  return toCards(data.query?.pages).filter((c) => c.thumb).slice(0, n);
+}
+
+export function cardFromSummary(s: FolioSummary): Card {
+  return {
+    title: s.title,
+    displayTitle: s.displayTitle,
+    description: s.description,
+    excerpt: s.extract.split(/(?<=[.!?])\s+/).slice(0, 2).join(" "),
+    thumb: s.thumbnail && { src: s.thumbnail.src, width: s.thumbnail.width, height: s.thumbnail.height },
+  };
 }

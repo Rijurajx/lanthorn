@@ -1,0 +1,229 @@
+"use client";
+
+/**
+ * The Gallery: a wall of Plates drawn from live Wikipedia, arranged by what the visitor has been
+ * curious about, and changing as their curiosity changes. One page at a time; the visitor turns
+ * the page when they want more. Never an endless scroll.
+ */
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { STAR_BY_ID } from "@/content/constellation";
+import { LINES } from "@/content/strings";
+import { audio } from "@/lib/audio";
+import { buildFeedPage, topInterests, type FeedCard } from "@/lib/recommend";
+import { useArchive } from "@/store/archive";
+import { useHydrated } from "@/components/providers/ArchiveProvider";
+import { useLanternMode } from "@/components/lantern/Lantern";
+import { ScriptText } from "@/components/script/ScriptText";
+import { ConstellationPicker } from "@/components/constellation/ConstellationPicker";
+import { GalleryCard } from "./GalleryCard";
+import { Masonry } from "./Masonry";
+
+type Status = "idle" | "loading" | "error" | "empty";
+
+const EASE = [0.22, 0.61, 0.36, 1] as const;
+
+export function GalleryView() {
+  useLanternMode("read");
+  const hydrated = useHydrated();
+  const progress = useArchive((s) => s.progress);
+  const setConstellation = useArchive((s) => s.setConstellation);
+  const markAsked = useArchive((s) => s.markConstellationAsked);
+  const hideFromGallery = useArchive((s) => s.hideFromGallery);
+
+  const [cards, setCards] = useState<FeedCard[]>([]);
+  const [page, setPage] = useState(0);
+  const [status, setStatus] = useState<Status>("idle");
+  const [picking, setPicking] = useState<"first" | "edit" | null>(null);
+  const shown = useRef(new Set<string>());
+  const loadingRef = useRef(false);
+  /** The next page, prepared in the background so turning the page is instant. */
+  const ahead = useRef<{ page: number; promise: Promise<FeedCard[]> } | null>(null);
+
+  const prepare = useCallback((pageIndex: number) => {
+    const snapshot = new Set(shown.current);
+    ahead.current = {
+      page: pageIndex,
+      promise: buildFeedPage(useArchive.getState().progress, pageIndex, snapshot).catch(() => []),
+    };
+  }, []);
+
+  const load = useCallback(async (pageIndex: number, replace: boolean) => {
+    if (loadingRef.current) return;
+    loadingRef.current = true;
+    setStatus("loading");
+    if (replace) {
+      shown.current = new Set();
+      ahead.current = null;
+    }
+    try {
+      const prepared = !replace && ahead.current?.page === pageIndex ? await ahead.current.promise : null;
+      const raw = prepared && prepared.length ? prepared : await buildFeedPage(useArchive.getState().progress, pageIndex, shown.current);
+      const next = raw.filter((c) => !shown.current.has(c.key));
+      next.forEach((c) => shown.current.add(c.key));
+      setCards((prev) => (replace ? next : [...prev, ...next]));
+      setPage(pageIndex);
+      setStatus(next.length ? "idle" : "empty");
+      if (next.length) prepare(pageIndex + 1);
+    } catch {
+      setStatus("error");
+    } finally {
+      loadingRef.current = false;
+    }
+  }, [prepare]);
+
+  // First visit: ask for the Constellation. Otherwise lay out the first page.
+  useEffect(() => {
+    if (!hydrated) return;
+    const p = useArchive.getState().progress;
+    if (!p.constellationAsked && p.constellation.length === 0) {
+      const t = window.setTimeout(() => setPicking("first"), 0);
+      return () => window.clearTimeout(t);
+    }
+    void load(0, true);
+  }, [hydrated, load]);
+
+  const settle = (ids: string[]) => {
+    setConstellation(ids);
+    setPicking(null);
+    audio.play("rankUp", { force: true });
+    void load(0, true);
+  };
+
+  const later = () => {
+    markAsked();
+    setPicking(null);
+    if (cards.length === 0) void load(0, true);
+  };
+
+  const hide = (card: FeedCard) => {
+    hideFromGallery(card, card.sourceKey);
+    setCards((prev) => prev.filter((c) => c.key !== card.key));
+  };
+
+  const interests = hydrated ? topInterests(progress, 7) : [];
+  const stars = progress.constellation.map((id) => STAR_BY_ID.get(id)).filter(Boolean);
+
+  return (
+    <main className="relative min-h-dvh px-3 pb-32 pt-20 sm:px-6 sm:pt-24">
+      <div aria-hidden className="pointer-events-none fixed inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_-10%,#24333a_0%,#111a20_40%,#0a0e13_85%)]" />
+        <div className="stone-texture absolute inset-0 opacity-30" />
+      </div>
+
+      <div className="relative mx-auto max-w-[110rem]">
+        <motion.header
+          className="mb-8 flex flex-col items-center text-center sm:mb-12"
+          initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 1.1, ease: EASE }}
+        >
+          <ScriptText label="gallery" as="h1" className="font-display text-[clamp(1.8rem,5vw,3rem)] text-parchment" />
+          <p className="mt-3 max-w-[40ch] text-[1.05rem] italic text-parchment/65">
+            Plates gathered from the deeper stacks, arranged by what you have been curious about.
+          </p>
+
+          <div className="mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-2">
+            {stars.map((s) => (
+              <span key={s!.id} className="rounded-full bg-lantern/10 px-3 py-1 font-display text-[0.8rem] text-lantern/90 ring-1 ring-lantern/30">
+                {s!.name}
+              </span>
+            ))}
+            {interests
+              .filter((i) => !stars.some((s) => s!.seeds.some((t) => t.toLowerCase() === i.key)))
+              .slice(0, 5)
+              .map((i) => (
+                <span key={i.key} className="rounded-full bg-parchment/[0.06] px-3 py-1 text-[0.85rem] italic text-parchment/70 ring-1 ring-parchment/15">
+                  {i.label}
+                </span>
+              ))}
+            <button
+              type="button"
+              onClick={() => setPicking("edit")}
+              className="group inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[0.85rem] text-parchment/55 transition-colors hover:text-lantern"
+            >
+              <span aria-hidden className="transition-transform duration-500 group-hover:rotate-45">✧</span>
+              <ScriptText label="constellation" className="text-[0.85rem]" hint={false} />
+              <span className="sr-only">: choose your stars</span>
+            </button>
+          </div>
+        </motion.header>
+
+        {cards.length > 0 && (
+          <Masonry
+            items={cards.map((c) => ({ ...c, ratio: c.textOnly || !c.thumb ? 0.9 : c.thumb.height / c.thumb.width }))}
+            render={(c, i) => <GalleryCard card={c} index={i} onHide={hide} />}
+          />
+        )}
+
+        {status === "loading" && cards.length === 0 && <SkeletonWall />}
+
+        <div className="mt-14 flex flex-col items-center gap-3">
+          <AnimatePresence mode="wait">
+            {status === "loading" && cards.length > 0 && (
+              <motion.p key="l" className="italic text-parchment/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                {LINES.loadingFolio}
+              </motion.p>
+            )}
+            {status === "error" && (
+              <motion.div key="e" className="flex flex-col items-center gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <p className="italic text-parchment/70">{LINES.offline}</p>
+                <button type="button" className="lantern-button" onClick={() => load(page, cards.length === 0)}>
+                  {LINES.retry}
+                </button>
+              </motion.div>
+            )}
+            {status === "empty" && (
+              <motion.p key="n" className="italic text-parchment/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                {LINES.doorsEnd}
+              </motion.p>
+            )}
+            {status === "idle" && cards.length > 0 && (
+              <motion.button
+                key="more"
+                type="button"
+                className="lantern-button group"
+                onClick={() => {
+                  audio.play("unfurl");
+                  void load(page + 1, false);
+                }}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+              >
+                Turn the page
+                <span aria-hidden className="ml-2 inline-block transition-transform duration-500 group-hover:translate-x-1">
+                  ❧
+                </span>
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {picking && (
+          <ConstellationPicker
+            key="constellation"
+            initial={progress.constellation}
+            editing={picking === "edit"}
+            onSettle={settle}
+            onLater={picking === "edit" ? () => setPicking(null) : later}
+          />
+        )}
+      </AnimatePresence>
+    </main>
+  );
+}
+
+function SkeletonWall() {
+  const heights = [16, 22, 13, 19, 24, 15, 20, 14, 18, 23];
+  return (
+    <div className="grid grid-cols-2 gap-[18px] md:grid-cols-3 xl:grid-cols-5" aria-hidden>
+      {heights.map((h, i) => (
+        <div key={i} className="paper animate-pulse rounded-[2px] opacity-[0.12]" style={{ height: `${h}rem`, animationDelay: `${i * 120}ms` }} />
+      ))}
+    </div>
+  );
+}

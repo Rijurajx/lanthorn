@@ -101,13 +101,26 @@ export const INTERESTS = {
     search: 1,
     doorFollowed: 1,
     marginalia: 2.5,
+    star: 4,
   },
+  /** When a visitor seals a card from their Gallery, its source topic keeps this share of weight. */
+  hideKeeps: 0.5,
+} as const;
+
+/** The Gallery (feed). */
+export const GALLERY = {
+  pageSize: 18,
+  seedsPerPage: 4,
+  relatedPerSeed: 14,
+  maxPerSeed: 5,
+  surprisesPerPage: 3,
+  textCardShare: 0.18,
 } as const;
 
 /** Rank gating for the social layer. Proposal in docs/05, adjustable here. */
 export const SOCIAL_MIN_RANK: Record<string, Rank> = {
-  placeInCabinet: "acolyte",
-  viewGallery: "acolyte",
+  placeInCabinet: "wanderer",
+  viewGallery: "wanderer",
   publishCabinet: "warden",
   keepWatch: "warden",
   leaveNote: "scribe",
