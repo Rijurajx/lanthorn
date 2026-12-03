@@ -11,7 +11,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { STAR_BY_ID } from "@/content/constellation";
 import { LINES } from "@/content/strings";
 import { audio } from "@/lib/audio";
-import { buildFeedPage, topInterests, type FeedCard } from "@/lib/recommend";
+import { buildFeedPage, topInterests, weaveShared, type FeedCard, type SharedItemLike } from "@/lib/recommend";
+import { api } from "@/lib/client/social";
 import { useArchive } from "@/store/archive";
 import { useHydrated } from "@/components/providers/ArchiveProvider";
 import { useLanternMode } from "@/components/lantern/Lantern";
@@ -41,6 +42,13 @@ export function GalleryView() {
   /** The next page, prepared in the background so turning the page is instant. */
   const ahead = useRef<{ page: number; promise: Promise<FeedCard[]> } | null>(null);
 
+  /** Other visitors' shared cabinets, fetched once per visit. */
+  const shared = useRef<Promise<{ watched: SharedItemLike[]; kept: SharedItemLike[] }> | null>(null);
+  const getShared = () => {
+    if (!shared.current) shared.current = api<{ watched: SharedItemLike[]; kept: SharedItemLike[] }>("/api/gallery/social").catch(() => ({ watched: [], kept: [] }));
+    return shared.current;
+  };
+
   const prepare = useCallback((pageIndex: number) => {
     const snapshot = new Set(shown.current);
     ahead.current = {
@@ -59,8 +67,12 @@ export function GalleryView() {
     }
     try {
       const prepared = !replace && ahead.current?.page === pageIndex ? await ahead.current.promise : null;
-      const raw = prepared && prepared.length ? prepared : await buildFeedPage(useArchive.getState().progress, pageIndex, shown.current);
-      const next = raw.filter((c) => !shown.current.has(c.key));
+      const [raw, social] = await Promise.all([
+        prepared && prepared.length ? Promise.resolve(prepared) : buildFeedPage(useArchive.getState().progress, pageIndex, shown.current),
+        getShared(),
+      ]);
+      const woven = weaveShared(raw, useArchive.getState().progress, social.watched, social.kept, shown.current);
+      const next = woven.filter((c) => !shown.current.has(c.key));
       next.forEach((c) => shown.current.add(c.key));
       setCards((prev) => (replace ? next : [...prev, ...next]));
       setPage(pageIndex);

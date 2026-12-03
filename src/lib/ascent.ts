@@ -48,6 +48,8 @@ export interface Cabinet {
   name: string;
   note: string;
   createdAt: number;
+  /** Shared in the Gallery when the visitor has taken the lamp. Local cabinets default to public on import. */
+  isPublic?: boolean;
   items: CabinetItem[];
 }
 
@@ -167,4 +169,87 @@ export function decayed(iw: InterestWeight, now = Date.now()): number {
 
 export function folioKey(title: string): string {
   return title.replace(/_/g, " ").trim().toLowerCase();
+}
+
+const REGION_ORDER: RegionState[] = ["unseen", "glimpsed", "visited", "known"];
+const union = <T,>(a: T[], b: T[]) => [...new Set([...a, ...b])];
+
+/**
+ * Merge two memories of the same visitor (this browser and their account) without losing either.
+ * Sets are unioned, reading time takes the larger, regions take the more explored state,
+ * the trail is interleaved by time. Points take the larger (they are earned, never spent).
+ */
+export function mergeProgress(local: Progress, remote: Partial<Progress> | null | undefined): Progress {
+  if (!remote) return local;
+  const r: Progress = { ...emptyProgress(), ...remote } as Progress;
+  const folios: Progress["folios"] = { ...r.folios };
+  for (const [k, f] of Object.entries(local.folios)) {
+    const o = folios[k];
+    folios[k] = o
+      ? {
+          ...o,
+          ...f,
+          firstSeen: Math.min(o.firstSeen, f.firstSeen),
+          lastSeen: Math.max(o.lastSeen, f.lastSeen),
+          activeSeconds: Math.max(o.activeSeconds, f.activeSeconds),
+          read: o.read || f.read,
+          unfurled: o.unfurled || f.unfurled,
+          depth: Math.min(o.depth, f.depth),
+          candleMinutesAwarded: Math.max(o.candleMinutesAwarded, f.candleMinutesAwarded),
+        }
+      : f;
+  }
+  const regions = { ...local.regions };
+  for (const k of Object.keys(regions) as (keyof Progress["regions"])[]) {
+    const a = REGION_ORDER.indexOf(local.regions[k]);
+    const b = REGION_ORDER.indexOf(r.regions?.[k] ?? "unseen");
+    regions[k] = REGION_ORDER[Math.max(a, b)];
+  }
+  const marginalia: Progress["marginalia"] = { ...r.marginalia };
+  for (const [k, notes] of Object.entries(local.marginalia)) {
+    marginalia[k] = { ...(marginalia[k] ?? {}) };
+    for (const [i, n] of Object.entries(notes)) {
+      const o = marginalia[k][Number(i)];
+      if (!o || o.at < n.at) marginalia[k][Number(i)] = n;
+    }
+  }
+  const interests: Progress["interests"] = { ...r.interests };
+  for (const [k, iw] of Object.entries(local.interests)) {
+    const o = interests[k];
+    interests[k] = !o ? iw : decayed(o) > decayed(iw) ? o : iw;
+  }
+  const seenTrail = new Set<string>();
+  const trail = [...r.trail, ...local.trail]
+    .sort((a, b) => a.at - b.at)
+    .filter((t) => {
+      const id = `${t.title}@${t.at}`;
+      if (seenTrail.has(id)) return false;
+      seenTrail.add(id);
+      return true;
+    })
+    .slice(-200);
+  const lastLetter = !local.lastLetter ? r.lastLetter : !r.lastLetter ? local.lastLetter : local.lastLetter.at >= r.lastLetter.at ? local.lastLetter : r.lastLetter;
+  return {
+    ...local,
+    points: Math.max(local.points, r.points ?? 0),
+    candlelightSeconds: Math.max(local.candlelightSeconds, r.candlelightSeconds ?? 0),
+    folios,
+    trail,
+    chambersVisited: union(local.chambersVisited, r.chambersVisited ?? []),
+    regions,
+    days: union(local.days, r.days ?? []).sort(),
+    ribbons: union(local.ribbons, r.ribbons ?? []),
+    marginalia,
+    doorsWalked: union(local.doorsWalked, r.doorsWalked ?? []),
+    kindled: union(local.kindled, r.kindled ?? []),
+    sealed: union(local.sealed, r.sealed ?? []),
+    lastLetter,
+    interests,
+    undervaultCrossed: local.undervaultCrossed || !!r.undervaultCrossed,
+    constellation: local.constellation.length ? local.constellation : r.constellation ?? [],
+    constellationAsked: local.constellationAsked || !!r.constellationAsked,
+    candles: union(local.candles, r.candles ?? []),
+    hidden: union(local.hidden, r.hidden ?? []),
+    cabinets: local.cabinets,
+  };
 }

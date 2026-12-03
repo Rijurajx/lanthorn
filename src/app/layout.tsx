@@ -14,6 +14,9 @@ import { ArchiveChrome } from "@/components/chrome/ArchiveChrome";
 import { ArchiveVoice } from "@/components/chrome/ArchiveVoice";
 import { BeginAgainDialog } from "@/components/chrome/BeginAgainDialog";
 import { RankUpMoment } from "@/components/rank/RankUpMoment";
+import { SyncBridge } from "@/components/providers/SyncBridge";
+import { TakeTheLamp } from "@/components/chrome/TakeTheLamp";
+import { Suspense } from "react";
 
 const display = Uncial_Antiqua({
   weight: "400",
@@ -74,6 +77,10 @@ export default function RootLayout({
           <BeginAgainDialog />
           <RankUpMoment />
           <AudioBridge />
+          <TakeTheLamp />
+          <Suspense fallback={null}>
+            <SyncBridge />
+          </Suspense>
         </ArchiveProvider>
       </body>
     </html>

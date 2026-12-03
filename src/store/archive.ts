@@ -63,6 +63,7 @@ interface ArchiveState {
   createCabinet: (name: string, note?: string) => string;
   renameCabinet: (id: string, name: string, note: string) => void;
   deleteCabinet: (id: string) => void;
+  setCabinetPublic: (id: string, isPublic: boolean) => void;
   toggleInCabinet: (id: string, card: CabinetCard) => boolean;
 
   setHush: (v: boolean) => void;
@@ -75,6 +76,10 @@ interface ArchiveState {
   exitJudge: () => void;
 
   consumeRankUp: () => void;
+
+  /** Used by the account sync: replace memory after merging with the account's copy. */
+  replaceProgress: (p: Progress) => void;
+  setCabinets: (c: Progress["cabinets"]) => void;
 }
 
 const initialSettings: Settings = {
@@ -352,7 +357,7 @@ export const useArchive = create<ArchiveState>()(
         const p = get().progress;
         const id = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
         const clean = name.trim().slice(0, 60) || "An unnamed cabinet";
-        set({ progress: { ...p, cabinets: [...p.cabinets, { id, name: clean, note: note.trim().slice(0, 280), createdAt: Date.now(), items: [] }] } });
+        set({ progress: { ...p, cabinets: [...p.cabinets, { id, name: clean, note: note.trim().slice(0, 280), createdAt: Date.now(), isPublic: true, items: [] }] } });
         return id;
       },
 
@@ -364,6 +369,11 @@ export const useArchive = create<ArchiveState>()(
             cabinets: p.cabinets.map((c) => (c.id === id ? { ...c, name: name.trim().slice(0, 60) || c.name, note: note.trim().slice(0, 280) } : c)),
           },
         });
+      },
+
+      setCabinetPublic: (id, isPublic) => {
+        const p = get().progress;
+        set({ progress: { ...p, cabinets: p.cabinets.map((c) => (c.id === id ? { ...c, isPublic } : c)) } });
       },
 
       deleteCabinet: (id) => {
@@ -440,6 +450,19 @@ export const useArchive = create<ArchiveState>()(
       },
 
       consumeRankUp: () => set({ pendingRankUp: null }),
+
+      replaceProgress: (next) => {
+        const s = get();
+        if (s.judge) return; // never sync while the Stair is in use
+        const rank = computeRank(next);
+        const up = rankIndex(rank) > rankIndex(s.settings.lastSeenRank);
+        set({
+          progress: next,
+          ...(up ? { pendingRankUp: rank, settings: { ...s.settings, lastSeenRank: rank } } : {}),
+        });
+      },
+
+      setCabinets: (cabinets) => set((s) => ({ progress: { ...s.progress, cabinets } })),
     }),
     {
       name: "lanthorn.memory.v1",

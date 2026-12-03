@@ -394,3 +394,16 @@ html[data-clear-sight="true"] .chamber-tag { opacity: 1; filter: none; }
   }
   .gallery-card .gallery-actions button { background: transparent; box-shadow: none; --tw-ring-shadow: 0 0 #0000; }
 }
+
+/* Form fields on dark */
+.field {
+  min-height: 2.75rem;
+  width: 100%;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--parchment) 7%, transparent);
+  padding-inline: 0.75rem;
+  color: var(--parchment);
+  transition: background-color 300ms;
+}
+.field:focus { outline: none; background: color-mix(in srgb, var(--parchment) 11%, transparent); }
+.field::placeholder { font-style: italic; color: color-mix(in srgb, var(--parchment) 40%, transparent); }

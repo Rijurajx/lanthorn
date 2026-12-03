@@ -22,7 +22,9 @@ export type Reason =
   | { kind: "interest"; label: string }
   | { kind: "star"; label: string }
   | { kind: "chamber"; label: string }
-  | { kind: "surprise" };
+  | { kind: "surprise" }
+  | { kind: "watch"; label: string; handle: string }
+  | { kind: "kept"; label: string; cabinetId: string };
 
 export interface FeedCard extends Card {
   key: string;
@@ -186,6 +188,10 @@ export function reasonLine(r: Reason): string {
       return `From the Chambers`;
     case "surprise":
       return "A door from another room";
+    case "watch":
+      return `Kept by ${r.label}`;
+    case "kept":
+      return `From the cabinet “${r.label}”`;
   }
 }
 
@@ -195,4 +201,58 @@ export function topInterests(p: Progress, n = 6): { key: string; label: string; 
     .filter((s) => s.reason.kind !== "chamber")
     .slice(0, n)
     .map((s) => ({ key: s.key, label: s.title, weight: s.weight }));
+}
+
+/* ---------------- what other visitors bring ---------------- */
+
+export interface SharedItemLike {
+  title: string;
+  displayTitle: string;
+  description: string | null;
+  thumbSrc: string | null;
+  thumbW: number | null;
+  thumbH: number | null;
+  cabinet: { id: string; name: string; owner: { handle: string; displayName: string } };
+}
+
+/**
+ * Weave other visitors' cabinets into a page: people you keep watch over first, then the
+ * Archive's shared shelves where they touch your interests. A few per page, never a flood.
+ */
+export function weaveShared(page: FeedCard[], p: Progress, watched: SharedItemLike[], kept: SharedItemLike[], shown: Set<string>): FeedCard[] {
+  const read = new Set(Object.entries(p.folios).filter(([, f]) => f.read).map(([k]) => k));
+  const interestKeys = new Set(Object.keys(p.interests));
+  const toCard = (i: SharedItemLike, reason: Reason): FeedCard => ({
+    title: i.title,
+    displayTitle: i.displayTitle,
+    description: i.description ?? undefined,
+    excerpt: i.description ?? "",
+    thumb: i.thumbSrc && i.thumbW && i.thumbH ? { src: i.thumbSrc, width: i.thumbW, height: i.thumbH } : undefined,
+    key: folioKey(i.title),
+    reason,
+    score: 0,
+    textOnly: !i.thumbSrc,
+  });
+  const taken = new Set(page.map((c) => c.key));
+  const fresh = (i: SharedItemLike) => {
+    const k = folioKey(i.title);
+    return !shown.has(k) && !taken.has(k) && !read.has(k) && !p.hidden.includes(k) && !!i.thumbSrc;
+  };
+  const picks: FeedCard[] = [];
+  for (const i of watched) {
+    if (picks.length >= 3) break;
+    if (!fresh(i)) continue;
+    picks.push(toCard(i, { kind: "watch", label: i.cabinet.owner.displayName, handle: i.cabinet.owner.handle }));
+    taken.add(folioKey(i.title));
+  }
+  const keptSorted = [...kept].sort((a, b) => Number(interestKeys.has(folioKey(b.title))) - Number(interestKeys.has(folioKey(a.title))));
+  for (const i of keptSorted) {
+    if (picks.length >= 5) break;
+    if (!fresh(i)) continue;
+    picks.push(toCard(i, { kind: "kept", label: i.cabinet.name, cabinetId: i.cabinet.id }));
+    taken.add(folioKey(i.title));
+  }
+  const out = [...page];
+  picks.forEach((c, n) => out.splice(Math.min(out.length, 1 + n * 4), 0, c));
+  return out;
 }

@@ -4,6 +4,7 @@
 
 import { FolioView } from "./FolioView";
 import { FolioKeep } from "./FolioKeep";
+import { FolioNotes } from "./FolioNotes";
 
 export function FolioPage({ title, depth, viaDoor, viaGallery }: { title: string; depth: number; viaDoor: boolean; viaGallery?: boolean }) {
   return (
@@ -13,7 +14,12 @@ export function FolioPage({ title, depth, viaDoor, viaGallery }: { title: string
       depth={depth}
       viaDoor={viaDoor}
       viaGallery={viaGallery}
-      renderTools={(summary) => <FolioKeep summary={summary} />}
+      renderTools={(summary) => (
+        <>
+          <FolioKeep summary={summary} />
+          <FolioNotes title={summary.title} />
+        </>
+      )}
     />
   );
 }

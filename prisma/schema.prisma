@@ -1,0 +1,154 @@
+// Lanthorn's shared memory (docs/05). The app reaches it only through server code with Prisma.
+// Row Level Security is enabled on every table with no policies, so Supabase's public REST API
+// (anon key) cannot read or write any of it. Identity comes from Supabase Auth (auth.users.id).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// A visitor who has taken the lamp (signed in). id is auth.users.id.
+model Profile {
+  id            String   @id @db.Uuid
+  handle        String   @unique @db.VarChar(32)
+  displayName   String   @db.VarChar(60)
+  bio           String   @default("") @db.VarChar(280)
+  rank          String   @default("wanderer") @db.VarChar(16)
+  constellation String[] @default([])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  memory    Memory?
+  cabinets  Cabinet[]
+  candles   Candle[]
+  notes     Note[]
+  following Follow[]  @relation("follower")
+  followers Follow[]  @relation("followee")
+  letters   Letter[]  @relation("author")
+  received  Letter[]  @relation("recipient")
+  reports   Report[]
+
+  @@map("profiles")
+}
+
+/// The visitor's browser memory, synced so it follows them between devices.
+model Memory {
+  profileId String   @id @db.Uuid
+  data      Json
+  updatedAt DateTime @updatedAt
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@map("memories")
+}
+
+/// A Cabinet: a collection of Folios (a board).
+model Cabinet {
+  id        String        @id @default(cuid())
+  ownerId   String        @db.Uuid
+  name      String        @db.VarChar(60)
+  note      String        @default("") @db.VarChar(280)
+  isPublic  Boolean       @default(true)
+  hidden    Boolean       @default(false)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  owner     Profile       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  items     CabinetItem[]
+
+  @@index([ownerId])
+  @@index([isPublic, hidden, updatedAt])
+  @@map("cabinets")
+}
+
+model CabinetItem {
+  id           String   @id @default(cuid())
+  cabinetId    String
+  title        String   @db.VarChar(255)
+  displayTitle String   @db.VarChar(255)
+  description  String?  @db.VarChar(300)
+  thumbSrc     String?  @db.VarChar(1000)
+  thumbW       Int?
+  thumbH       Int?
+  addedAt      DateTime @default(now())
+  cabinet      Cabinet  @relation(fields: [cabinetId], references: [id], onDelete: Cascade)
+
+  @@unique([cabinetId, title])
+  @@index([title])
+  @@map("cabinet_items")
+}
+
+/// A candle lit for a Folio (a like). Counts are never shown, only used quietly.
+model Candle {
+  profileId String   @db.Uuid
+  title     String   @db.VarChar(255)
+  createdAt DateTime @default(now())
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@id([profileId, title])
+  @@index([title])
+  @@map("candles")
+}
+
+/// Keep Watch: one visitor following another.
+model Follow {
+  followerId String   @db.Uuid
+  followeeId String   @db.Uuid
+  createdAt  DateTime @default(now())
+  follower   Profile  @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  followee   Profile  @relation("followee", fields: [followeeId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followeeId])
+  @@index([followeeId])
+  @@map("follows")
+}
+
+/// A note left on a Folio for other visitors (a comment).
+model Note {
+  id        String   @id @default(cuid())
+  authorId  String   @db.Uuid
+  title     String   @db.VarChar(255)
+  body      String   @db.VarChar(280)
+  hidden    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  author    Profile  @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([title, hidden, createdAt])
+  @@index([authorId, createdAt])
+  @@map("notes")
+}
+
+/// The Last Letter: written by a Keeper, carried by the dark to the next Keeper.
+model Letter {
+  id          String    @id @default(cuid())
+  authorId    String    @db.Uuid
+  body        String    @db.VarChar(500)
+  hidden      Boolean   @default(false)
+  recipientId String?   @db.Uuid
+  deliveredAt DateTime?
+  createdAt   DateTime  @default(now())
+  author      Profile   @relation("author", fields: [authorId], references: [id], onDelete: Cascade)
+  recipient   Profile?  @relation("recipient", fields: [recipientId], references: [id], onDelete: SetNull)
+
+  @@index([recipientId])
+  @@index([deliveredAt, hidden])
+  @@map("letters")
+}
+
+/// Moderation: a visitor reports a note, cabinet, profile or letter. Three reports hide it.
+model Report {
+  id         String   @id @default(cuid())
+  reporterId String   @db.Uuid
+  kind       String   @db.VarChar(16)
+  targetId   String   @db.VarChar(64)
+  reason     String   @default("") @db.VarChar(280)
+  resolved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  reporter   Profile  @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@unique([reporterId, kind, targetId])
+  @@index([kind, targetId])
+  @@map("reports")
+}

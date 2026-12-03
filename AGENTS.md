@@ -83,3 +83,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+### Social layer (Supabase + Prisma)
+
+- `prisma/schema.prisma`, `prisma/migrations/`: tables for profiles, synced memory, cabinets and items, candles, follows (Keep Watch), notes, letters, reports. RLS is enabled with no policies on every table, so the Supabase REST API (anon key) cannot reach them. Only server code touches the database.
+- `prisma.config.ts`: CLI uses `DIRECT_URL` from `.env.local`. The app uses `DATABASE_URL` (pooled) through `src/lib/db.ts` (pg driver adapter). Generated client lives in `src/generated/prisma` (gitignored, made by `postinstall`).
+- `src/proxy.ts`: refreshes the Supabase session cookie (Next 16 renamed middleware to proxy). Never blocks guests.
+- `src/lib/auth.ts`: `currentProfile()` verifies the user with `getUser()` and creates a Profile on first sign-in.
+- `src/lib/api.ts`, `src/lib/schemas.ts`: route helpers, Zod validation, rate limits.
+- `src/app/api/*`: me, memory, cabinets (+ items, sync), candles, follow, notes, report, letters, gallery/social.
+- `src/components/providers/SyncBridge.tsx`: merges browser memory with the account on sign-in, imports local cabinets, mirrors changes. Skips judge mode.
+- Public pages: `/keeper/[handle]`, `/c/[id]`. Moderation: three reports hide a note, cabinet or letter.
+- Rank stored on the profile is reported by the client (memory is client-side by design). Do not treat it as tamper-proof.

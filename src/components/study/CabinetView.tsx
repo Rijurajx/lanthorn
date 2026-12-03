@@ -13,6 +13,7 @@ import { useHydrated } from "@/components/providers/ArchiveProvider";
 import { useLanternMode } from "@/components/lantern/Lantern";
 import { Masonry } from "@/components/gallery/Masonry";
 import { LINES } from "@/content/strings";
+import { useViewer } from "@/store/viewer";
 
 const EASE = [0.22, 0.61, 0.36, 1] as const;
 
@@ -24,6 +25,8 @@ export function CabinetView({ id }: { id: string }) {
   const rename = useArchive((s) => s.renameCabinet);
   const remove = useArchive((s) => s.deleteCabinet);
   const toggleInCabinet = useArchive((s) => s.toggleInCabinet);
+  const setPublic = useArchive((s) => s.setCabinetPublic);
+  const signed = useViewer((s) => s.status === "signed");
   const [editing, setEditing] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [name, setName] = useState("");
@@ -87,6 +90,27 @@ export function CabinetView({ id }: { id: string }) {
                   Empty and close
                 </button>
               </div>
+              {signed && (
+                <div className="mt-4 flex flex-col items-center gap-2">
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={cabinet.isPublic !== false}
+                    onClick={() => setPublic(cabinet.id, cabinet.isPublic === false)}
+                    className="group inline-flex min-h-11 items-center gap-3 text-parchment/70"
+                  >
+                    <span className={`relative h-5 w-9 rounded-full transition-colors duration-500 ${cabinet.isPublic !== false ? "bg-lantern/70" : "bg-parchment/15"}`}>
+                      <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-parchment shadow transition-[left] duration-500 ${cabinet.isPublic !== false ? "left-[1.1rem]" : "left-0.5"}`} />
+                    </span>
+                    {cabinet.isPublic !== false ? "Other visitors may see this cabinet" : "Only you can see this cabinet"}
+                  </button>
+                  {cabinet.isPublic !== false && (
+                    <Link href={`/c/${cabinet.id}`} className="quiet-link inline-flex items-center text-sm">
+                      Its page, for sharing
+                    </Link>
+                  )}
+                </div>
+              )}
             </>
           )}
         </motion.header>

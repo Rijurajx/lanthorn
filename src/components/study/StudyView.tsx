@@ -21,6 +21,7 @@ import { ScriptText } from "@/components/script/ScriptText";
 import { EmberMark, FlameMark } from "@/components/chrome/Icons";
 import { Ornament } from "@/components/folio/Ornament";
 import { ConstellationPicker } from "@/components/constellation/ConstellationPicker";
+import { LampPanel } from "./LampPanel";
 
 const EASE = [0.22, 0.61, 0.36, 1] as const;
 
@@ -86,6 +87,8 @@ export function StudyView() {
             {stats.read} Folios read · {stats.minutes} minutes by candlelight · {stats.days} {stats.days === 1 ? "day" : "days"} in the Archive
           </p>
         </motion.header>
+
+        <LampPanel />
 
         <Section title="Your stars" action={<button type="button" className="quiet-link" onClick={() => setEditing(true)}>Change them</button>}>
           {p.constellation.length === 0 && interests.length === 0 ? (

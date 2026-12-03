@@ -82,7 +82,34 @@ export function GalleryCard({ card, index, onHide }: { card: FeedCard; index: nu
         <div className="px-4 pb-4 pt-3">
           <h3 className="text-[1.08rem] leading-snug text-ink">{card.displayTitle}</h3>
           {card.description && <p className="mt-1 line-clamp-2 font-caps text-[0.62rem] uppercase tracking-[0.14em] text-ink/55">{card.description}</p>}
-          <p className="mt-2 text-[0.8rem] italic text-ink/50">{reasonLine(card.reason)}</p>
+          <p className="mt-2 text-[0.8rem] italic text-ink/50">
+            {card.reason.kind === "watch" ? (
+              <>
+                Kept by{" "}
+                <span
+                  role="link"
+                  tabIndex={0}
+                  className="text-rubric/80 underline-offset-2 hover:underline"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (card.reason.kind === "watch") router.push(`/keeper/${card.reason.handle}`);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && card.reason.kind === "watch") {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      router.push(`/keeper/${card.reason.handle}`);
+                    }
+                  }}
+                >
+                  {card.reason.label}
+                </span>
+              </>
+            ) : (
+              reasonLine(card.reason)
+            )}
+          </p>
         </div>
       </Link>
 
