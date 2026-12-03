@@ -28,6 +28,8 @@ interface Props {
   align?: "start" | "center" | "end";
   /** Force plain (used where usability needs it, for example form controls). */
   forcePlain?: boolean;
+  /** Allow the label to wrap onto two lines (long Chamber names on phones). */
+  wrap?: boolean;
 }
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -40,6 +42,7 @@ export function ScriptText({
   tone = "dark",
   align = "center",
   forcePlain = false,
+  wrap = false,
 }: Props) {
   const def: Label = LABELS[label];
   const rank = useRank();
@@ -97,6 +100,7 @@ export function ScriptText({
   const showHint = hint && !!def.hint && phase === "script";
   const items = align === "start" ? "items-start" : align === "end" ? "items-end" : "items-center";
   const scriptColor = tone === "paper" ? "text-ink-blue" : "text-glow-blue";
+  const ws = wrap ? "whitespace-normal text-center [text-wrap:balance]" : "whitespace-nowrap";
 
   return (
     <Tag ref={ref} className={`inline-flex flex-col ${items} ${className}`} data-phase={phase}>
@@ -104,7 +108,7 @@ export function ScriptText({
       <span aria-hidden className="grid">
         {showScript && (
           <span
-            className={`script-layer font-script col-start-1 row-start-1 whitespace-nowrap tracking-[0.06em] ${scriptColor} ${
+            className={`script-layer font-script col-start-1 row-start-1 ${ws} tracking-[0.06em] ${scriptColor} ${
               phase === "settling" ? "ink-out" : ""
             }`}
           >
@@ -113,7 +117,7 @@ export function ScriptText({
         )}
         {showPlain && (
           <span
-            className={`plain-layer col-start-1 row-start-1 whitespace-nowrap ${phase === "settling" ? "ink-in" : ""}`}
+            className={`plain-layer col-start-1 row-start-1 ${ws} ${phase === "settling" ? "ink-in" : ""}`}
           >
             {def.text}
           </span>
@@ -126,7 +130,7 @@ export function ScriptText({
             showHint ? "grid-rows-[1fr] opacity-55" : "grid-rows-[0fr] opacity-0"
           }`}
         >
-          <span className="overflow-hidden whitespace-nowrap">{def.hint}</span>
+          <span className={`overflow-hidden ${ws}`}>{def.hint}</span>
         </span>
       )}
     </Tag>

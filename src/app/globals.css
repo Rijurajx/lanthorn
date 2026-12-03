@@ -140,3 +140,102 @@ html[data-clear-sight="true"] .plain-layer {
   .ink-in, .ink-out { animation: none; }
   .ink-out { opacity: 0; }
 }
+
+/* ---------- Parchment surfaces ---------- */
+.paper {
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 250, 235, 0.55), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(143, 125, 92, 0.35), transparent 60%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.06' numOctaves='4' seed='5'/><feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.16  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  color: var(--ink-brown);
+  box-shadow:
+    inset 0 0 0 1px rgba(46, 36, 24, 0.12),
+    inset 0 0 60px rgba(143, 125, 92, 0.35);
+}
+
+/* Ink buttons: hand-set, never glossy */
+.ink-button {
+  position: relative;
+  min-height: 44px;
+  padding: 0.55rem 1.4rem;
+  font-family: var(--font-caps), serif;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: var(--parchment);
+  background: var(--ink-brown);
+  border-radius: 2px;
+  transition: transform 500ms var(--ease-weight), background-color 500ms, box-shadow 500ms;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+}
+.ink-button:hover {
+  transform: translateY(-1px);
+  background: #3d3020;
+}
+.ink-button:active {
+  transform: translateY(0) scale(0.98);
+}
+.ink-button--quiet {
+  background: transparent;
+  color: var(--ink-brown);
+  box-shadow: inset 0 -1px 0 rgba(46, 36, 24, 0.5);
+}
+.ink-button--quiet:hover {
+  background: rgba(46, 36, 24, 0.06);
+}
+
+/* ---------- The Reach ---------- */
+.reach-star .star-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(1 + var(--near, 0) * 0.9));
+  opacity: calc(0.65 + var(--near, 0) * 0.35);
+  transition: transform 300ms linear;
+}
+
+/* ---------- Threshold details ---------- */
+.opening-breath {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: opening-breath 11s ease-in-out infinite;
+}
+@keyframes opening-breath {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.035); }
+}
+
+.door .door-glow { transition: opacity 900ms var(--ease-weight); }
+.door--lit:hover .door-glow,
+.door--lit:focus-visible .door-glow { opacity: 0.22; }
+.door--sealed { cursor: not-allowed; }
+.door--sealed svg { filter: saturate(0.4) brightness(0.7); }
+
+.ember-twinkle { animation: ember 3.8s ease-in-out infinite; }
+@keyframes ember {
+  0%, 100% { opacity: 0.6; }
+  40% { opacity: 1; }
+  60% { opacity: 0.75; }
+}
+
+.ribbon-sway { animation: sway 7s ease-in-out infinite; }
+.ribbon-sway:nth-child(2n) { animation-duration: 9s; animation-delay: -2s; }
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+/* The Skeleton Key glints softly every twenty seconds or so */
+.key-glint {
+  background: radial-gradient(circle, rgba(255, 246, 220, 0.95) 0%, rgba(230, 181, 102, 0.4) 35%, transparent 70%);
+  opacity: 0;
+  animation: glint 20s ease-in-out infinite;
+  animation-delay: 6s;
+}
+@keyframes glint {
+  0%, 93%, 100% { opacity: 0; transform: scale(0.4); }
+  95.5% { opacity: 1; transform: scale(1.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-breath, .ember-twinkle, .ribbon-sway, .key-glint { animation: none; }
+}

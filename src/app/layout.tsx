@@ -7,6 +7,12 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { ArchiveProvider } from "@/components/providers/ArchiveProvider";
+import { AudioBridge } from "@/components/providers/AudioBridge";
+import { InkDefs } from "@/components/svg/InkDefs";
+import { Lantern } from "@/components/lantern/Lantern";
+import { ArchiveChrome } from "@/components/chrome/ArchiveChrome";
+import { ArchiveVoice } from "@/components/chrome/ArchiveVoice";
+import { BeginAgainDialog } from "@/components/chrome/BeginAgainDialog";
 
 const display = Uncial_Antiqua({
   weight: "400",
@@ -58,7 +64,15 @@ export default function RootLayout({
       className={`${display.variable} ${body.variable} ${caps.variable} ${script.variable}`}
     >
       <body>
-        <ArchiveProvider>{children}</ArchiveProvider>
+        <InkDefs />
+        <ArchiveProvider>
+          {children}
+          <Lantern />
+          <ArchiveChrome />
+          <ArchiveVoice />
+          <BeginAgainDialog />
+          <AudioBridge />
+        </ArchiveProvider>
       </body>
     </html>
   );
