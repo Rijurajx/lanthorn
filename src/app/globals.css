@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* Design tokens: docs/04-final-build-spec.md section 9. Pending Sayan's approval, keep swappable. */
+:root {
+  --night: #0c1118;
+  --deep-stone: #1b2a30;
+  --stone-teal: #3c5a5e;
+  --lantern-gold: #e6b566;
+  --ember: #c9772e;
+  --parchment: #e8ddc4;
+  --parchment-shadow: #cdbf9e;
+  --ink-brown: #2e2418;
+  --ink-blue: #31408c;
+  --glow-blue: #9db2e0;
+  --rubric-red: #8e2f23;
+
+  /* Lantern: position and radius are driven from JS */
+  --lantern-x: 50vw;
+  --lantern-y: 50vh;
+  --lantern-r: 18vmax;
+
+  --ease-weight: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-slow: 700ms;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-deep-stone: var(--deep-stone);
+  --color-stone-teal: var(--stone-teal);
+  --color-lantern: var(--lantern-gold);
+  --color-ember: var(--ember);
+  --color-parchment: var(--parchment);
+  --color-parchment-shadow: var(--parchment-shadow);
+  --color-ink: var(--ink-brown);
+  --color-ink-blue: var(--ink-blue);
+  --color-glow-blue: var(--glow-blue);
+  --color-rubric: var(--rubric-red);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-caps: var(--font-caps);
+  --font-script: var(--font-script);
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--night);
+  color: var(--parchment);
+  font-family: var(--font-body), serif;
+  font-size: 19px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* One static grain tile over the whole screen (4 to 6 percent). Not a live effect. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 220px 220px;
+}
+
+/* Visible focus in the Archive's style */
+:focus-visible {
+  outline: 1px solid var(--lantern-gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--lantern-gold) 40%, transparent);
+  color: inherit;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+}
+.font-caps {
+  font-family: var(--font-caps), serif;
+  letter-spacing: 0.08em;
+}
+.font-script {
+  font-family: var(--font-script), serif;
+}
+
+/* Small quiet hint beneath a fantasy label */
+.hint {
+  font-family: var(--font-caps), serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: lowercase;
+  opacity: 0.55;
+}
+
+/* Clear Sight: plain text everywhere, brighter lantern */
+html[data-clear-sight="true"] .script-layer {
+  display: none !important;
+}
+html[data-clear-sight="true"] .plain-layer {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

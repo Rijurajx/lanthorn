@@ -1,0 +1,62 @@
+import type { Metadata, Viewport } from "next";
+import {
+  Uncial_Antiqua,
+  IM_Fell_English,
+  IM_Fell_English_SC,
+  Noto_Sans_Runic,
+} from "next/font/google";
+import "./globals.css";
+
+const display = Uncial_Antiqua({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = IM_Fell_English({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+// Small capitals face for labels, attributions and hints. Same Fell family as the body.
+const caps = IM_Fell_English_SC({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-caps",
+  display: "swap",
+});
+
+// Placeholder for the invented script until the real glyphs are drawn.
+const script = Noto_Sans_Runic({
+  weight: "400",
+  subsets: ["runic"],
+  variable: "--font-script",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Lanthorn",
+  description: "An archive kept by lamplight.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0c1118",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${caps.variable} ${script.variable}`}
+    >
+      <body>{children}</body>
+    </html>
+  );
+}
