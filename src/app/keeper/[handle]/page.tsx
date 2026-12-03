@@ -13,6 +13,7 @@ type Params = Promise<{ handle: string }>;
 
 async function load(handle: string) {
   return db.profile.findUnique({
+    omit: { email: true },
     where: { handle: handle.toLowerCase() },
     include: {
       cabinets: { where: { isPublic: true, hidden: false }, orderBy: { updatedAt: "desc" }, include: { items: { orderBy: { addedAt: "desc" }, take: 3 }, _count: { select: { items: true } } } },

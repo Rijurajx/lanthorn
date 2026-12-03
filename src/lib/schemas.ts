@@ -78,3 +78,35 @@ export const reportInput = z.object({
   reason: z.string().trim().max(280).default(""),
 });
 export const letterInput = z.object({ body: z.string().trim().min(1).max(LIMITS.lastLetterChars) });
+
+/* ---------- Taking the lamp (accounts) ---------- */
+
+export const username = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .regex(/^[a-z0-9][a-z0-9-]{1,30}[a-z0-9]$/, "A name of 3 to 32 letters, numbers or dashes.");
+
+export const emailAddress = z.string().trim().toLowerCase().max(320).email("That address will not carry a letter.");
+
+/** Supabase hashes with bcrypt, which reads at most 72 bytes. */
+export const password = z.string().min(8, "At least 8 characters.").max(72, "At most 72 characters.");
+
+/** Same-site path to return to after a letter is followed. Never an open redirect. */
+export const nextPath = z
+  .string()
+  .max(300)
+  .refine((p) => p.startsWith("/") && !p.startsWith("//") && !p.includes("\\"), "Not a path in the Archive.")
+  .default("/study");
+
+export const signUpInput = z
+  .object({ username, email: emailAddress, password, confirm: z.string(), next: nextPath })
+  .refine((v) => v.password === v.confirm, { message: "The two passwords do not match.", path: ["confirm"] });
+
+export const signInInput = z.object({
+  /** A username or an email address. */
+  identifier: z.string().trim().toLowerCase().min(3, "Your name or address, please.").max(320),
+  password: z.string().min(1, "Your password, please.").max(72),
+});
+
+export const forgotInput = z.object({ identifier: z.string().trim().toLowerCase().min(3).max(320) });

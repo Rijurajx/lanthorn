@@ -239,3 +239,76 @@ export const ATTRIBUTION = {
   license: "CC BY-SA 4.0",
   licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
 } as const;
+
+/**
+ * Taking the lamp (accounts). Draft copy for Sayan to rewrite. Each in-world heading has a plain
+ * hint beneath; field labels stay plain, because usability comes before mood.
+ */
+export const AUTH = {
+  title: "Take the Lamp",
+  intro: "The Archive will know you on any device, and your Cabinets may be seen by other visitors.",
+  tabs: {
+    signIn: { text: "Take up your lamp", hint: "Sign in" },
+    signUp: { text: "Ask for a lamp", hint: "Sign up" },
+  },
+  forgotTitle: { text: "A lost password", hint: "Reset password" },
+  resetTitle: { text: "A new password", hint: "Choose a new password" },
+  fields: {
+    identifier: "Username or email",
+    username: "Username",
+    email: "Email",
+    password: "Password",
+    confirm: "Confirm password",
+    newPassword: "New password",
+  },
+  placeholders: {
+    identifier: "name or your@address",
+    username: "lowercase, numbers, dashes",
+    email: "your@address",
+  },
+  usernameFree: "That name is free.",
+  usernameTaken: "That name is already carried by someone.",
+  passwordRule: "At least 8 characters.",
+  mismatch: "The two passwords do not match.",
+  show: "Show password",
+  hide: "Hide password",
+  submitSignIn: "Take up the lamp",
+  submitSignUp: "Send the letter",
+  submitForgot: "Send me a letter",
+  submitReset: "Keep this password",
+  working: "A moment…",
+  or: "or",
+  google: "Continue with Google",
+  googleFailed: "That door is not open yet. Use your email instead.",
+  forgotLink: "Lost your password?",
+  back: "Back to sign in",
+  sentSignUpTitle: "A letter is on its way to",
+  sentSignUp: "Follow it to light your lamp. If it does not come, look among your other letters.",
+  sentForgot: "If an account carries that name, a letter is on its way with a way back in.",
+  resetDone: "Your new password is kept. The lamp is yours.",
+  resetNoSession: "This letter has gone cold. Ask for another one.",
+  linkFailed: "That letter had already been opened, or it has gone cold. Try again.",
+  close: "Close",
+  wander: "You may always wander without it.",
+  fallbackError: "The letter would not go. Try once more.",
+} as const;
+
+/** The Gallery's own search. Draft copy for Sayan. */
+export const GALLERY_SEARCH = {
+  label: "Search the Gallery",
+  placeholder: "Seek a name among the Plates…",
+  submit: "Seek",
+  clear: "Return to your Gallery",
+  resultsFor: (q: string) => `Plates for “${q}”`,
+  none: (q: string) => `Nothing answers to “${q}” yet. Try another name.`,
+  reason: (q: string) => `You sought “${q}”`,
+} as const;
+
+/** Tooltips on the quiet actions over every Gallery card. Draft copy for Sayan. */
+export const CARD_ACTIONS = {
+  candle: { text: "Light a candle", hint: "Mark it as loved" },
+  candleOut: { text: "Put out the candle", hint: "Unmark it" },
+  cabinet: { text: "Place in a Cabinet", hint: "Save it to a collection" },
+  cabinetPlaced: { text: "In a Cabinet", hint: "Saved. Choose another collection" },
+  seal: { text: "Seal from my Gallery", hint: "Show me fewer like this" },
+} as const;

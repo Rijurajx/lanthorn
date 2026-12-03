@@ -7,6 +7,7 @@
  * Guests are untouched: everything stays in the browser. Judge mode is never synced.
  */
 
+import { AUTH } from "@/content/strings";
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { computeRank, mergeProgress, type Cabinet, type Progress } from "@/lib/ascent";
@@ -59,7 +60,11 @@ export function SyncBridge() {
     if (!lamp) return;
     const say = useUI.getState().say;
     if (lamp === "taken") say("You have taken the lamp. The Archive will know you anywhere now.", 6);
-    if (lamp === "failed") say("The lamp would not light. Try once more.", 5);
+    if (lamp === "failed") say(AUTH.linkFailed, 6);
+    if (lamp === "reset-failed") {
+      say(AUTH.resetNoSession, 6);
+      useViewer.getState().openLamp(true);
+    }
     const next = new URLSearchParams(params.toString());
     next.delete("lamp");
     router.replace(`${pathname}${next.size ? `?${next}` : ""}`, { scroll: false });

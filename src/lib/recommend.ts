@@ -13,6 +13,7 @@
 
 import { GALLERY, INTERESTS } from "@/config/archive";
 import { CHAMBERS, CHAMBER_ORDER } from "@/content/chambers";
+import { GALLERY_SEARCH } from "@/content/strings";
 import { STARS, STAR_BY_ID } from "@/content/constellation";
 import { decayed, folioKey, type Progress } from "./ascent";
 import { hashString, seeded } from "./rng";
@@ -24,7 +25,8 @@ export type Reason =
   | { kind: "chamber"; label: string }
   | { kind: "surprise" }
   | { kind: "watch"; label: string; handle: string }
-  | { kind: "kept"; label: string; cabinetId: string };
+  | { kind: "kept"; label: string; cabinetId: string }
+  | { kind: "sought"; label: string };
 
 export interface FeedCard extends Card {
   key: string;
@@ -192,6 +194,8 @@ export function reasonLine(r: Reason): string {
       return `Kept by ${r.label}`;
     case "kept":
       return `From the cabinet “${r.label}”`;
+    case "sought":
+      return GALLERY_SEARCH.reason(r.label);
   }
 }
 

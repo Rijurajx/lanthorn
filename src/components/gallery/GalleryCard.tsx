@@ -15,6 +15,8 @@ import { reasonLine, type FeedCard } from "@/lib/recommend";
 import { folioHref } from "@/lib/routes";
 import { useArchive } from "@/store/archive";
 import { FlameMark, SealMark } from "@/components/chrome/Icons";
+import { Tooltip } from "@/components/chrome/Tooltip";
+import { CARD_ACTIONS } from "@/content/strings";
 import { CabinetPicker } from "./CabinetPicker";
 
 const EASE = [0.22, 0.61, 0.36, 1] as const;
@@ -115,7 +117,7 @@ export function GalleryCard({ card, index, onHide }: { card: FeedCard; index: nu
 
       <div className="gallery-actions flex gap-1">
         <IconButton
-          label={lit ? "Put out the candle" : "Light a candle"}
+          tip={lit ? CARD_ACTIONS.candleOut : CARD_ACTIONS.candle}
           pressed={lit}
           onClick={() => {
             const nowLit = toggleCandle(card);
@@ -127,13 +129,13 @@ export function GalleryCard({ card, index, onHide }: { card: FeedCard; index: nu
           </motion.span>
         </IconButton>
         <div className="relative">
-          <IconButton label="Place in a Cabinet" pressed={placed} onClick={() => setPicker((v) => !v)}>
+          <IconButton tip={placed ? CARD_ACTIONS.cabinetPlaced : CARD_ACTIONS.cabinet} pressed={placed} onClick={() => setPicker((v) => !v)}>
             <CabinetMark filled={placed} />
           </IconButton>
           <CabinetPicker card={card} open={picker} onClose={() => setPicker(false)} />
         </div>
         <IconButton
-          label="Seal from my Gallery"
+          tip={CARD_ACTIONS.seal}
           onClick={() => {
             audio.play("locked");
             onHide(card);
@@ -150,12 +152,12 @@ export function GalleryCard({ card, index, onHide }: { card: FeedCard; index: nu
   );
 }
 
-function IconButton({ label, pressed, onClick, children }: { label: string; pressed?: boolean; onClick: () => void; children: React.ReactNode }) {
+function IconButton({ tip, pressed, onClick, children }: { tip: { text: string; hint: string }; pressed?: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
+    <Tooltip text={tip.text} hint={tip.hint} side="bottom">
     <button
       type="button"
-      aria-label={label}
-      title={label}
+      aria-label={tip.text}
       aria-pressed={pressed}
       onClick={(e) => {
         e.preventDefault();
@@ -166,6 +168,7 @@ function IconButton({ label, pressed, onClick, children }: { label: string; pres
     >
       {children}
     </button>
+    </Tooltip>
   );
 }
 

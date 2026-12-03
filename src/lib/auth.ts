@@ -20,6 +20,8 @@ export async function currentUser(): Promise<User | null> {
 }
 
 function baseHandle(user: User): string {
+  const chosen = user.user_metadata?.username as string | undefined;
+  if (chosen && /^[a-z0-9][a-z0-9-]{1,30}[a-z0-9]$/.test(chosen)) return chosen;
   const fromMeta = (user.user_metadata?.full_name as string | undefined) ?? (user.user_metadata?.name as string | undefined);
   const raw = (fromMeta ?? user.email?.split("@")[0] ?? "wanderer").toLowerCase();
   const clean = raw
@@ -35,15 +37,22 @@ function baseHandle(user: User): string {
 export async function currentProfile() {
   const user = await currentUser();
   if (!user) return null;
+  const email = user.email?.toLowerCase() ?? null;
   const existing = await db.profile.findUnique({ where: { id: user.id } });
-  if (existing) return existing;
+  if (existing) {
+    // Profiles made before sign-in by username existed get their email filled in once.
+    if (email && existing.email !== email) {
+      return db.profile.update({ where: { id: user.id }, data: { email } }).catch(() => existing);
+    }
+    return existing;
+  }
 
   const base = baseHandle(user);
-  const displayName = ((user.user_metadata?.full_name as string | undefined) ?? (user.user_metadata?.name as string | undefined) ?? "A Wanderer").slice(0, 60);
+  const displayName = ((user.user_metadata?.full_name as string | undefined) ?? (user.user_metadata?.name as string | undefined) ?? (user.user_metadata?.username as string | undefined) ?? "A Wanderer").slice(0, 60);
   for (let attempt = 0; attempt < 6; attempt++) {
     const handle = attempt === 0 ? base : `${base.slice(0, 24)}-${Math.random().toString(36).slice(2, 6)}`;
     try {
-      return await db.profile.create({ data: { id: user.id, handle, displayName } });
+      return await db.profile.create({ data: { id: user.id, handle, displayName, email } });
     } catch (e: unknown) {
       const code = (e as { code?: string }).code;
       if (code === "P2002") {
@@ -58,3 +67,16 @@ export async function currentProfile() {
 }
 
 export type ProfileRow = NonNullable<Awaited<ReturnType<typeof currentProfile>>>;
+
+/** Turns a username or email into the account email, server-side only. */
+export async function emailFor(identifier: string): Promise<string | null> {
+  const id = identifier.trim().toLowerCase();
+  if (id.includes("@")) return id;
+  const p = await db.profile.findUnique({ where: { handle: id }, select: { email: true } });
+  return p?.email ?? null;
+}
+
+/** Whether a username can still be chosen. */
+export async function handleFree(handle: string): Promise<boolean> {
+  return !(await db.profile.findUnique({ where: { handle }, select: { id: true } }));
+}

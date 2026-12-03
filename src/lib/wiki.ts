@@ -455,6 +455,25 @@ export async function getRelatedCards(seed: string, limit = 14): Promise<Card[]>
   return value;
 }
 
+/**
+ * Wikipedia's own search, returned as Gallery cards, one page at a time.
+ * `next` is the offset for the following page, or null when the search is exhausted.
+ */
+export async function searchCards(query: string, offset = 0, limit = 20): Promise<{ cards: Card[]; next: number | null }> {
+  const q = query.trim().slice(0, 200);
+  const key = `search-cards:${q.toLowerCase()}:${offset}:${limit}`;
+  const hit = cacheGet<{ cards: Card[]; next: number | null }>(key);
+  if (hit) return hit;
+  const value = await pooled(key, async () => {
+    const data = await getJSON<{ query?: { pages?: CardPage[] }; continue?: { gsroffset?: number } }>(
+      action({ action: "query", generator: "search", gsrsearch: q, gsrlimit: limit, gsroffset: offset, gsrnamespace: 0, ...CARD_PROPS }),
+    );
+    return { cards: toCards(data.query?.pages), next: data.continue?.gsroffset ?? null };
+  });
+  cacheSet(key, value);
+  return value;
+}
+
 /** Cards for known titles, up to twenty per request. */
 export async function getCards(titles: string[]): Promise<Card[]> {
   const out: Card[] = [];

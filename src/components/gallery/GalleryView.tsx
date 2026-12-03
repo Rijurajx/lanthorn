@@ -9,7 +9,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { STAR_BY_ID } from "@/content/constellation";
-import { LINES } from "@/content/strings";
+import { GALLERY_SEARCH, LINES } from "@/content/strings";
+import { folioKey } from "@/lib/ascent";
+import { searchCards } from "@/lib/wiki";
 import { audio } from "@/lib/audio";
 import { buildFeedPage, topInterests, weaveShared, type FeedCard, type SharedItemLike } from "@/lib/recommend";
 import { api } from "@/lib/client/social";
@@ -20,6 +22,7 @@ import { ScriptText } from "@/components/script/ScriptText";
 import { ConstellationPicker } from "@/components/constellation/ConstellationPicker";
 import { GalleryCard } from "./GalleryCard";
 import { Masonry } from "./Masonry";
+import { GallerySearch } from "./GallerySearch";
 
 type Status = "idle" | "loading" | "error" | "empty";
 
@@ -37,6 +40,9 @@ export function GalleryView() {
   const [page, setPage] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
   const [picking, setPicking] = useState<"first" | "edit" | null>(null);
+  /** A search over the Gallery. While it is set, its Plates replace the feed (which is kept). */
+  const [sought, setSought] = useState<{ q: string; cards: FeedCard[]; next: number | null; status: Status } | null>(null);
+  const seekId = useRef(0);
   const shown = useRef(new Set<string>());
   const loadingRef = useRef(false);
   /** The next page, prepared in the background so turning the page is instant. */
@@ -112,6 +118,33 @@ export function GalleryView() {
   const hide = (card: FeedCard) => {
     hideFromGallery(card, card.sourceKey);
     setCards((prev) => prev.filter((c) => c.key !== card.key));
+    setSought((prev) => (prev ? { ...prev, cards: prev.cards.filter((c) => c.key !== card.key) } : prev));
+  };
+
+  const toFeed = (q: string) => (c: import("@/lib/wiki").Card): FeedCard => ({ ...c, key: folioKey(c.title), reason: { kind: "sought", label: q }, score: 0, textOnly: !c.thumb });
+
+  const seek = async (q: string, offset = 0) => {
+    const id = ++seekId.current;
+    setSought((prev) => ({ q, cards: offset && prev?.q === q ? prev.cards : [], next: prev?.next ?? null, status: "loading" }));
+    try {
+      const r = await searchCards(q, offset);
+      if (id !== seekId.current) return;
+      const hidden = new Set(useArchive.getState().progress.hidden);
+      setSought((prev) => {
+        const base = offset && prev?.q === q ? prev.cards : [];
+        const seen = new Set(base.map((c) => c.key));
+        const more = r.cards.map(toFeed(q)).filter((c) => !seen.has(c.key) && !hidden.has(c.key));
+        const cards = [...base, ...more];
+        return { q, cards, next: r.next, status: cards.length ? "idle" : "empty" };
+      });
+    } catch {
+      if (id === seekId.current) setSought((prev) => (prev ? { ...prev, status: "error" } : prev));
+    }
+  };
+
+  const clearSeek = () => {
+    seekId.current++;
+    setSought(null);
   };
 
   const interests = hydrated ? topInterests(progress, 7) : [];
@@ -160,7 +193,14 @@ export function GalleryView() {
               <span className="sr-only">: choose your stars</span>
             </button>
           </div>
+
+          <GallerySearch active={sought?.q ?? null} onSeek={(q) => void seek(q)} onClear={clearSeek} />
         </motion.header>
+
+        {sought ? (
+          <SoughtWall sought={sought} onHide={hide} onMore={() => sought.next !== null && void seek(sought.q, sought.next)} onRetry={() => void seek(sought.q, sought.cards.length ? (sought.next ?? 0) : 0)} onClear={clearSeek} />
+        ) : (
+        <>
 
         {cards.length > 0 && (
           <Masonry
@@ -212,6 +252,8 @@ export function GalleryView() {
             )}
           </AnimatePresence>
         </div>
+        </>
+        )}
       </div>
 
       <AnimatePresence>
@@ -226,6 +268,69 @@ export function GalleryView() {
         )}
       </AnimatePresence>
     </main>
+  );
+}
+
+function SoughtWall({
+  sought,
+  onHide,
+  onMore,
+  onRetry,
+  onClear,
+}: {
+  sought: { q: string; cards: FeedCard[]; next: number | null; status: Status };
+  onHide: (c: FeedCard) => void;
+  onMore: () => void;
+  onRetry: () => void;
+  onClear: () => void;
+}) {
+  return (
+    <section aria-label={GALLERY_SEARCH.resultsFor(sought.q)}>
+      <p className="mb-6 text-center font-caps text-[0.75rem] uppercase tracking-[0.2em] text-parchment/50" aria-live="polite">
+        {sought.status === "loading" && !sought.cards.length ? LINES.loadingFolio : GALLERY_SEARCH.resultsFor(sought.q)}
+      </p>
+      {sought.cards.length > 0 && (
+        <Masonry
+          key={sought.q}
+          items={sought.cards.map((c) => ({ ...c, ratio: c.textOnly || !c.thumb ? 0.9 : c.thumb.height / c.thumb.width }))}
+          render={(c, i) => <GalleryCard card={c} index={i} onHide={onHide} />}
+        />
+      )}
+      {sought.status === "loading" && !sought.cards.length && <SkeletonWall />}
+      <div className="mt-14 flex flex-col items-center gap-3">
+        <AnimatePresence mode="wait">
+          {sought.status === "loading" && sought.cards.length > 0 && (
+            <motion.p key="l" className="italic text-parchment/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              {LINES.loadingFolio}
+            </motion.p>
+          )}
+          {sought.status === "empty" && (
+            <motion.p key="n" className="max-w-[40ch] text-center italic text-parchment/65" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+              {GALLERY_SEARCH.none(sought.q)}
+            </motion.p>
+          )}
+          {sought.status === "error" && (
+            <motion.div key="e" className="flex flex-col items-center gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <p className="italic text-parchment/70">{LINES.offline}</p>
+              <button type="button" className="lantern-button" onClick={onRetry}>
+                {LINES.retry}
+              </button>
+            </motion.div>
+          )}
+          {sought.status === "idle" && sought.next !== null && (
+            <motion.button key="more" type="button" className="lantern-button group" onClick={() => { audio.play("unfurl"); onMore(); }} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+              Turn the page
+              <span aria-hidden className="ml-2 inline-block transition-transform duration-500 group-hover:translate-x-1">❧</span>
+            </motion.button>
+          )}
+        </AnimatePresence>
+        {sought.status !== "loading" && (
+          <button type="button" onClick={onClear} className="min-h-11 text-[0.95rem] italic text-parchment/55 transition-colors hover:text-lantern">
+            ← {GALLERY_SEARCH.clear}
+          </button>
+        )}
+      </div>
+    </section>
   );
 }
 

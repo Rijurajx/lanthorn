@@ -15,6 +15,8 @@ datasource db {
 model Profile {
   id            String   @id @db.Uuid
   handle        String   @unique @db.VarChar(32)
+  /// Private. Lowercased sign-in email, used only server-side to sign in by username. Never sent to other visitors.
+  email         String?  @unique @db.VarChar(320)
   displayName   String   @db.VarChar(60)
   bio           String   @default("") @db.VarChar(280)
   rank          String   @default("wanderer") @db.VarChar(16)

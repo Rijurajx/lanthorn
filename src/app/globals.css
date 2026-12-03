@@ -376,7 +376,7 @@ html[data-clear-sight="true"] .chamber-tag { opacity: 1; filter: none; }
 /* Gallery card actions: float over the Plate on hover or focus with a fine pointer;
    on touch they sit in a quiet row beneath the caption, never over the image. */
 .gallery-card .gallery-actions { justify-content: flex-end; margin-top: -0.4rem; padding: 0 0.5rem 0.55rem; }
-.gallery-card .gallery-actions button { height: 2rem; width: 2rem; box-shadow: none; }
+.gallery-card .gallery-actions button { height: 2.75rem; width: 2.75rem; box-shadow: none; }
 @media (hover: hover) and (pointer: fine) {
   .gallery-card .gallery-actions { position: absolute; right: 0.5rem; top: 0.5rem; margin: 0; padding: 0; }
   .gallery-card .gallery-actions button { height: 2.25rem; width: 2.25rem; box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.6); }
@@ -485,3 +485,17 @@ html[data-clear-sight="true"] .chamber-tag { opacity: 1; filter: none; }
 
 .ribbon-hang { transform-origin: 50% 0; animation: tag-sway var(--sway, 7s) ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .ribbon-hang { animation: none; } }
+
+/* ---------- Take the Lamp inputs ---------- */
+.lamp-input {
+  min-height: 2.9rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-ink, #2e2418) 6%, transparent);
+  padding: 0 1rem;
+  font-size: 1.05rem;
+  color: var(--color-ink, #2e2418);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink, #2e2418) 12%, transparent);
+  transition: background-color 300ms ease, box-shadow 300ms ease;
+}
+.lamp-input::placeholder { font-style: italic; color: color-mix(in srgb, var(--color-ink, #2e2418) 40%, transparent); }
+.lamp-input:focus { outline: none; background: color-mix(in srgb, var(--color-ink, #2e2418) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink, #2e2418) 40%, transparent), 0 0 0 3px rgba(230, 181, 102, 0.25); }
