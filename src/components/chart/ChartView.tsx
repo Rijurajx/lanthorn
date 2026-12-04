@@ -63,7 +63,7 @@ const REGIONS: Record<ChamberId, RegionDef> = {
 const THRESHOLD = { x: 600, y: 420 };
 const REGION_ORDER: RegionState[] = ["unseen", "glimpsed", "visited", "known"];
 
-export function ChartView() {
+export function ChartView({ bar }: { bar?: React.ReactNode } = {}) {
   useLanternMode("read");
   const hydrated = useHydrated();
   const rank = useRank();
@@ -198,9 +198,10 @@ export function ChartView() {
   const rankLabel = `rank${rank[0].toUpperCase()}${rank.slice(1)}` as LabelKey;
 
   return (
-    <main className="relative min-h-dvh px-2 pb-32 pt-20 sm:px-6 sm:pt-24">
+    <main className="relative min-h-dvh px-2 pb-32 pt-24 sm:px-6 sm:pt-28">
       <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#22262a_0%,#121a1f_45%,#0a0e13_85%)]" />
       <h1 className="sr-only">The Chart</h1>
+      {bar}
 
       <div ref={scroller} className="relative mx-auto max-w-6xl overflow-x-auto [touch-action:pan-x_pan-y_pinch-zoom]">
         <div ref={sheet} className="paper chart-sheet relative mx-auto min-w-[720px] rounded-[2px]" style={{ aspectRatio: `${W} / ${H}` }}>

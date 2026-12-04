@@ -10,7 +10,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { INTERESTS, LIMITS, POINTS, RANKS, TIMING, rankIndex, type Rank } from "@/config/archive";
 import { chamberOf, type ChamberId } from "@/content/chambers";
-import { STAR_BY_ID } from "@/content/constellation";
+import { findStar } from "@/content/constellation";
 import type { Card } from "@/lib/wiki";
 import {
   computeRank,
@@ -20,6 +20,8 @@ import {
   progressForRank,
   todayKey,
   type CabinetItem,
+  type CustomStar,
+  type Lore,
   type Progress,
 } from "@/lib/ascent";
 
@@ -28,6 +30,8 @@ export interface Settings {
   clearSight: boolean;
   lastSeenRank: Rank;
   seenReach: boolean;
+  /** "carried": the lantern follows the cursor (the flashlight). "hung": even light everywhere. */
+  light?: "carried" | "hung";
 }
 
 export type InterestSignal = keyof typeof INTERESTS.signalWeights;
@@ -60,6 +64,15 @@ interface ArchiveState {
   markConstellationAsked: () => void;
   toggleCandle: (card: Pick<Card, "title">) => boolean;
   hideFromGallery: (card: Pick<Card, "title">, sourceKey?: string) => void;
+  /** Light or dim a chosen star (dimmed stars stay chosen but stop feeding the Gallery). */
+  toggleStarDim: (id: string) => void;
+  addStar: (id: string) => void;
+  removeStar: (id: string) => void;
+  makeStar: (star: { name: string; hint: string; seeds: string[] }) => string;
+  unmakeStar: (id: string) => void;
+  createLore: (lore: Omit<Lore, "id" | "createdAt" | "updatedAt">) => string;
+  updateLore: (id: string, patch: Partial<Omit<Lore, "id" | "createdAt">>) => void;
+  deleteLore: (id: string) => void;
   createCabinet: (name: string, note?: string) => string;
   renameCabinet: (id: string, name: string, note: string) => void;
   deleteCabinet: (id: string) => void;
@@ -68,6 +81,7 @@ interface ArchiveState {
 
   setHush: (v: boolean) => void;
   setClearSight: (v: boolean) => void;
+  setLight: (v: "carried" | "hung") => void;
   markReachSeen: () => void;
   beginAgain: () => void;
 
@@ -101,6 +115,19 @@ function withPoints(state: ArchiveState, progress: Progress, add: number): Parti
     };
   }
   return { progress: next };
+}
+
+/** At most this many Folios in one lore: enough for a wall and a map, few enough to stay calm. */
+export const LORE_MAX_FOLIOS = 24;
+
+function dedupeFolios(folios: Lore["folios"]): Lore["folios"] {
+  const seen = new Set<string>();
+  return folios.filter((f) => {
+    const k = folioKey(f.title);
+    if (!f.title.trim() || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
 }
 
 export const useArchive = create<ArchiveState>()(
@@ -325,7 +352,7 @@ export const useArchive = create<ArchiveState>()(
         const p = get().progress;
         const added = starIds.filter((id) => !p.constellation.includes(id));
         set({ progress: { ...p, constellation: starIds, constellationAsked: true } });
-        const topics = added.flatMap((id) => (STAR_BY_ID.get(id)?.seeds ?? []).map((t) => ({ key: folioKey(t), label: t })));
+        const topics = added.flatMap((id) => (findStar(id, p.customStars)?.seeds ?? []).map((t) => ({ key: folioKey(t), label: t })));
         if (topics.length) get().addInterest(topics, "star");
       },
 
@@ -351,6 +378,92 @@ export const useArchive = create<ArchiveState>()(
           if (interests[k]) interests[k] = { ...interests[k], w: decayed(interests[k]) * INTERESTS.hideKeeps, t: Date.now() };
         }
         set({ progress: { ...p, interests, hidden: p.hidden.includes(key) ? p.hidden : [...p.hidden, key] } });
+      },
+
+      toggleStarDim: (id) => {
+        const p = get().progress;
+        const dim = new Set(p.dimmedStars ?? []);
+        if (dim.has(id)) dim.delete(id);
+        else dim.add(id);
+        set({ progress: { ...p, dimmedStars: [...dim] } });
+      },
+
+      addStar: (id) => {
+        const p = get().progress;
+        if (p.constellation.includes(id)) {
+          if ((p.dimmedStars ?? []).includes(id)) get().toggleStarDim(id);
+          return;
+        }
+        get().setConstellation([...p.constellation, id]);
+      },
+
+      removeStar: (id) => {
+        const p = get().progress;
+        set({ progress: { ...p, constellation: p.constellation.filter((x) => x !== id), dimmedStars: (p.dimmedStars ?? []).filter((x) => x !== id) } });
+      },
+
+      makeStar: ({ name, hint, seeds }) => {
+        const p = get().progress;
+        const id = `u-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+        const star: CustomStar = { id, name: name.trim().slice(0, 40), hint: hint.trim().slice(0, 60), seeds: [...new Set(seeds.map((t) => t.trim()).filter(Boolean))].slice(0, 8), createdAt: Date.now() };
+        set({ progress: { ...p, customStars: [...(p.customStars ?? []), star] } });
+        get().setConstellation([...get().progress.constellation, id]);
+        return id;
+      },
+
+      unmakeStar: (id) => {
+        const p = get().progress;
+        set({
+          progress: {
+            ...p,
+            customStars: (p.customStars ?? []).filter((x) => x.id !== id),
+            constellation: p.constellation.filter((x) => x !== id),
+            dimmedStars: (p.dimmedStars ?? []).filter((x) => x !== id),
+          },
+        });
+      },
+
+      createLore: (lore) => {
+        const p = get().progress;
+        const id = `l${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+        const now = Date.now();
+        const clean: Lore = {
+          ...lore,
+          id,
+          name: lore.name.trim().slice(0, 48) || "An unnamed lore",
+          about: lore.about.trim().slice(0, 140),
+          folios: dedupeFolios(lore.folios).slice(0, LORE_MAX_FOLIOS),
+          createdAt: now,
+          updatedAt: now,
+        };
+        set({ progress: { ...p, lores: [...(p.lores ?? []), clean] } });
+        return id;
+      },
+
+      updateLore: (id, patch) => {
+        const p = get().progress;
+        set({
+          progress: {
+            ...p,
+            lores: (p.lores ?? []).map((l) =>
+              l.id !== id
+                ? l
+                : {
+                    ...l,
+                    ...patch,
+                    name: (patch.name ?? l.name).trim().slice(0, 48) || l.name,
+                    about: (patch.about ?? l.about).trim().slice(0, 140),
+                    folios: dedupeFolios(patch.folios ?? l.folios).slice(0, LORE_MAX_FOLIOS),
+                    updatedAt: Date.now(),
+                  },
+            ),
+          },
+        });
+      },
+
+      deleteLore: (id) => {
+        const p = get().progress;
+        set({ progress: { ...p, lores: (p.lores ?? []).filter((l) => l.id !== id), loresRemoved: [...new Set([...(p.loresRemoved ?? []), id])] } });
       },
 
       createCabinet: (name, note = "") => {
@@ -406,6 +519,7 @@ export const useArchive = create<ArchiveState>()(
 
       setHush: (v) => set((s) => ({ settings: { ...s.settings, hush: v } })),
       setClearSight: (v) => set((s) => ({ settings: { ...s.settings, clearSight: v } })),
+      setLight: (v) => set((s) => ({ settings: { ...s.settings, light: v } })),
       markReachSeen: () => set((s) => ({ settings: { ...s.settings, seenReach: true } })),
 
       beginAgain: () =>

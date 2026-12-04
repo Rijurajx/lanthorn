@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+  <defs>
+    <!-- Same hand wobble as the app's ink-rough filter (src/components/svg/InkDefs.tsx) -->
+    <filter id="ink-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <radialGradient id="room" cx="50%" cy="56%" r="70%">
+      <stop offset="0" stop-color="#1B2A30" />
+      <stop offset="0.55" stop-color="#0C1118" />
+      <stop offset="1" stop-color="#06090d" />
+    </radialGradient>
+    <radialGradient id="glow" cx="898" cy="660" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6B566" stop-opacity="0.42" />
+      <stop offset="0.25" stop-color="#C9772E" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#C9772E" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="core" cx="898" cy="660" r="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6B566" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#E6B566" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1800" height="1200" fill="url(#room)" />
+  <rect width="1800" height="1200" fill="url(#glow)" />
+  <rect width="1800" height="1200" fill="url(#core)" />
+
+  <!-- LanternMark (src/components/chrome/Icons.tsx), scaled from its 32-unit box -->
+  <g transform="translate(420 166) scale(30)" fill="none" stroke="#E6B566" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round">
+    <g filter="url(#ink-rough)" opacity="0.9">
+      <path d="M13 5.5c0-1.4 1.3-2.3 3-2.3s3 .9 3 2.3" />
+      <path d="M11.2 8.2h9.6l-1 2.1H12.2z" />
+      <path d="M12.3 10.4c-.9 3.3-1 8.6.2 12.5h7c1.2-3.9 1.1-9.2.2-12.5" />
+      <path d="M11 23.1h10l-.8 2.6h-8.4z" />
+      <path d="M16 13.4c1.6 1.9 1.9 3.6 1 5.1-.6 1-1.4 1.3-2 1.2-1-.2-1.6-1.3-1.2-2.6.3-1 1-1.6 1.3-2.4" fill="#E6B566" stroke="#E6B566" stroke-opacity="1" stroke-width="0.6" />
+    </g>
+  </g>
+
+  <!-- static grain, about 5 percent -->
+  <rect width="1800" height="1200" filter="url(#grain)" opacity="0.05" />
+</svg>

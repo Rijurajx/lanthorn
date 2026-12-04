@@ -2,9 +2,10 @@
 
 import { z } from "zod";
 import { LIMITS, RANKS } from "@/config/archive";
-import { STARS } from "@/content/constellation";
+import { STAR_BY_ID } from "@/content/constellation";
 
-const starIds = STARS.map((s) => s.id) as [string, ...string[]];
+/** A catalogue star, or one the visitor made (ids "u-" plus letters and digits). */
+const starId = z.string().refine((id) => STAR_BY_ID.has(id) || /^u-[a-z0-9]{4,24}$/.test(id), "Not a star.");
 
 export const folioTitle = z
   .string()
@@ -40,7 +41,7 @@ export const profilePatch = z.object({
     .regex(/^[a-z0-9][a-z0-9-]{1,30}[a-z0-9]$/, "3 to 32 letters, numbers or dashes.")
     .optional(),
   rank: z.enum(RANKS).optional(),
-  constellation: z.array(z.enum(starIds)).max(18).optional(),
+  constellation: z.array(starId).max(80).optional(),
 });
 
 export const cabinetCreate = z.object({

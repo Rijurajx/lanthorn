@@ -26,6 +26,7 @@ export const lanternState = {
   /** A temporary swell multiplier (rank-up, gate). */
   swell: 1,
   clearSight: false,
+  hung: false,
   keeperGlow: false,
 };
 

@@ -8,7 +8,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { STAR_BY_ID } from "@/content/constellation";
 import { GALLERY_SEARCH, LINES } from "@/content/strings";
 import { folioKey } from "@/lib/ascent";
 import { searchCards } from "@/lib/wiki";
@@ -23,6 +22,7 @@ import { ConstellationPicker } from "@/components/constellation/ConstellationPic
 import { GalleryCard } from "./GalleryCard";
 import { Masonry } from "./Masonry";
 import { GallerySearch } from "./GallerySearch";
+import { StarsBar } from "./StarsBar";
 
 type Status = "idle" | "loading" | "error" | "empty";
 
@@ -43,6 +43,9 @@ export function GalleryView() {
   /** A search over the Gallery. While it is set, its Plates replace the feed (which is kept). */
   const [sought, setSought] = useState<{ q: string; cards: FeedCard[]; next: number | null; status: Status } | null>(null);
   const seekId = useRef(0);
+  /** Lighting or dimming stars re-lays the wall after a short pause (several clicks, one reload). */
+  const relay = useRef<number | undefined>(undefined);
+  const [pickHouse, setPickHouse] = useState<"own" | undefined>(undefined);
   const shown = useRef(new Set<string>());
   const loadingRef = useRef(false);
   /** The next page, prepared in the background so turning the page is instant. */
@@ -148,7 +151,6 @@ export function GalleryView() {
   };
 
   const interests = hydrated ? topInterests(progress, 7) : [];
-  const stars = progress.constellation.map((id) => STAR_BY_ID.get(id)).filter(Boolean);
 
   return (
     <main className="relative min-h-dvh px-3 pb-32 pt-20 sm:px-6 sm:pt-24">
@@ -169,30 +171,17 @@ export function GalleryView() {
             Plates gathered from the deeper stacks, arranged by what you have been curious about.
           </p>
 
-          <div className="mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-2">
-            {stars.map((s) => (
-              <span key={s!.id} className="rounded-full bg-lantern/10 px-3 py-1 font-display text-[0.8rem] text-lantern/90 ring-1 ring-lantern/30">
-                {s!.name}
-              </span>
-            ))}
-            {interests
-              .filter((i) => !stars.some((s) => s!.seeds.some((t) => t.toLowerCase() === i.key)))
-              .slice(0, 5)
-              .map((i) => (
-                <span key={i.key} className="rounded-full bg-parchment/[0.06] px-3 py-1 text-[0.85rem] italic text-parchment/70 ring-1 ring-parchment/15">
-                  {i.label}
-                </span>
-              ))}
-            <button
-              type="button"
-              onClick={() => setPicking("edit")}
-              className="group inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[0.85rem] text-parchment/55 transition-colors hover:text-lantern"
-            >
-              <span aria-hidden className="transition-transform duration-500 group-hover:rotate-45">✧</span>
-              <ScriptText label="constellation" className="text-[0.85rem]" hint={false} />
-              <span className="sr-only">: choose your stars</span>
-            </button>
-          </div>
+          <StarsBar
+            interests={interests}
+            onChanged={() => {
+              window.clearTimeout(relay.current);
+              relay.current = window.setTimeout(() => void load(0, true), 700);
+            }}
+            onAdd={(house) => {
+              setPickHouse(house);
+              setPicking("edit");
+            }}
+          />
 
           <GallerySearch active={sought?.q ?? null} onSeek={(q) => void seek(q)} onClear={clearSeek} />
         </motion.header>
@@ -262,6 +251,7 @@ export function GalleryView() {
             key="constellation"
             initial={progress.constellation}
             editing={picking === "edit"}
+            startHouse={pickHouse}
             onSettle={settle}
             onLater={picking === "edit" ? () => setPicking(null) : later}
           />

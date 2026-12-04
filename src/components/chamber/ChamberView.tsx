@@ -114,10 +114,17 @@ export function ChamberView({ id }: { id: ChamberId }) {
             <SealMark size={52} />
           </div>
           <ScriptText label={chamber.label} as="h1" className="font-display text-3xl text-parchment/70" />
-          <p className="mt-6 italic text-parchment/70">{LINES.lockedChamber}</p>
-          <Link href="/" className="mt-8 inline-block text-parchment/60 underline-offset-4 transition-colors hover:text-lantern hover:underline">
-            {LINES.turnBack}
-          </Link>
+          <p className="mt-3 text-[0.95rem] italic text-parchment/50">{chamber.theme}</p>
+          <p className="mt-6 italic text-parchment/75">{LINES.lockedChamber}</p>
+          <p className="mx-auto mt-2 max-w-[44ch] text-[0.95rem] text-parchment/60">{LINES.lockedChamberHow}</p>
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <Link href="/chamber/veiled" className="lantern-button">
+              {LINES.lockedChamberGo}
+            </Link>
+            <Link href="/" className="min-h-11 py-2 text-parchment/55 underline-offset-4 transition-colors hover:text-lantern hover:underline">
+              {LINES.turnBack}
+            </Link>
+          </div>
         </div>
       </main>
     );

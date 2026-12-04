@@ -108,6 +108,8 @@ export function ArchiveChrome() {
   const clearSight = useArchive((s) => s.settings.clearSight);
   const setHush = useArchive((s) => s.setHush);
   const setClearSight = useArchive((s) => s.setClearSight);
+  const hung = useArchive((s) => s.settings.light === "hung");
+  const setLight = useArchive((s) => s.setLight);
   const pathname = usePathname();
   const atHome = pathname === "/";
 
@@ -161,6 +163,9 @@ export function ArchiveChrome() {
               }}
             >
               <HushMark muted={hush} />
+            </CornerButton>
+            <CornerButton label={hung ? "lanternHung" : "lanternCarried"} pressed={!hung} onClick={() => setLight(hung ? "carried" : "hung")}>
+              <LanternMark size={20} />
             </CornerButton>
             <CornerButton label="clearSight" pressed={clearSight} onClick={() => setClearSight(!clearSight)}>
               <ClearSightMark on={clearSight} />

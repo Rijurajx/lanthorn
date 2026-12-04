@@ -16,6 +16,7 @@ import { useArchive, useRank } from "@/store/archive";
 import { useUI } from "@/store/ui";
 import { useLanternMode } from "@/components/lantern/Lantern";
 import { ChamberDoor } from "./ChamberDoor";
+import { Placard } from "./Placard";
 import { DomeLayer, TableLayer, WallLayer } from "./ThresholdArt";
 import { IronKey, KeepersLamp, OpenBook, RibbonRack, RolledChart } from "./TableObjects";
 import { LANDSCAPE, PORTRAIT, pct, type SceneLayout } from "./layout";
@@ -133,17 +134,17 @@ export function Threshold({ arriving, greeting }: { arriving: boolean; greeting:
   const at = (x: number, y: number, w: number) => ({ left: pct(x, L.w), top: pct(y, L.h), width: pct(w, L.w) });
 
   return (
-    <div ref={root} className="fixed inset-0 overflow-hidden bg-night">
+    <div ref={root} className="threshold-enter fixed inset-0 overflow-hidden bg-night">
       <h1 className="sr-only">The Threshold</h1>
       <div
         ref={scene}
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 will-change-transform [container-type:size]"
         style={{ width: coverW, height: coverH }}
       >
-        <div ref={(el) => void (layers.current[0] = el)} className="absolute -inset-[1%] will-change-transform">
+        <div ref={(el) => void (layers.current[0] = el)} className="scene-layer absolute -inset-[1%] will-change-transform">
           <DomeLayer L={L} />
         </div>
-        <div ref={(el) => void (layers.current[1] = el)} className="absolute -inset-[1%] will-change-transform">
+        <div ref={(el) => void (layers.current[1] = el)} className="scene-layer absolute -inset-[1%] will-change-transform">
           <WallLayer L={L} rank={rank} />
           <nav aria-label="The Chambers">
             {CHAMBER_ORDER.map((id) => {
@@ -161,7 +162,7 @@ export function Threshold({ arriving, greeting }: { arriving: boolean; greeting:
             })}
           </nav>
         </div>
-        <div ref={(el) => void (layers.current[2] = el)} className="absolute -inset-[1%] will-change-transform">
+        <div ref={(el) => void (layers.current[2] = el)} className="scene-layer absolute -inset-[1%] will-change-transform">
           <TableLayer L={L} />
           <OpenBook style={at(L.objects.scrying.x, L.objects.scrying.y, L.objects.scrying.w)} />
           <RolledChart style={at(L.objects.chart.x, L.objects.chart.y, L.objects.chart.w)} />
@@ -173,6 +174,7 @@ export function Threshold({ arriving, greeting }: { arriving: boolean; greeting:
           {rank === "keeper" && <KeepersLamp style={at(L.table.cx, L.table.cy - L.table.ry * 0.78, landscape ? 62 : 70)} />}
         </div>
       </div>
+      <Placard />
     </div>
   );
 }

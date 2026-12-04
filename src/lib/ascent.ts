@@ -79,6 +79,38 @@ export interface Progress {
   /** Folio keys the visitor sealed from their Gallery. */
   hidden: string[];
   cabinets: Cabinet[];
+  /** Lores the visitor has written: their own Chambers, with their own maps. */
+  lores?: Lore[];
+  /** Ids of lores deleted here, so a sync does not bring them back. */
+  loresRemoved?: string[];
+  /** Stars the visitor has made for themselves. */
+  customStars?: CustomStar[];
+  /** Chosen stars that are dimmed: kept in the Constellation, but not feeding the Gallery. */
+  dimmedStars?: string[];
+}
+
+/** A visitor-written Chamber. Its Folios are real Wikipedia titles; nothing is generated. */
+export interface Lore {
+  id: string;
+  name: string;
+  /** One plain line saying what the lore is about. */
+  about: string;
+  /** Ink colour of its banner, tags and map. */
+  tint: string;
+  /** How its map is drawn: which marks stand for its places. */
+  mood: LoreMood;
+  folios: { title: string; line?: string }[];
+  createdAt: number;
+  updatedAt: number;
+}
+export type LoreMood = "mountains" | "forest" | "ruins" | "sea" | "stars" | "city";
+
+export interface CustomStar {
+  id: string;
+  name: string;
+  hint: string;
+  seeds: string[];
+  createdAt: number;
 }
 
 export function emptyProgress(): Progress {
@@ -251,5 +283,25 @@ export function mergeProgress(local: Progress, remote: Partial<Progress> | null 
     candles: union(local.candles, r.candles ?? []),
     hidden: union(local.hidden, r.hidden ?? []),
     cabinets: local.cabinets,
+    ...mergeLoresAndStars(local, r),
+  };
+}
+
+/** Lores and custom stars merge by id; the most recently edited copy wins; deletions stick. */
+function mergeLoresAndStars(local: Progress, r: Partial<Progress>) {
+  const loresRemoved = union(local.loresRemoved ?? [], r.loresRemoved ?? []);
+  const gone = new Set(loresRemoved);
+  const byId = new Map<string, Lore>();
+  for (const l of [...(r.lores ?? []), ...(local.lores ?? [])]) {
+    const o = byId.get(l.id);
+    if (!o || o.updatedAt <= l.updatedAt) byId.set(l.id, l);
+  }
+  const stars = new Map<string, CustomStar>();
+  for (const st of [...(r.customStars ?? []), ...(local.customStars ?? [])]) stars.set(st.id, st);
+  return {
+    lores: [...byId.values()].filter((l) => !gone.has(l.id)).sort((a, b) => a.createdAt - b.createdAt),
+    loresRemoved,
+    customStars: [...stars.values()],
+    dimmedStars: local.dimmedStars ?? r.dimmedStars ?? [],
   };
 }

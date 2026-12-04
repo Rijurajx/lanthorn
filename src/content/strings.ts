@@ -29,6 +29,8 @@ export const LABELS = {
   scrying: { text: "Scrying", hint: "search", tier: "scribe" },
   chart: { text: "The Chart", hint: "map", tier: "scribe" },
   hush: { text: "Hush", hint: "sound", tier: "scribe" },
+  lanternCarried: { text: "Carry the Lantern", hint: "flashlight on", tier: "scribe" },
+  lanternHung: { text: "Hang the Lantern", hint: "even light", tier: "scribe" },
   study: { text: "The Study", hint: "profile", tier: "scribe" },
   takeTheLamp: { text: "Take the Lamp", hint: "sign in", tier: "scribe" },
 
@@ -108,6 +110,8 @@ export const LINES = {
   memoryNotice: "This Archive keeps its memory only in your browser.",
   colophonIntro: "This Archive was made by hand, with the help of many others. Their names are here.",
   lockedChamber: "This door does not open for you yet.",
+  lockedChamberHow: "It opens when you become a Scribe. Read a few Folios in the Veiled Chamber, and it will.",
+  lockedChamberGo: "Go to the Veiled Chamber",
   unfurlLocked: "The rest of this page is not yet yours to read.",
   doorsEnd: "The path ends here. You may wander, or turn back.",
   offeredBecause: (topic: string) => `Offered because you lingered on ${topic}.`,
@@ -311,4 +315,155 @@ export const CARD_ACTIONS = {
   cabinet: { text: "Place in a Cabinet", hint: "Save it to a collection" },
   cabinetPlaced: { text: "In a Cabinet", hint: "Saved. Choose another collection" },
   seal: { text: "Seal from my Gallery", hint: "Show me fewer like this" },
+} as const;
+
+/* ---------------- Modular lores, stars, Study hub, homepage (draft copy for Sayan) ---------------- */
+
+export const PICKER = {
+  label: "Folios",
+  placeholder: "Type a name: Lighthouse, Baobab, Clipper…",
+  full: "This is as many as it can hold.",
+  remove: (t: string) => `Let ${t} go`,
+} as const;
+
+export const STAR_MAKER = {
+  title: "Make a star",
+  hint: "a genre of your own",
+  name: "Its name",
+  namePlaceholder: "The Lighthouse",
+  about: "What it stands for (plain words)",
+  aboutPlaceholder: "lighthouses and coasts",
+  seedsLabel: "Folios it shines on",
+  needOne: "Give it a name and at least one Folio.",
+  submit: "Set it in the sky",
+  remove: "Unmake this star",
+} as const;
+
+export const CONSTELLATION = {
+  title: "The Constellation",
+  first: "What draws your eye? Choose three stars, or more, from any house.",
+  editing: "Your stars, as you left them. Change them as you like.",
+  chosen: (n: number) => `${n} ${n === 1 ? "star" : "stars"} chosen.`,
+  more: (n: number) => `Choose ${n} more.`,
+  later: "Not now",
+  leave: "Leave them",
+  settle: "Let the stars settle",
+  houseCount: (n: number) => (n ? `${n} chosen` : ""),
+  ownEmpty: "No stars of your own yet. Make one: name it, then choose the Folios it shines on.",
+} as const;
+
+export const GALLERY_STARS = {
+  label: "Your stars",
+  lit: "Lit: shaping your Gallery. Click to dim.",
+  dimmed: "Dimmed: kept, but quiet. Click to light.",
+  add: "Add a star",
+  addHint: "choose or make a genre",
+  manage: "All stars",
+  interests: "Lately you have lingered on",
+  noneLit: "Every star is dimmed. Your Gallery follows what you read.",
+} as const;
+
+export const LORES = {
+  index: { text: "The Lores", hint: "your own chambers" },
+  intro: "Every Chamber is a lore: a handful of Folios that belong together. The Archive keeps three. Write your own, and it will have a wall, a door and a map of its own.",
+  archiveLores: "Kept by the Archive",
+  yourLores: "Written by you",
+  none: "You have not written a lore yet.",
+  write: "Write a lore",
+  writeHint: "make a chamber",
+  edit: "Amend this lore",
+  delete: "Burn this lore",
+  deleteConfirm: "Burn it? Its wall and its map will be gone. The Folios themselves stay in the Archive.",
+  keep: "Keep it",
+  burn: "Burn it",
+  name: "Name of the lore",
+  namePlaceholder: "The Lighthouse Keepers",
+  about: "What it gathers (one plain line)",
+  aboutPlaceholder: "lighthouses, coasts and the people who kept them",
+  ink: "Its ink",
+  mood: "How its map is drawn",
+  folios: "Its Folios",
+  fromStar: "Begin from a star",
+  gather: "Let the Archive gather more",
+  gatherHint: "Folios Wikipedia judges alike",
+  gathering: "Gathering…",
+  needMore: (n: number) => `Choose ${n} more ${n === 1 ? "Folio" : "Folios"} (at least 3).`,
+  save: "Bind the lore",
+  saveEdit: "Keep the changes",
+  cancel: "Leave it",
+  openMap: "Its map",
+  openWall: "Its wall",
+  folioCount: (n: number) => `${n} ${n === 1 ? "Folio" : "Folios"}`,
+  read: (r: number, n: number) => `${r} of ${n} read`,
+  missing: "This lore is not in this browser. Perhaps it was burned, or written on another device without the lamp.",
+  back: "All lores",
+  moods: {
+    mountains: "Mountains",
+    forest: "Forest",
+    ruins: "Ruins",
+    sea: "Sea",
+    stars: "Stars",
+    city: "City",
+  },
+} as const;
+
+export const CHART_MAPS = {
+  label: "Which map",
+  archive: "The Archive",
+  archiveHint: "the three Chambers",
+  empty: "This lore has no places yet. Add Folios to it, and the map will draw them.",
+  placeRead: "walked",
+  placeUnread: "not yet walked",
+  makeLore: "Write a lore to draw a new map",
+} as const;
+
+export const STUDY_HUB = {
+  nav: "In the Study",
+  sections: {
+    lamp: "Your lamp",
+    settings: "Your lantern and voice",
+    stars: "Your stars",
+    lores: "Your lores",
+    maps: "Your maps",
+    cabinets: "Cabinets",
+    ribbons: "Ribbons",
+    candles: "Candles",
+    trail: "Trail of Embers",
+  },
+  statFolios: "Folios read",
+  statMinutes: "minutes by candlelight",
+  statDays: "days in the Archive",
+  statLores: "lores written",
+  toNext: (rank: string) => `On the way to ${rank}`,
+  atTop: "The lamp is yours. There is no higher step.",
+  settingsHelp: {
+    light: "The flashlight follows your cursor. Hang the lantern for even light everywhere.",
+    hush: "All sound, off or on.",
+    clearSight: "Plain text everywhere, no script.",
+    beginAgain: "Forget this path and start at the Reach.",
+  },
+  ribbonsEmpty: "No Ribbons yet. Tie one on a Folio to find it again.",
+  ribbonsOpen: "Open the Ribbon Rack",
+  candlesEmpty: "No candles lit yet. Light one on any card in the Gallery.",
+  mapsHelp: "Every lore has a map. Open one to see where you have walked.",
+  trailEmpty: "Your path has not yet left a mark.",
+} as const;
+
+export const PLACARD = {
+  kicker: "An archive kept by lamplight",
+  title: "Read Wikipedia as a place, not a page.",
+  body: "Walk into Chambers of curated Folios, follow the doors that whisper between them, and the Archive slowly opens as you go. It remembers you in this browser. No account needed.",
+  steps: [
+    { title: "Enter a Chamber", text: "Ten Folios on a wall. Read one to begin." },
+    { title: "Open the Gallery", text: "A wall of Plates, shaped by your stars." },
+    { title: "Write a lore", text: "Your own chamber, with its own map." },
+  ],
+  ctaChamber: "Enter the Veiled Chamber",
+  ctaGallery: "Open the Gallery",
+  ctaLore: "Write a lore",
+  ctaLamp: "Take the Lamp",
+  ctaStudy: "Your Study",
+  fold: "Fold the placard",
+  unfold: "What is this place?",
+  doorsHint: "or walk to a door in the room",
 } as const;

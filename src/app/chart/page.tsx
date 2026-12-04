@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import { ChartView } from "@/components/chart/ChartView";
+import { Suspense } from "react";
+import { ChartMaps } from "@/components/chart/ChartMaps";
 
 export const metadata: Metadata = { title: "The Chart · Lanthorn" };
 
 export default function Page() {
-  return <ChartView />;
+  return (
+    <Suspense fallback={<main className="min-h-dvh" />}>
+      <ChartMaps />
+    </Suspense>
+  );
 }

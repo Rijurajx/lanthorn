@@ -71,9 +71,26 @@ export const DomeLayer = memo(function DomeLayer({ L }: { L: SceneLayout }) {
           <stop offset="1" stopColor="#c9772e" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="light-shaft" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f1e2bc" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#f1e2bc" stopOpacity="0" />
+          <stop offset="0" stopColor="#f6e9c8" stopOpacity="0.30" />
+          <stop offset="0.35" stopColor="#efd9a8" stopOpacity="0.16" />
+          <stop offset="0.75" stopColor="#e6b566" stopOpacity="0.06" />
+          <stop offset="1" stopColor="#e6b566" stopOpacity="0" />
         </linearGradient>
+        <linearGradient id="light-shaft-edges" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#000" />
+          <stop offset="0.22" stopColor="#fff" />
+          <stop offset="0.78" stopColor="#fff" />
+          <stop offset="1" stopColor="#000" />
+        </linearGradient>
+        <mask id="light-shaft-mask" maskContentUnits="objectBoundingBox">
+          <rect width="1" height="1" fill="url(#light-shaft-edges)" />
+        </mask>
+        <filter id="light-soft" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="22" />
+        </filter>
+        <filter id="light-softer" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="48" />
+        </filter>
         <radialGradient id="dome-vignette" cx="50%" cy="10%" r="80%">
           <stop offset="0.5" stopColor="#0c1118" stopOpacity="0" />
           <stop offset="1" stopColor="#0c1118" stopOpacity="0.9" />
@@ -95,26 +112,24 @@ export const DomeLayer = memo(function DomeLayer({ L }: { L: SceneLayout }) {
           />
         ))}
       </g>
-      <ellipse cx={dome.cx} cy={dome.cy} rx={dome.rx} ry={dome.ry} fill="url(#hatch)" className="text-[#0c1118]" opacity="0.35" />
-      {/* the opening of light */}
-      <ellipse cx={opening.cx} cy={opening.cy} rx={opening.rx * 2.6} ry={opening.ry * 2.6} fill="url(#opening-light)" opacity="0.5" />
-      <ellipse cx={opening.cx} cy={opening.cy} rx={opening.rx} ry={opening.ry} fill="url(#opening-light)" className="opening-breath" />
-      <ellipse
-        cx={opening.cx}
-        cy={opening.cy}
-        rx={opening.rx * 1.08}
-        ry={opening.ry * 1.1}
-        fill="none"
-        stroke="#3a2a1c"
-        strokeWidth="5"
-        opacity="0.5"
-        filter="url(#ink-rough)"
-      />
-      <path
-        d={`M ${opening.cx - opening.rx * 0.7} ${opening.cy + opening.ry * 0.5} L ${L.table.cx - L.table.rx * 0.55} ${L.table.cy} L ${L.table.cx + L.table.rx * 0.55} ${L.table.cy} L ${opening.cx + opening.rx * 0.7} ${opening.cy + opening.ry * 0.5} Z`}
-        fill="url(#light-shaft)"
-        className="mix-blend-screen"
-      />
+      {/* the opening of light: a wide soft halo, a bright core, and no hard rim */}
+      <ellipse cx={opening.cx} cy={opening.cy} rx={opening.rx * 3.2} ry={opening.ry * 3.4} fill="url(#opening-light)" opacity="0.32" filter="url(#light-softer)" />
+      <ellipse cx={opening.cx} cy={opening.cy} rx={opening.rx * 1.25} ry={opening.ry * 1.3} fill="url(#opening-light)" opacity="0.85" filter="url(#light-soft)" className="opening-breath" />
+      <ellipse cx={opening.cx} cy={opening.cy} rx={opening.rx * 0.7} ry={opening.ry * 0.7} fill="#fbf3dd" opacity="0.55" filter="url(#light-soft)" />
+      {/* the shaft: a cone that widens as it falls, blurred at every edge, fading before the table */}
+      <g mask="url(#light-shaft-mask)" className="mix-blend-screen">
+        <path
+          d={`M ${opening.cx - opening.rx * 0.8} ${opening.cy} L ${L.table.cx - L.table.rx * 0.72} ${L.table.cy + L.table.ry * 0.2} L ${L.table.cx + L.table.rx * 0.72} ${L.table.cy + L.table.ry * 0.2} L ${opening.cx + opening.rx * 0.8} ${opening.cy} Z`}
+          fill="url(#light-shaft)"
+          filter="url(#light-softer)"
+        />
+        <path
+          d={`M ${opening.cx - opening.rx * 0.45} ${opening.cy} L ${L.table.cx - L.table.rx * 0.32} ${L.table.cy} L ${L.table.cx + L.table.rx * 0.32} ${L.table.cy} L ${opening.cx + opening.rx * 0.45} ${opening.cy} Z`}
+          fill="url(#light-shaft)"
+          opacity="0.7"
+          filter="url(#light-soft)"
+        />
+      </g>
       <ellipse cx={dome.cx} cy={dome.cy} rx={dome.rx} ry={dome.ry} fill="url(#dome-vignette)" />
     </svg>
   );
@@ -172,7 +187,6 @@ export const WallLayer = memo(function WallLayer({ L, rank }: { L: SceneLayout; 
           />
         ))}
       </g>
-      <rect x="0" y={wall.top} width={L.w} height={wall.bottom - wall.top + 260} fill="url(#hatch-fine)" className="text-[#0c1118]" opacity="0.5" />
       <rect x="0" y={wall.top} width={L.w} height={wall.bottom - wall.top + 260} fill="url(#wall-shade)" />
       <rect x="0" y={wall.top} width={L.w} height={wall.bottom - wall.top + 260} fill="url(#wall-sides)" />
       <SpiralRings L={L} rank={rank} />
@@ -345,7 +359,6 @@ export const TableLayer = memo(function TableLayer({ L }: { L: SceneLayout }) {
       <ellipse cx={table.cx} cy={table.cy + table.ry * 0.5} rx={table.rx * 1.5} ry={table.ry * 1.6} fill="url(#floor-glow)" />
       {/* the table's edge, then its top */}
       <ellipse cx={table.cx} cy={table.cy + table.thickness} rx={table.rx} ry={table.ry} fill="#2a1f16" />
-      <ellipse cx={table.cx} cy={table.cy + table.thickness} rx={table.rx} ry={table.ry} fill="url(#hatch)" className="text-[#120d09]" opacity="0.6" />
       <g filter="url(#parchment)">
         <ellipse cx={table.cx} cy={table.cy} rx={table.rx} ry={table.ry} fill="url(#table-light)" />
       </g>

@@ -47,7 +47,7 @@ export function GallerySearch({ active, onSeek, onClear }: { active: string | nu
         onChange={(e) => setQ(e.target.value)}
         onKeyDown={(e) => e.key === "Escape" && active && clear()}
         placeholder={GALLERY_SEARCH.placeholder}
-        className="min-h-12 w-full rounded-full bg-parchment/[0.06] pl-11 pr-28 text-[1.05rem] text-parchment ring-1 ring-parchment/15 transition-[background-color,box-shadow] duration-500 placeholder:italic placeholder:text-parchment/40 focus:bg-parchment/[0.09] focus:outline-none focus:ring-lantern/45 focus:shadow-[0_0_28px_-6px_rgba(230,181,102,0.35)] [&::-webkit-search-cancel-button]:hidden"
+        className="min-h-12 w-full rounded-full bg-parchment/[0.06] pl-11 pr-28 text-[1.05rem] text-parchment ring-1 ring-parchment/15 transition-[background-color,box-shadow] duration-500 placeholder:italic placeholder:text-parchment/40 focus:bg-parchment/[0.09] focus:outline-none focus-visible:outline-none focus:ring-lantern/45 focus:shadow-[0_0_28px_-6px_rgba(230,181,102,0.35)] [&::-webkit-search-cancel-button]:hidden"
       />
       <div className="absolute inset-y-1 right-1 flex items-center gap-1">
         <AnimatePresence>

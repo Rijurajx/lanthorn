@@ -71,11 +71,14 @@ body::after {
   background-size: 220px 220px;
 }
 
-/* Visible focus in the Archive's style */
-:focus-visible {
-  outline: 1px solid var(--lantern-gold);
-  outline-offset: 4px;
-  border-radius: 2px;
+/* Visible focus in the Archive's style. In the base layer, so a component's own focus style
+   (a ring that follows its rounded shape) always wins over this default rectangle. */
+@layer base {
+  :focus-visible {
+    outline: 1px solid var(--lantern-gold);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
 }
 
 ::selection {
@@ -147,7 +150,7 @@ html[data-clear-sight="true"] .plain-layer {
   background-image:
     radial-gradient(ellipse at 20% 0%, rgba(255, 250, 235, 0.55), transparent 55%),
     radial-gradient(ellipse at 100% 100%, rgba(143, 125, 92, 0.35), transparent 60%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence stitchTiles='stitch' type='fractalNoise' baseFrequency='0.012 0.06' numOctaves='4' seed='5'/><feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.16  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='f'><feTurbulence stitchTiles='stitch' type='fractalNoise' baseFrequency='0.008 0.05' numOctaves='4' seed='5'/><feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.16  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
   color: var(--ink-brown);
   box-shadow:
     inset 0 0 0 1px rgba(46, 36, 24, 0.12),
@@ -310,9 +313,13 @@ html[data-clear-sight="true"] .plain-layer {
 html[data-clear-sight="true"] .chamber-tag { opacity: 1; filter: none; }
 
 /* ---------- Stone for the Undervaults and chamber walls ---------- */
+/* Stone: drawn once at the size of the room and stretched to fit, never tiled, so no block of
+   it is ever seen twice. */
 .stone-texture {
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='s'><feTurbulence stitchTiles='stitch' type='fractalNoise' baseFrequency='0.008 0.02' numOctaves='5' seed='19'/><feColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.35  0 0 0 0 0.37  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000' preserveAspectRatio='none'><filter id='s' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.0035 0.009' numOctaves='5' seed='19'/><feColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.35  0 0 0 0 0.37  0 0 0 0.35 0'/></filter><rect width='1600' height='1000' filter='url(%23s)'/></svg>");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   mix-blend-mode: screen;
 }
 
@@ -499,3 +506,52 @@ html[data-clear-sight="true"] .chamber-tag { opacity: 1; filter: none; }
 }
 .lamp-input::placeholder { font-style: italic; color: color-mix(in srgb, var(--color-ink, #2e2418) 40%, transparent); }
 .lamp-input:focus { outline: none; background: color-mix(in srgb, var(--color-ink, #2e2418) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink, #2e2418) 40%, transparent), 0 0 0 3px rgba(230, 181, 102, 0.25); }
+
+/* A card being handled rises above its neighbours, so its tooltips and Cabinet picker are never
+   painted under the next card on the wall (each card is its own stacking layer: it is rotated). */
+.gallery-card { z-index: 1; }
+.gallery-card:hover,
+.gallery-card:focus-within,
+.gallery-card:has([role="tooltip"]),
+.gallery-card:has([role="dialog"], [role="menu"], [role="listbox"]) { z-index: 40; }
+
+/* ---------- Lore editor fields ---------- */
+.editor-input {
+  min-height: 3rem;
+  width: 100%;
+  border-radius: 2px;
+  background: rgba(232, 221, 196, 0.06);
+  padding: 0 1rem;
+  color: var(--color-parchment, #e8ddc4);
+  box-shadow: inset 0 0 0 1px rgba(232, 221, 196, 0.15);
+  transition: background-color 300ms ease, box-shadow 300ms ease;
+}
+.editor-input::placeholder { font-style: italic; color: rgba(232, 221, 196, 0.4); }
+.editor-input:focus { outline: none; background: rgba(232, 221, 196, 0.09); box-shadow: inset 0 0 0 1px rgba(230, 181, 102, 0.45), 0 0 24px -8px rgba(230, 181, 102, 0.35); }
+
+/* The Threshold rises once out of the dark: one reveal, no flash. */
+.threshold-enter { animation: threshold-in 700ms var(--ease-weight, ease-out) both; }
+@keyframes threshold-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .threshold-enter { animation-duration: 1ms; } }
+
+/* Threshold layers are full-screen drawings stacked on top of each other. Only the things in them
+   that can be used (doors, book, chart, key, lamp) take the pointer; the art lets clicks through. */
+.scene-layer { pointer-events: none; }
+.scene-layer :is(a, button, [role="button"], [role="link"]) { pointer-events: auto; }
+
+/* ---------- Chamber doors ---------- */
+/* An open door stands ajar on its left hinge (foreshortened), and swings wider when approached. */
+.door-leaf-swing {
+  transform-box: view-box;
+  transform-origin: 19px 70px;
+  transform: scaleX(0.38) skewY(-4deg);
+  transition: transform 900ms var(--ease-weight, cubic-bezier(0.22, 0.61, 0.36, 1));
+}
+.door--lit:hover .door-leaf-swing,
+.door--lit:focus-visible .door-leaf-swing { transform: scaleX(0.2) skewY(-6deg); }
+.door-spill { opacity: 0.75; transition: opacity 900ms ease; }
+.door--lit:hover .door-spill,
+.door--lit:focus-visible .door-spill { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .door-leaf-swing { transition: none; }
+}

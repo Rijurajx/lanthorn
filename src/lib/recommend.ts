@@ -14,7 +14,7 @@
 import { GALLERY, INTERESTS } from "@/config/archive";
 import { CHAMBERS, CHAMBER_ORDER } from "@/content/chambers";
 import { GALLERY_SEARCH } from "@/content/strings";
-import { STARS, STAR_BY_ID } from "@/content/constellation";
+import { findStar, STARS } from "@/content/constellation";
 import { decayed, folioKey, type Progress } from "./ascent";
 import { hashString, seeded } from "./rng";
 import { getRandomCards, getRelatedCards, type Card } from "./wiki";
@@ -26,7 +26,8 @@ export type Reason =
   | { kind: "surprise" }
   | { kind: "watch"; label: string; handle: string }
   | { kind: "kept"; label: string; cabinetId: string }
-  | { kind: "sought"; label: string };
+  | { kind: "sought"; label: string }
+  | { kind: "lore"; label: string };
 
 export interface FeedCard extends Card {
   key: string;
@@ -47,13 +48,20 @@ interface Seed {
 /** The visitor's seeds, strongest first. */
 export function seedsFor(p: Progress, now = Date.now()): Seed[] {
   const seeds = new Map<string, Seed>();
-  const starSeedKeys = new Map<string, string>();
+  const starSeedKeys = new Map<string, { name: string; title: string }>();
+  const dimmed = new Set(p.dimmedStars ?? []);
+  const dimmedKeys = new Set<string>();
   for (const id of p.constellation) {
-    const star = STAR_BY_ID.get(id);
-    star?.seeds.forEach((t) => starSeedKeys.set(folioKey(t), star.name));
+    const star = findStar(id, p.customStars);
+    if (!star) continue;
+    if (dimmed.has(id)) {
+      star.seeds.forEach((t) => dimmedKeys.add(folioKey(t)));
+      continue;
+    }
+    star.seeds.forEach((t) => starSeedKeys.set(folioKey(t), { name: star.name, title: t }));
   }
   for (const [key, iw] of Object.entries(p.interests)) {
-    if (p.hidden.includes(key)) continue;
+    if (p.hidden.includes(key) || (dimmedKeys.has(key) && !starSeedKeys.has(key))) continue;
     const w = decayed(iw, now);
     if (w < 0.6) continue;
     const star = starSeedKeys.get(key);
@@ -61,15 +69,18 @@ export function seedsFor(p: Progress, now = Date.now()): Seed[] {
       key,
       title: iw.label,
       weight: w,
-      reason: star ? { kind: "star", label: star } : { kind: "interest", label: iw.label },
+      reason: star ? { kind: "star", label: star.name } : { kind: "interest", label: iw.label },
     });
   }
   // Chosen stars always contribute, even before any reading.
-  for (const [key, starName] of starSeedKeys) {
-    if (!seeds.has(key)) {
-      const star = STARS.find((s) => s.name === starName)!;
-      const title = star.seeds.find((t) => folioKey(t) === key)!;
-      seeds.set(key, { key, title, weight: INTERESTS.signalWeights.star, reason: { kind: "star", label: starName } });
+  for (const [key, star] of starSeedKeys) {
+    if (!seeds.has(key)) seeds.set(key, { key, title: star.title, weight: INTERESTS.signalWeights.star, reason: { kind: "star", label: star.name } });
+  }
+  // The visitor's own lores feed the Gallery gently, two seeds each.
+  for (const lore of p.lores ?? []) {
+    for (const f of lore.folios.slice(0, 2)) {
+      const key = folioKey(f.title);
+      if (!seeds.has(key) && !p.hidden.includes(key)) seeds.set(key, { key, title: f.title, weight: INTERESTS.signalWeights.star * 0.6, reason: { kind: "lore", label: lore.name } });
     }
   }
   if (seeds.size === 0) {
@@ -194,6 +205,8 @@ export function reasonLine(r: Reason): string {
       return `Kept by ${r.label}`;
     case "kept":
       return `From the cabinet “${r.label}”`;
+    case "lore":
+      return `From your lore “${r.label}”`;
     case "sought":
       return GALLERY_SEARCH.reason(r.label);
   }

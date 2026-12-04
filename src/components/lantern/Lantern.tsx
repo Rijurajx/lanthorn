@@ -22,6 +22,7 @@ export function Lantern({ depth = 0 }: { depth?: number }) {
   const rank = useRank();
   const hydrated = useHydrated();
   const clearSight = useArchive((s) => s.settings.clearSight);
+  const hung = useArchive((s) => s.settings.light === "hung");
   const reachActive = useUI((s) => s.reachActive);
   const mode = useSyncExternalStore(lantern.subscribe, () => lanternState.mode, () => "off" as const);
 
@@ -44,6 +45,9 @@ export function Lantern({ depth = 0 }: { depth?: number }) {
   useEffect(() => {
     lanternState.clearSight = clearSight;
   }, [clearSight]);
+  useEffect(() => {
+    lanternState.hung = hung;
+  }, [hung]);
 
   useEffect(() => {
     const target = Math.max(DEPTH.minimumFactor, 1 - depth * DEPTH.shrinkPerStep);
@@ -88,13 +92,17 @@ export function Lantern({ depth = 0 }: { depth?: number }) {
       let r = s.reach * maxDim * s.depthFactor * s.swell * sight * flicker;
       if (s.mode === "read") r = Math.max(r, maxDim * 0.42);
       s.r = r;
+      // A hung lantern lights the whole room evenly from above: no flashlight, only a soft vignette.
+      const cx = s.hung ? window.innerWidth / 2 : s.x;
+      const cy = s.hung ? window.innerHeight * 0.45 : s.y;
+      if (s.hung) r = maxDim * 0.95 * flicker;
       const el = dark.current;
       const w = warm.current;
       if (!el || !w) return;
-      const edge = s.mode === "read" ? 0.5 : s.clearSight ? 0.42 : s.keeperGlow ? 0.52 : 0.66;
-      el.style.background = `radial-gradient(circle at ${s.x}px ${s.y}px, rgba(6,9,13,0) 0px, rgba(6,9,13,0) ${r * 0.32}px, rgba(6,9,13,${edge * 0.55}) ${r * 0.72}px, rgba(6,9,13,${edge}) ${r}px, rgba(6,9,13,${Math.min(0.94, edge + 0.08)}) ${r * 1.6}px)`;
+      const edge = s.hung ? 0.42 : s.mode === "read" ? 0.5 : s.clearSight ? 0.42 : s.keeperGlow ? 0.52 : 0.66;
+      el.style.background = `radial-gradient(circle at ${cx}px ${cy}px, rgba(6,9,13,0) 0px, rgba(6,9,13,0) ${r * 0.32}px, rgba(6,9,13,${edge * 0.55}) ${r * 0.72}px, rgba(6,9,13,${edge}) ${r}px, rgba(6,9,13,${Math.min(0.94, edge + 0.08)}) ${r * 1.6}px)`;
       const warmth = (s.keeperGlow ? 0.13 : 0.075) * (0.92 + (flicker - 1) * 4);
-      w.style.background = `radial-gradient(circle at ${s.x}px ${s.y}px, rgba(230,181,102,${warmth}) 0px, rgba(230,181,102,${warmth * 0.4}) ${r * 0.45}px, rgba(230,181,102,0) ${r * 0.9}px)`;
+      w.style.background = `radial-gradient(circle at ${cx}px ${cy}px, rgba(230,181,102,${warmth}) 0px, rgba(230,181,102,${warmth * 0.4}) ${r * 0.45}px, rgba(230,181,102,0) ${r * 0.9}px)`;
     };
     raf = requestAnimationFrame(tick);
     return () => {
@@ -107,9 +115,11 @@ export function Lantern({ depth = 0 }: { depth?: number }) {
 
   const hidden = reachActive || mode === "off";
   return (
-    <div aria-hidden className={`pointer-events-none fixed inset-0 z-40 transition-opacity duration-1000 ${hidden ? "opacity-0" : "opacity-100"}`}>
+    // Darkness arrives at once when a page lights the lantern (so the room never shows fully lit
+    // for a moment and then dims, which reads as a flash). It still fades out gently.
+    <div aria-hidden className={`pointer-events-none fixed inset-0 z-40 ${hidden ? "opacity-0 transition-opacity duration-1000" : "opacity-100"}`}>
       <div ref={warm} className="absolute inset-0 mix-blend-screen" />
-      <div ref={dark} className="absolute inset-0" />
+      <div ref={dark} className="absolute inset-0" style={{ background: "rgba(6,9,13,0.62)" }} />
     </div>
   );
 }

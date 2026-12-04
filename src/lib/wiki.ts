@@ -474,6 +474,26 @@ export async function searchCards(query: string, offset = 0, limit = 20): Promis
   return value;
 }
 
+/** Titles that begin with what the visitor is typing, with Wikipedia's one-line descriptions. */
+export async function suggestTitles(query: string, limit = 8): Promise<{ title: string; description?: string }[]> {
+  const q = query.trim().slice(0, 100);
+  if (q.length < 2) return [];
+  const key = `suggest:${q.toLowerCase()}:${limit}`;
+  const hit = cacheGet<{ title: string; description?: string }[]>(key);
+  if (hit) return hit;
+  const value = await pooled(key, async () => {
+    const data = await getJSON<{ query?: { pages?: { title: string; index?: number; description?: string; pageprops?: { disambiguation?: string } }[] } }>(
+      action({ action: "query", generator: "prefixsearch", gpssearch: q, gpslimit: limit, gpsnamespace: 0, prop: "description|pageprops", ppprop: "disambiguation", redirects: 1 }),
+    );
+    return (data.query?.pages ?? [])
+      .filter((p) => !p.pageprops?.disambiguation)
+      .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
+      .map((p) => ({ title: p.title, description: p.description }));
+  });
+  cacheSet(key, value);
+  return value;
+}
+
 /** Cards for known titles, up to twenty per request. */
 export async function getCards(titles: string[]): Promise<Card[]> {
   const out: Card[] = [];
