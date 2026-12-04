@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Glossary and strings guard",
+      "trigger": "PostToolUse",
+      "description": "Reminds the agent of the project's copy, config and glossary rules after each file write.",
+      "matcher": "fs_write|str_replace|fs_append",
+      "action": {
+        "type": "agent",
+        "prompt": "After this write, check: user-facing copy must live in src/content/strings.ts, progression numbers in src/config/archive.ts, and colors in CSS tokens. Use the Lanthorn glossary (Folio, Unfurl, Ribbon, Scrying, Hush...), never \"article\", \"bookmark\", \"search\" or \"mute\" as primary labels. Every image goes through the Plate component. No generated text."
+      }
+    }
+  ]
+}

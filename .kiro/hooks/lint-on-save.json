@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint on save",
+      "trigger": "PostFileSave",
+      "description": "Runs ESLint on src whenever a TypeScript file is saved, so errors surface before the build.",
+      "matcher": "\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npx eslint --quiet src",
+        "timeout": 90
+      }
+    }
+  ]
+}
